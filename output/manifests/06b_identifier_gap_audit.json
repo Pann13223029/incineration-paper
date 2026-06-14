@@ -1,0 +1,38 @@
+{
+  "analysis_config": {
+    "adoption_model": "observed_first_adoption_logit_hazard",
+    "adoption_predictors_lagged_exact_one_year": true,
+    "adoption_previous_observed_coded_row_retained_as_sensitivity": true,
+    "adoption_risk_set_excludes_left_censored_generators": true,
+    "capacity_utilization_cap": 1.0,
+    "efficiency_ceiling_mwh_per_t": 0.8,
+    "efficiency_floor_mwh_per_t": 0.01,
+    "post_fukushima_start": 2012,
+    "pre_fukushima_end": 2011,
+    "regression_requires_official_facility_code": true,
+    "regression_requires_positive_output": true,
+    "regression_winsorization_method": "clip"
+  },
+  "inputs": [
+    "data/processed/incineration_panel_enriched.csv"
+  ],
+  "metadata": {
+    "adoption_exact_year_events": 98,
+    "adoption_exact_year_rows": 10823,
+    "adoption_non_exact_events_excluded": 42,
+    "adoption_non_exact_rows_excluded": 894,
+    "adoption_previous_observed_events": 140,
+    "adoption_previous_observed_rows": 11717,
+    "missing_code_rows_2010_2012": 3718,
+    "multi_year_gap_events": 37,
+    "operating_generator_missing_code_rows_2010_2012": 899,
+    "regression_facilities": 1016,
+    "regression_rows": 5683,
+    "same_year_duplicate_code_events": 5
+  },
+  "outputs": [
+    "output/identifier_gap_audit.md"
+  ],
+  "python": "3.12.12",
+  "stage": "06b_identifier_gap_audit"
+}
