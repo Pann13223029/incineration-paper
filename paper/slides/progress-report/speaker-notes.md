@@ -1,6 +1,6 @@
 # Progress Report: How to Present
 
-The deck is `index.html` (17 slides, about 16 minutes plus questions). The full
+The deck is `index.html` (19 slides, about 18 minutes plus questions). The full
 spoken script, with timings, cues, and likely questions, is `script.html`.
 
 ## Start
