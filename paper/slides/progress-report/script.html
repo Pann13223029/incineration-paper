@@ -35,7 +35,7 @@
   <button id="size" type="button">Larger text</button>
 </header>
 <main>
-<p class="intro">About 20 minutes plus questions; slides 21–22 are backup answers. Open the slides in one window and this page in another. When the slides change, this page jumps to the matching section. Share only the slides window in Zoom. Lines in orange are cues for you, not for saying aloud.</p>
+<p class="intro">About 20 minutes plus questions; slides 22-23 are backup answers and slides 24-31 are figures and tables. Open the slides in one window and this page in another. When the slides change, this page jumps to the matching section. Share only the slides window in Zoom. Lines in orange are cues for you, not for saying aloud.</p>
 
 <section data-slide="1"><h2>1 · Title <span class="time">0:00 · 30 s</span></h2>
 <p class="say">Good morning, Professor. Today I'll give a progress report on my graduation thesis, "Three Margins of Electricity Recovery." It looks at how Japan's municipal incinerators recover electricity, using twenty years of Ministry of the Environment records, from FY2005 to FY2024.</p>
@@ -69,62 +69,93 @@
 <section data-slide="9"><h2>9 · Methods <span class="time">8:30 · 1 min</span></h2>
 <p class="say">Each method fixes one problem. Annual data with plants observed for different lengths: an event-history model. Only 35 entry events: Firth regression, which reduces small-sample bias. The same plant appears many years: a bootstrap that resamples whole plants. And because links could be wrong, a blind review by a second person; the worksheet is ready but the review is not done yet.</p></section>
 
-<section data-slide="10"><h2>10 · Method flowchart <span class="time">9:30 · 30 s</span></h2>
+<section data-slide="10"><h2>10 · The methods, in plain words <span class="time">9:30 · 1.5 min</span></h2>
+<p class="cue">This slide is for classmates. Keep each explanation to one breath.</p>
+<p class="say">Here is what each method does, without the jargon. The event-history model simply follows each plant year by year and asks one question: did it add a generator this year?</p>
+<p class="say">Logistic regression then estimates how the chance of that happening changes with a plant's features. The result is an odds ratio: 6.7 means a 300-tonne plant has about six to seven times the odds of a 100-tonne plant. Because only 35 plants ever added a generator, I use the Firth correction, a small adjustment that stops the estimates from going wild when events are rare.</p>
+<p class="say">The bootstrap is a way to measure uncertainty: I re-draw the plants 1,999 times, re-run the model each time, and see how much the answer moves.</p>
+<p class="say">For RQ3, regression with controls compares old and new plants of the same size, technology and year, so a gap is not just because one group is bigger. And a decomposition splits a total into parts that add up exactly, like splitting a restaurant bill into food, drinks and tip.</p></section>
+
+<section data-slide="11"><h2>11 · Method flowchart <span class="time">9:30 · 30 s</span></h2>
 <p class="say">RQ1 computes three coverage ratios and compares the same plants in 2005 and 2024. RQ2 models plants without generators and turns the model into an annual entry risk. RQ3 splits electricity per tonne into three parts and compares plant cohorts.</p></section>
 
-<section data-slide="11"><h2>11 · RQ1 result <span class="time">10:00 · 1.5 min</span></h2>
+<section data-slide="12"><h2>12 · RQ1 result <span class="time">10:00 · 1.5 min</span></h2>
 <p class="say">On the left, all three coverage lines rise, but the facility line stays far below. On the right: overall, the share with generators rose 19.5 points. An exact decomposition splits that into 2.2 points from plants present in both years, 9.0 from plants that joined the records, and 8.3 from plants that left them. Plants that left had generators 11 percent of the time; plants that joined, 65 percent.</p>
 <p class="say">One caution: joining and leaving the records is administrative. It is consistent with consolidation, but it is not a verified list of plants built or closed.</p></section>
 
-<section data-slide="12"><h2>12 · RQ2 result <span class="time">11:30 · 1.5 min</span></h2>
+<section data-slide="13"><h2>13 · RQ2 result <span class="time">11:30 · 1.5 min</span></h2>
 <p class="say">For plants without a generator, adding one is rare: from about 0.7 to 3.3 first entries per 1,000 plant-years across the normal size range. The headline odds ratio compares 300 with 100 tonnes per day: 6.7. The 300 bar is a thin tail, so I also show the dense range.</p>
 <p class="say">An important nuance from the review: big plants are also the ones that run 24 hours a day. When I hold continuous operation fixed, the odds ratio falls to 3.9, still clearly positive. So size and 24-hour operation go together. This is an association, not cause and effect.</p></section>
 
-<section data-slide="13"><h2>13 · RQ3 formula <span class="time">13:00 · 1 min</span></h2>
+<section data-slide="14"><h2>14 · RQ3 formula <span class="time">13:00 · 1 min</span></h2>
 <p class="say">For plants that generate, electricity per tonne is exactly generator size, times how much that generator is used, divided by how full the plant runs. Size is fixed at construction, use reflects operation, loading reflects waste supply. Newer plants make about 0.48 megawatt-hours per tonne, pre-1990 plants about 0.15.</p></section>
 
-<section data-slide="14"><h2>14 · RQ3 result <span class="time">14:00 · 1.5 min</span></h2>
+<section data-slide="15"><h2>15 · RQ3 result <span class="time">14:00 · 1.5 min</span></h2>
 <p class="cue">Orange bars to the left, teal to the right.</p>
 <p class="say">Compared with plants started in 2010 or later, pre-1990 plants have 79 percent less generator capacity at the same plant size. Their capacity factor is not lower. Part of that is mechanical: a small generator runs closer to its limit, so this does not prove better operation.</p>
 <p class="say">Splitting each gap exactly, generator size is the largest part in every cohort. Two honest caveats: this is an accounting split, not a cause; and within one year, start-year cohort is the same as plant age, so the gap mixes design, ageing, and survival.</p></section>
 
-<section data-slide="15"><h2>15 · Policy context <span class="time">15:30 · 1 min</span></h2>
+<section data-slide="16"><h2>16 · Policy context <span class="time">15:30 · 1 min</span></h2>
 <p class="say">In 1997, for dioxin control, the government asked prefectures to group towns so each block could run a continuous incinerator of at least 300 tonnes per day, with 100 as the minimum, and said this helps power generation. Since then incinerators fell from 1,769 to 1,016 and average size grew from 109 to 172 tonnes per day. That fits all three results; I describe it as "consistent with", because the data do not record which plants merged.</p></section>
 
-<section data-slide="16"><h2>16 · Limits <span class="time">16:30 · 30 s</span></h2>
+<section data-slide="17"><h2>17 · Limits <span class="time">16:30 · 30 s</span></h2>
 <p class="say">The limits: associations, not causes; gross output, not net export or heat; record histories, not verified sites; 35 entry events; start year is not the equipment date; closures are not modeled. The next evidence would be commissioning records and net-export and heat data.</p></section>
 
-<section data-slide="17"><h2>17 · Conclusion in plain words <span class="time">17:00 · 1 min</span></h2>
+<section data-slide="18"><h2>18 · Conclusion in plain words <span class="time">17:00 · 1 min</span></h2>
 <p class="cue">Slow down. Talk as if to a classmate who has not read the thesis.</p>
 <p class="say">In everyday words. First: few plants, most trash. Think of a city's restaurants: only four in ten offer delivery, but if those four are the big busy ones, they handle eight in ten meals. Incinerators are the same.</p>
 <p class="say">Second: big plants add generators. Like solar panels, which big buildings with big roofs and budgets put up first. Here it is mostly big plants that already run 24 hours a day.</p>
 <p class="say">Third: old is not lazy. An old phone with a small battery is not used badly; it was built with a smaller battery. Old incinerators have smaller generators, and they are not used less.</p></section>
 
-<section data-slide="18"><h2>18 · The takeaway <span class="time">18:00 · 1 min</span></h2>
+<section data-slide="19"><h2>19 · The takeaway <span class="time">18:00 · 1 min</span></h2>
 <p class="say">If you remember one thing: Japan's electricity from trash grew mainly as the list of plants changed, small ones leaving the records and large ones joining, not as existing plants added generators.</p>
 <p class="say">Three simple lessons. Count the trash, not just the plants. When thinking about who could add a generator, look at size and whether the plant runs 24 hours. And generator size is decided when a plant is built. These are patterns in the data, not proof of cause and effect.</p></section>
 
-<section data-slide="19"><h2>19 · Progress <span class="time">19:00 · 45 s</span></h2>
+<section data-slide="20"><h2>20 · Progress <span class="time">19:00 · 45 s</span></h2>
 <p class="say">On progress: the analysis is complete and reproducible; the thesis meets the APU criteria and the Moodle template; the main text is just under 10,000 words; all 40 references are checked; and AI use is declared. I also ran a mock examination and fixed what it found, including the continuous-operation check and the fleet decomposition you just saw.</p>
 <p class="say">In progress: I am writing Section 5.2 on prior research, and the second-reviewer link check is ready to start. Then a final proofread and submission.</p></section>
 
-<section data-slide="20"><h2>20 · Questions for you <span class="time">19:45 · discussion</span></h2>
+<section data-slide="21"><h2>21 · Questions for you <span class="time">19:45 · discussion</span></h2>
 <p class="say">Four questions where I would value your view. Is the AI declaration's wording and placement acceptable? Should Section 5.2 use the consolidation notices as the main policy context? Is a second-reviewer check of the 51 riskiest links enough? And should I keep Appendix A? Thank you; I'm happy to take questions.</p>
-<p class="cue">Note the answers. Use slides 21–22 if the questions below come up.</p></section>
+<p class="cue">Note the answers. Use slides 22-23 if the questions below come up.</p></section>
 
-<section data-slide="21"><h2>21 · Backup answers (1/2) <span class="time">if asked</span></h2>
+<section data-slide="22"><h2>22 · Backup answers (1/2) <span class="time">if asked</span></h2>
 <p class="say"><b>"Isn't it obvious that big plants generate?"</b> Expected, yes. What is new is showing it across the whole fleet over twenty years with linked plant histories, showing which number to use, tonnes rather than plant counts, and showing the rise came mostly from fleet turnover rather than upgrades.</p>
 <p class="say"><b>"Is size really what drives entry?"</b> Only partly. Big plants are usually the ones that run 24 hours. Holding that fixed, the odds ratio falls from 6.7 to 3.9 but stays positive. I claim an association, not a cause.</p>
 <p class="say"><b>"Are 35 events enough?"</b> It is a small number, so I use Firth regression, a whole-plant bootstrap, and I remove every event one at a time (6.1 to 7.3). Keeping all 55 events, including the 20 with negative reported age, gives 6.7 to 7.6.</p></section>
 
-<section data-slide="22"><h2>22 · Backup answers (2/2) <span class="time">if asked</span></h2>
+<section data-slide="23"><h2>23 · Backup answers (2/2) <span class="time">if asked</span></h2>
 <p class="say"><b>"Could your record linking create fake events?"</b> It could. Dropping every lineage with an uncertain link gives 6.76, almost unchanged, and a second person will check the 51 riskiest links blind.</p>
 <p class="say"><b>"Isn't the RQ3 split circular?"</b> The split is an accounting identity, the same idea as index decomposition in energy studies. The evidence is the two separate models for generator size and capacity factor; the identity only shows how they add up.</p>
 <p class="say"><b>"Why 300 versus 100 tonnes per day?"</b> It was fixed before the final model was run, and it happens to match the 1997 policy thresholds. Because 300 is a thin tail, I also report risks in the dense 24 to 120 range.</p></section>
 
+<section data-slide="24"><h2>24 · Resources index <span class="time">if asked</span></h2>
+<p class="say">These are the figures and tables from the thesis. I'll open whichever one is useful for a question.</p></section>
+
+<section data-slide="25"><h2>25 · Figure 1, coverage over time <span class="time">if asked</span></h2>
+<p class="say">Each line measures coverage a different way. The bottom line counts plants, about 41 percent in 2024; the top line counts tonnes of waste, about 80 percent. The space between the lines is why a plant count understates coverage.</p></section>
+
+<section data-slide="26"><h2>26 · Figure 2, entry sample <span class="time">if asked</span></h2>
+<p class="say">This shows how I get from all 23,593 records to the entry model. I drop plants that already had a generator when first seen, require the previous year's data, and end with 15,154 plant-years and 35 first entries.</p></section>
+
+<section data-slide="27"><h2>27 · Figure 3, entry risk by size <span class="time">if asked</span></h2>
+<p class="say">Each dot is the predicted yearly chance of adding a generator, per 1,000 plants, at a given size. The bars show uncertainty. It rises from 0.7 to 3.3 across normal sizes; the 300-tonne point on the right is uncertain because few plants are that big.</p></section>
+
+<section data-slide="28"><h2>28 · Figure 4, old vs new plants <span class="time">if asked</span></h2>
+<p class="say">Panel A: older plants have much smaller generators. Panel B: their capacity factor is not lower. Panel C splits the total gap, and the circles, generator size, are the biggest part every time.</p></section>
+
+<section data-slide="29"><h2>29 · Table 3, plants at both ends <span class="time">if asked</span></h2>
+<p class="say">The two highlighted rows are the same 732 plants in 2005 and 2024: almost no change, 30 to 32 percent. The rise in all records comes from plants leaving the records, mostly without generators, and joining, mostly with them.</p></section>
+
+<section data-slide="30"><h2>30 · Table 4, all checks on size <span class="time">if asked</span></h2>
+<p class="say">Every alternative version of the model keeps the odds ratio above 1, so bigger plants are always more likely to add a generator. The biggest change is holding 24-hour operation fixed, which brings it down to 3.85.</p></section>
+
+<section data-slide="31"><h2>31 · Table 5, splitting the gap <span class="time">if asked</span></h2>
+<p class="say">On a log scale, size plus use plus loading equals the total gap, exactly. Size is the largest part in every row. This is accounting, so it shows where the gap sits, not what caused it.</p></section>
+
 <section class="qa" data-slide="0"><h2>Method questions to rehearse <span class="time">backup</span></h2>
 <h3>What does Firth regression do, in plain words?</h3>
-<p>Ordinary logistic regression can exaggerate effects when events are rare. Firth adds a small penalty that pulls estimates back toward sensible values, which reduces that small-sample bias. It can slightly overstate predicted probabilities, so I also report an intercept-corrected version (Puhr et al., 2017): risks drop by about 6–7%.</p>
+<p>Ordinary logistic regression can exaggerate effects when events are rare. Firth adds a small penalty that pulls estimates back toward sensible values, which reduces that small-sample bias. It can slightly overstate predicted probabilities, so I also report an intercept-corrected version (Puhr et al., 2017): risks drop by about 6-7%.</p>
 <h3>Why resample whole plants in the bootstrap?</h3>
 <p>Each plant appears in many years, so its years are not independent. Resampling whole plants 1,999 times keeps each plant's years together, which gives honest uncertainty intervals.</p>
 <h3>What is one-to-one assignment in the linking?</h3>

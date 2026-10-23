@@ -5,128 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thesis Progress Report</title>
 <style>
+  /* One accent, hairlines instead of cards, square corners throughout. */
   :root {
-    --ink: #1b2a3a;
-    --muted: #5b6b7c;
-    --line: #d5dde5;
-    --bg: #f4f6f8;
-    --card: #ffffff;
-    --accent: #0f7b8a;
-    --accent-soft: #e2f2f4;
-    --warm: #c2571a;
-    --warm-soft: #fbeee5;
-    --ok: #2e7d4f;
-    --ok-soft: #e5f3ea;
-    --wait: #8a6d0f;
-    --wait-soft: #f8f1dc;
-    --track: #e3e8ec;
+    --paper: #f6f6f4;
+    --ink: #1c1f23;
+    --muted: #5f6670;
+    --soft: #9aa1a8;
+    --line: #d6d9d5;
+    --accent: #1f4e8c;
+    --accent-tint: #dbe4f0;
+    --ease: cubic-bezier(.16, 1, .3, 1);
   }
+  @property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
-  /* The stage keeps a 1280-wide design grid but takes the window's aspect
-     ratio, so it fills any desktop window without letterboxing. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums lining-nums; }
   #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-  .slide { position: absolute; inset: 0; background: var(--bg); padding: 48px 72px 52px; display: none; flex-direction: column; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 56px 80px 64px; display: none; flex-direction: column; overflow: hidden; }
   .slide.active { display: flex; }
-  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; min-height: 0; padding-bottom: 8px; }
-  .kicker { font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
-  h1 { font-size: 64px; line-height: 1.1; margin: 0 0 16px; }
-  h2 { font-size: 38px; line-height: 1.15; margin: 0 0 8px; }
-  h3 { font-size: 22px; margin: 0 0 6px; }
-  p { font-size: 22px; line-height: 1.4; margin: 0; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px; min-height: 0; }
+  h1 { font-size: 66px; font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; margin: 0; max-width: 15ch; }
+  h2 { font-size: 40px; font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; margin: 0; max-width: 30ch; }
+  h3 { font-size: 21px; font-weight: 600; margin: 0 0 6px; }
+  p { font-size: 22px; line-height: 1.42; margin: 0; }
   .muted { color: var(--muted); }
   .small { font-size: 17px; }
-  .claim { background: var(--warm-soft); border-left: 6px solid var(--warm); padding: 14px 20px; font-size: 24px; line-height: 1.35; border-radius: 4px; }
-  .claim b { color: var(--warm); }
-  .claim.teal { background: var(--accent-soft); border-color: var(--accent); }
-  .claim.teal b { color: var(--accent); }
-  .row { display: flex; gap: 22px; }
-  .col { flex: 1; min-width: 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-  .card h3 { color: var(--accent); }
-  .center { text-align: center; }
-  .footer { position: absolute; left: 72px; right: 72px; bottom: 20px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
-  /* flow */
-  .flow { display: flex; align-items: stretch; }
-  .node { background: var(--card); border: 2px solid var(--accent); border-radius: 12px; padding: 20px 18px; min-height: 96px; flex: 1; font-size: 19px; line-height: 1.3; text-align: center; display: flex; flex-direction: column; justify-content: center; }
-  .node b { display: block; font-size: 22px; }
-  .node .n { font-size: 30px; font-weight: 800; color: var(--accent); }
-  .node.warm { border-color: var(--warm); }
-  .node.warm .n { color: var(--warm); }
-  .node.grey { border-color: var(--line); }
-  .arrow { display: flex; align-items: center; justify-content: center; width: 40px; flex: 0 0 40px; color: var(--accent); font-size: 30px; font-weight: 700; }
-  .down { text-align: center; color: var(--accent); font-size: 30px; line-height: 1; font-weight: 700; }
-  /* rings */
-  .ring { width: 220px; height: 220px; border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; }
-  .ring .hole { width: 164px; height: 164px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; }
-  /* horizontal bars */
-  .hbar { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
-  .hbar .lbl { width: 200px; font-size: 20px; text-align: right; }
-  .hbar .track { flex: 1; height: 42px; background: var(--track); border-radius: 8px; position: relative; overflow: hidden; }
-  .hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 8px; }
-  .hbar .val { width: 120px; font-size: 22px; font-weight: 800; }
-  /* vertical bars */
-  .bar-wrap { display: flex; align-items: flex-end; justify-content: space-around; height: 300px; border-bottom: 3px solid var(--ink); }
-  .bar { width: 110px; background: var(--accent); border-radius: 8px 8px 0 0; position: relative; }
-  .bar span { position: absolute; top: -34px; left: -10px; right: -10px; text-align: center; font-weight: 800; font-size: 24px; }
-  .bar.tail { background: repeating-linear-gradient(45deg, var(--warm), var(--warm) 10px, #e08a57 10px, #e08a57 20px); }
-  .bar-labels { display: flex; justify-content: space-around; padding-top: 8px; }
-  .bar-labels div { width: 110px; text-align: center; font-size: 18px; color: var(--muted); }
-  /* diverging bars */
-  .div-head { display: flex; font-size: 20px; font-weight: 700; margin-left: 170px; }
-  .div-row { display: flex; align-items: center; margin: 18px 0; }
-  .div-row .lbl { width: 170px; font-size: 22px; }
-  .div-half { flex: 1; height: 50px; position: relative; }
-  .div-half.left { border-right: 3px solid var(--ink); }
-  .div-half .fill { position: absolute; top: 0; bottom: 0; border-radius: 6px; display: flex; align-items: center; padding: 0 12px; font-size: 20px; font-weight: 800; color: #fff; white-space: nowrap; }
-  .div-half.left .fill { right: 0; background: var(--warm); }
-  .div-half.right .fill { left: 0; background: var(--accent); }
-  .eq { font-family: Georgia, "Times New Roman", serif; font-size: 52px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 36px 24px; }
-  /* timeline */
-  .timeline { position: relative; height: 150px; margin: 0 20px; }
-  .timeline .axis { position: absolute; left: 0; right: 0; top: 62px; height: 5px; background: var(--ink); }
-  .tick { position: absolute; top: 52px; width: 3px; height: 26px; background: var(--ink); }
-  .tick span { position: absolute; top: 32px; left: -26px; width: 56px; text-align: center; font-size: 18px; }
-  .gap { position: absolute; top: 44px; height: 42px; border-radius: 6px; background: var(--warm); }
-  .gap-label { position: absolute; top: 0; font-size: 19px; font-weight: 700; color: var(--warm); white-space: nowrap; }
-  /* icons and chips */
-  .icon { width: 64px; height: 64px; border-radius: 14px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
-  .big { font-size: 54px; font-weight: 800; color: var(--accent); line-height: 1.05; margin: 6px 0 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-  .chip { background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 14px 26px; font-size: 24px; font-weight: 600; }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .tile { background: var(--card); border: 2px solid var(--line); border-top: 6px solid var(--warm); border-radius: 12px; padding: 26px 20px; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 26px; font-weight: 700; }
-  .tile span { font-size: 18px; font-weight: 400; color: var(--muted); margin-top: 6px; }
-  .tall { min-height: 150px; }
-  .chip.warm { border-color: var(--warm); color: var(--warm); }
-  .chip.teal { border-color: var(--accent); color: var(--accent); }
-  /* comparator grid */
-  .cmp { display: grid; grid-template-columns: 220px 1fr 44px 1fr; gap: 12px 0; align-items: stretch; }
-  .cmp .who { background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 12px 0 0 12px; padding: 14px 16px; font-size: 20px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
-  .cmp .who span { font-size: 15px; font-weight: 400; opacity: .8; }
-  .cmp .them { background: var(--card); border: 2px solid var(--ink); border-left: none; border-radius: 0 12px 12px 0; padding: 14px 18px; font-size: 20px; display: flex; align-items: center; }
-  .cmp .us { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 12px; padding: 14px 18px; font-size: 20px; font-weight: 600; display: flex; align-items: center; }
-  .cmp-head { font-size: 16px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
-  /* policy chart */
-  .pol { display: flex; align-items: flex-end; justify-content: space-around; height: 280px; border-bottom: 3px solid var(--ink); }
-  .pol .grp { display: flex; align-items: flex-end; gap: 10px; }
-  .pol .b { width: 70px; border-radius: 8px 8px 0 0; position: relative; }
-  .pol .b span { position: absolute; top: -30px; left: -14px; right: -14px; text-align: center; font-size: 20px; font-weight: 800; }
-  .pol-labels { display: flex; justify-content: space-around; padding-top: 8px; font-size: 19px; }
-  .legend { display: flex; gap: 22px; font-size: 17px; color: var(--muted); margin-top: 10px; }
-  .legend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 8px; }
-  img.fig { width: 100%; max-height: 440px; object-fit: contain; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-  /* progress */
-  .progressbar { height: 24px; background: var(--track); border-radius: 12px; overflow: hidden; display: flex; }
-  .progressbar div { height: 100%; }
-  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
-  .check { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; font-size: 19px; }
-  .dot { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 30px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 800; }
-  .dot.done { background: var(--ok); }
-  .dot.doing { background: #d9b84a; }
-  .dot.todo { background: #b8c2cb; }
-  #nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: var(--muted); font: 13px "Helvetica Neue", Arial, sans-serif; opacity: .8; }
-  #progress { position: absolute; left: 0; top: 0; height: 6px; background: var(--accent); transition: width .2s; }
+  .accent { color: var(--accent); }
+  .num { font-weight: 600; letter-spacing: -0.02em; }
+  .big { font-size: 64px; line-height: 1; }
+  .huge { font-size: 96px; line-height: .95; }
+  .rule { border-top: 1px solid var(--ink); padding: 16px 0 18px; }
+  .hair { border-top: 1px solid var(--line); padding: 16px 0 18px; }
+  .tall-rows > * { padding-top: var(--row, 26px) !important; padding-bottom: var(--row, 26px) !important; }
+  .tall-rows .arrow { padding-top: 24px !important; }
+  .statement { font-size: 28px; line-height: 1.32; max-width: 40ch; border-left: 3px solid var(--accent); padding-left: 22px; }
+  .grid { display: grid; gap: 28px 40px; }
+  .footer { position: absolute; left: 80px; right: 80px; bottom: 24px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .arrow { color: var(--soft); font-size: 22px; align-self: start; }
+  /* data marks */
+  .ring { --p: var(--to); width: 210px; height: 210px; border-radius: 50%; background: conic-gradient(var(--c, var(--accent)) calc(var(--p) * 1%), var(--line) 0); display: grid; place-items: center; }
+  .ring::after { content: ""; width: 168px; height: 168px; border-radius: 50%; background: var(--paper); grid-area: 1 / 1; }
+  .ring > span { grid-area: 1 / 1; z-index: 1; font-size: 44px; font-weight: 600; }
+  .hrow { display: grid; grid-template-columns: 180px 1fr 90px; align-items: center; gap: 16px; font-size: 20px; }
+  .hbar { height: 30px; background: var(--accent); transform-origin: left center; }
+  .vbars { display: flex; align-items: flex-end; justify-content: space-around; height: 300px; border-bottom: 2px solid var(--ink); }
+  .vbar { width: 96px; background: var(--accent); position: relative; transform-origin: bottom center; }
+  .vbar span { position: absolute; top: -34px; left: -20px; right: -20px; text-align: center; font-size: 24px; font-weight: 600; }
+  .vbar.tail { background: repeating-linear-gradient(135deg, var(--accent) 0 9px, var(--accent-tint) 9px 18px); }
+  .vlabels { display: flex; justify-content: space-around; padding-top: 10px; font-size: 18px; color: var(--muted); }
+  .vlabels div { width: 96px; text-align: center; }
+  .div-row { display: grid; grid-template-columns: 170px 1fr 1fr; align-items: center; height: 58px; }
+  .div-left { position: relative; height: 42px; border-right: 2px solid var(--ink); }
+  .div-right { position: relative; height: 42px; }
+  .div-left i, .div-right i { position: absolute; top: 0; bottom: 0; font-style: normal; font-size: 19px; font-weight: 600; display: flex; align-items: center; padding: 0 12px; white-space: nowrap; color: #fff; }
+  .div-left i { right: 0; background: var(--accent); transform-origin: right center; }
+  .div-right i { left: 0; background: var(--soft); transform-origin: left center; }
+  .timeline { position: relative; height: 170px; }
+  .timeline .axis { position: absolute; left: 0; right: 0; top: 60px; height: 2px; background: var(--ink); }
+  .tick { position: absolute; top: 52px; width: 2px; height: 18px; background: var(--ink); }
+  .tick span { position: absolute; top: 26px; left: -28px; width: 58px; text-align: center; font-size: 17px; color: var(--muted); }
+  .gap { position: absolute; top: 48px; height: 26px; background: var(--accent); transform-origin: left center; }
+  .gap-label { position: absolute; top: 4px; font-size: 18px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .pol { display: flex; align-items: flex-end; justify-content: space-around; height: 260px; border-bottom: 2px solid var(--ink); }
+  .pol .pair { display: flex; align-items: flex-end; gap: 10px; }
+  .pol .b { width: 64px; position: relative; transform-origin: bottom center; }
+  .pol .b span { position: absolute; top: -28px; left: -16px; right: -16px; text-align: center; font-size: 19px; font-weight: 600; }
+  .legend { display: flex; gap: 26px; font-size: 16px; color: var(--muted); }
+  .legend i { display: inline-block; width: 14px; height: 14px; vertical-align: -1px; margin-right: 8px; }
+  img.fig { width: 100%; max-height: 420px; object-fit: contain; display: block; mix-blend-mode: multiply; }
+  .check { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .check b { color: var(--accent); }
+  .check.open b { color: var(--soft); }
+  .tag { font-size: 15px; color: var(--accent); font-weight: 600; margin-top: 6px; }
+  .res { display: grid; grid-template-columns: 1.7fr 1fr; gap: 44px; align-items: center; }
+  .res img { width: 100%; max-height: 470px; object-fit: contain; display: block; mix-blend-mode: multiply; }
+  .res.stack { grid-template-columns: 1fr !important; gap: 30px; }
+  .res.stack .note { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .res.stack .note h3 { margin-top: 0; grid-row: 1; }
+  .res.stack .note p { grid-row: 2; }
+  .note h3 { font-size: 19px; margin-top: 18px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p { font-size: 18px; color: var(--muted); }
+  table.data { border-collapse: collapse; width: 100%; font-size: 17px; }
+  table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 15px; padding: 0 10px 8px 0; border-bottom: 1px solid var(--ink); }
+  table.data td { padding: .45em 10px .45em 0; border-bottom: 1px solid var(--line); }
+  table.data td.n, table.data th.n { text-align: right; }
+  table.data tr.hl td { color: var(--accent); font-weight: 600; }
+  #nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: var(--muted); font: 13px "Avenir Next", Arial, sans-serif; }
+  #progress { position: absolute; left: 0; top: 0; height: 4px; background: var(--accent); transition: width .4s var(--ease); }
+
+  /* Motion: elements enter in reading order and charts grow from their
+     baseline, so the eye follows the argument. Off under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active .in { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 85ms); }
+    .slide.active .hbar, .slide.active .div-left i, .slide.active .div-right i, .slide.active .gap { animation: growx .9s var(--ease) both; animation-delay: calc(350ms + var(--j, 0) * 90ms); }
+    .slide.active .vbar, .slide.active .pol .b { animation: growy .9s var(--ease) both; animation-delay: calc(350ms + var(--j, 0) * 90ms); }
+    .slide.active .ring { animation: sweep 1.2s var(--ease) both; animation-delay: calc(250ms + var(--j, 0) * 120ms); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes sweep { from { --p: 0; } to { --p: var(--to); } }
 </style>
 </head>
 <body>
@@ -135,428 +114,554 @@
 <!-- 1 Title -->
 <section class="slide">
   <div class="body">
-    <div>
-      <div class="kicker">Graduation thesis · progress report</div>
-      <h1>Three Margins of Electricity Recovery</h1>
-      <p class="muted" style="font-size:26px">Japan's municipal incinerators, FY2005–FY2024</p>
+    <div class="grid" style="grid-template-columns: 1.6fr 1fr; align-items: center;">
+      <div>
+        <p class="muted in" style="font-size:20px;margin-bottom:22px">Graduation thesis progress report</p>
+        <h1 class="in">Three Margins of Electricity Recovery</h1>
+        <p class="muted in" style="margin-top:22px">Japan's municipal incinerators, FY2005-FY2024</p>
+      </div>
+      <div class="in" style="display:flex;flex-direction:column;gap:18px">
+        <div class="rule"><h3>Coverage</h3><p class="muted small">Who has generators?</p></div>
+        <div class="hair"><h3>Entry</h3><p class="muted small">Who adds one?</p></div>
+        <div class="hair"><h3>Components</h3><p class="muted small">Why do newer plants make more?</p></div>
+      </div>
     </div>
-    <div class="flow">
-      <div class="node grey"><b style="color:var(--accent)">Coverage</b>Who has generators?</div><div class="arrow">→</div>
-      <div class="node grey"><b style="color:var(--accent)">Entry</b>Who adds one?</div><div class="arrow">→</div>
-      <div class="node grey"><b style="color:var(--accent)">Components</b>Why do new plants make more?</div>
-    </div>
-    <p style="font-size:21px">Pann Phetra · 13223029 · Supervisor: Prof. Han Ji · Ritsumeikan APU · 23 October 2026</p>
+    <div class="in small muted" style="line-height:1.6">Pann Phetra, student ID 13223029<br>Supervisor: Prof. Han Ji, Ritsumeikan Asia Pacific University<br>23 October 2026</div>
   </div>
 </section>
 
 <!-- 2 At a glance -->
 <section class="slide">
-  <div class="kicker">At a glance</div>
-  <h2>Three questions, three findings</h2>
+  <h2 class="in">Three questions, three findings</h2>
   <div class="body">
-    <div class="row">
-      <div class="col card center">
-        <div class="icon"><svg width="34" height="34" viewBox="0 0 30 30"><rect x="3" y="15" width="6" height="12" fill="#0f7b8a"/><rect x="12" y="8" width="6" height="19" fill="#0f7b8a"/><rect x="21" y="3" width="6" height="24" fill="#0f7b8a"/></svg></div>
-        <h3>Coverage</h3><div class="big">41% → 80%</div><p class="muted">of plants vs of waste</p>
-      </div>
-      <div class="col card center">
-        <div class="icon"><svg width="34" height="34" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#0f7b8a" stroke-width="3"/><path d="M15 8v8l5 3" stroke="#0f7b8a" stroke-width="3" fill="none"/></svg></div>
-        <h3>Entry</h3><div class="big">Rare</div><p class="muted">likelier in big, continuous plants</p>
-      </div>
-      <div class="col card center">
-        <div class="icon"><svg width="34" height="34" viewBox="0 0 30 30"><path d="M17 2 6 17h8l-2 11 12-16h-8z" fill="#0f7b8a"/></svg></div>
-        <h3>Components</h3><div class="big">−79% kW</div><p class="muted">smaller generators; capacity factor not lower</p>
-      </div>
+    <div class="grid in" style="grid-template-columns: 1.2fr 1fr 1fr;">
+      <div class="rule"><p class="muted small">Coverage</p><div class="big num accent"><span data-count="41">41</span>%</div><p style="margin-top:8px">of plants burn <b data-count="80">80</b>% of the waste</p></div>
+      <div class="rule"><p class="muted small">Entry</p><div class="big num">Rare</div><p style="margin-top:8px">likelier in big, continuous plants</p></div>
+      <div class="rule"><p class="muted small">Components</p><div class="big num"><span data-count="-79">-79</span>% kW</div><p style="margin-top:8px">older plants; capacity factor not lower</p></div>
     </div>
-    <div class="claim">Most of the rise came from <b>plants entering and leaving the records</b>, not from old plants adding generators.</div>
+    <p class="statement in">Most of the rise came from plants entering and leaving the records, not from old plants adding generators.</p>
   </div>
 </section>
 
 <!-- 3 Puzzle -->
 <section class="slide">
-  <div class="kicker">The puzzle</div>
-  <h2>41% of incinerators generate electricity. Is that low?</h2>
+  <h2 class="in">41% of incinerators generate electricity. Is that low?</h2>
   <div class="body">
-    <div class="row">
-      <div class="col card center"><div class="ring" style="background:conic-gradient(var(--muted) 0 41.1%, var(--track) 0)"><div class="hole" style="color:var(--muted)">41%</div></div><h3 style="color:var(--ink)">of plants</h3></div>
-      <div class="col card center"><div class="ring" style="background:conic-gradient(var(--accent) 0 80.1%, var(--track) 0)"><div class="hole" style="color:var(--accent)">80%</div></div><h3 style="color:var(--ink)">of waste</h3></div>
-      <div class="col card center"><div class="ring" style="background:conic-gradient(var(--accent) 0 70.5%, var(--track) 0)"><div class="hole" style="color:var(--accent)">70%</div></div><h3 style="color:var(--ink)">of capacity</h3></div>
+    <div class="grid in" style="grid-template-columns: repeat(3, 1fr); justify-items: center; text-align: center;">
+      <div><div class="ring" style="--to:41.1;--c:var(--soft);--j:0"><span>41%</span></div><p style="margin-top:16px"><b>of plants</b></p></div>
+      <div><div class="ring" style="--to:80.1;--j:1"><span>80%</span></div><p style="margin-top:16px"><b>of waste</b></p></div>
+      <div><div class="ring" style="--to:70.5;--j:2"><span>70%</span></div><p style="margin-top:16px"><b>of capacity</b></p></div>
     </div>
-    <div class="claim">It depends on the <b>denominator</b>: big plants generate.</div>
+    <p class="statement in">It depends on the denominator. The big plants are the ones that generate.</p>
   </div>
 </section>
 
 <!-- 4 Why it matters -->
 <section class="slide">
-  <div class="kicker">Why this paper matters</div>
-  <h2>The gap, what this adds, and who it helps</h2>
+  <h2 class="in">Why this paper matters</h2>
   <div class="body">
-    <div class="row">
-      <div class="col card" style="border-top:6px solid var(--warm);padding:28px 24px;min-height:330px">
-        <h3 style="color:var(--warm);font-size:26px">The gap</h3>
-        <p>Japan reports a <b>plant count</b>. Studies look at one plant group at a time.</p>
-        <p class="muted" style="margin-top:12px">No one had linked 20 years of records across the ID breaks.</p>
-      </div>
-      <div class="col card" style="border-top:6px solid var(--accent);padding:28px 24px;min-height:330px">
-        <h3 style="font-size:26px">What this adds</h3>
-        <p>One linked national panel, read <b>three ways</b>: coverage, entry, components.</p>
-        <p class="muted" style="margin-top:12px">Shows which number answers which question.</p>
-      </div>
-      <div class="col card" style="border-top:6px solid var(--ok);padding:28px 24px;min-height:330px">
-        <h3 style="color:var(--ok);font-size:26px">Who it helps</h3>
-        <p><b>Ministry and prefectures:</b> report waste coverage, track consolidation.</p>
-        <p class="muted" style="margin-top:12px"><b>Researchers:</b> a reusable panel. <b>Society:</b> honest numbers.</p>
-      </div>
+    <div class="grid in tall-rows" style="grid-template-columns: 240px 1fr; row-gap: 0;">
+      <h3 class="rule" style="font-size:24px">The gap</h3>
+      <div class="rule"><p>Japan reports a plant count, and studies look at one group of plants at a time.</p><p class="muted small" style="margin-top:6px">Nobody had linked 20 years of records across the ID breaks.</p></div>
+      <h3 class="hair" style="font-size:24px">What this adds</h3>
+      <div class="hair"><p>One linked national panel, read three ways: coverage, entry, components.</p><p class="muted small" style="margin-top:6px">It shows which number answers which question.</p></div>
+      <h3 class="hair" style="font-size:24px">Who it helps</h3>
+      <div class="hair"><p>The Ministry and prefectures can report waste coverage and track consolidation.</p><p class="muted small" style="margin-top:6px">Researchers get a reusable panel. Society gets honest numbers.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 5 Research questions -->
 <section class="slide">
-  <div class="kicker">Research questions</div>
-  <h2>Each question, its own group of plants</h2>
+  <h2 class="in">Each question uses its own group of plants</h2>
   <div class="body">
-    <div class="hbar"><div class="lbl"><b>RQ1</b> Coverage</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">23,593</div></div>
-    <div class="hbar"><div class="lbl"><b>RQ2</b> Entry</div><div class="track"><div class="fill" style="width:64.2%"></div></div><div class="val">15,154</div></div>
-    <div class="hbar"><div class="lbl"><b>RQ3</b> Components</div><div class="track"><div class="fill" style="width:27.6%"></div></div><div class="val">6,511</div></div>
-    <div class="row">
-      <div class="col card center"><p>Who has generators, by count vs by waste?</p></div>
-      <div class="col card center"><p>Which plants add one?</p></div>
-      <div class="col card center"><p>Generator size or operation?</p></div>
+    <div class="in" style="display:flex;flex-direction:column;gap:30px">
+      <div class="hrow"><div><b>RQ1</b> Coverage</div><div class="hbar" style="height:44px;width:100%;--j:0"></div><div class="num">23,593</div></div>
+      <p class="muted" style="font-size:20px;margin:-20px 0 0 196px">Who has generators, by count and by waste?</p>
+      <div class="hrow"><div><b>RQ2</b> Entry</div><div class="hbar" style="height:44px;width:64.2%;--j:1"></div><div class="num">15,154</div></div>
+      <p class="muted" style="font-size:20px;margin:-20px 0 0 196px">Which plants without a generator add one?</p>
+      <div class="hrow"><div><b>RQ3</b> Components</div><div class="hbar" style="height:44px;width:27.6%;--j:2"></div><div class="num">6,511</div></div>
+      <p class="muted" style="font-size:20px;margin:-20px 0 0 196px">Is the old-new gap generator size or operation?</p>
     </div>
-    <p class="small muted center">Plant-year records in each analysis</p>
+    <p class="small muted in">Plant-year records in each analysis.</p>
   </div>
 </section>
 
 <!-- 6 Pipeline -->
 <section class="slide">
-  <div class="kicker">Data</div>
-  <h2>From 20 spreadsheets to three samples</h2>
+  <h2 class="in">From 20 spreadsheets to three samples</h2>
   <div class="body">
-    <div class="flow">
-      <div class="node"><span class="n">20</span>Ministry workbooks<br><span class="small muted">FY2005–24</span></div><div class="arrow">→</div>
-      <div class="node"><span class="n">23,593</span>records</div><div class="arrow">→</div>
-      <div class="node warm"><span class="n">Link</span>each plant across years</div><div class="arrow">→</div>
-      <div class="node"><span class="n">1,690</span>facility histories</div>
+    <div class="in" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:18px;align-items:start">
+      <div class="rule"><div class="big num">20</div><p class="muted small">Ministry workbooks, FY2005-24</p></div><div class="arrow" style="font-size:30px;padding-top:24px">→</div>
+      <div class="rule"><div class="big num" data-count="23593">23,593</div><p class="muted small">records</p></div><div class="arrow" style="font-size:30px;padding-top:24px">→</div>
+      <div class="rule" style="border-color:var(--accent)"><div class="big num accent">Link</div><p class="muted small">each plant across years</p></div><div class="arrow" style="font-size:30px;padding-top:24px">→</div>
+      <div class="rule"><div class="big num" data-count="1690">1,690</div><p class="muted small">facility histories</p></div>
     </div>
-    <div class="down">↓</div>
-    <div class="flow">
-      <div class="node grey"><b>RQ1</b>23,593 rows</div><div class="arrow"></div>
-      <div class="node grey"><b>RQ2</b>15,154 rows · 35 events</div><div class="arrow"></div>
-      <div class="node grey"><b>RQ3</b>6,511 rows</div>
+    <div class="grid in" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="hair"><h3>RQ1</h3><p class="muted small">23,593 rows</p></div>
+      <div class="hair"><h3>RQ2</h3><p class="muted small">15,154 rows, 35 events</p></div>
+      <div class="hair"><h3>RQ3</h3><p class="muted small">6,511 rows</p></div>
     </div>
-    <div class="claim teal"><b>Reproducible:</b> every number is generated by code.</div>
+    <p class="muted in">Every number in the thesis is generated by code from the raw files.</p>
   </div>
 </section>
 
 <!-- 7 Linkage -->
 <section class="slide">
-  <div class="kicker">Linking</div>
-  <h2>The official facility ID breaks twice</h2>
+  <h2 class="in">The official facility ID breaks twice</h2>
   <div class="body">
-    <div class="timeline">
+    <div class="timeline in">
       <div class="axis"></div>
-      <div class="gap" style="left:26.3%;width:10.5%"></div>
-      <div class="gap-label" style="left:23%">FY2010–12: no IDs</div>
-      <div class="gap" style="left:73.7%;width:5.2%"></div>
-      <div class="gap-label" style="left:66%">2020: all IDs changed</div>
+      <div class="gap" style="left:26.3%;width:10.5%;--j:0"></div>
+      <div class="gap-label" style="left:23%">FY2010-12: no IDs</div>
+      <div class="gap" style="left:73.7%;width:5.2%;--j:1"></div>
+      <div class="gap-label" style="left:66%">2020: every ID changed</div>
       <div class="tick" style="left:0%"><span>2005</span></div>
       <div class="tick" style="left:26.3%"><span>2010</span></div>
       <div class="tick" style="left:52.6%"><span>2015</span></div>
       <div class="tick" style="left:78.9%"><span>2020</span></div>
       <div class="tick" style="left:100%"><span>2024</span></div>
     </div>
-    <div class="flow">
-      <div class="node warm tall"><b>Without linking</b>fake closures and new plants</div><div class="arrow">→</div>
-      <div class="node tall"><b>Match records</b>name · place · size · code</div><div class="arrow">→</div>
-      <div class="node tall"><span class="n">1,064</span>re-linked across 2020 (97%)</div>
+    <div class="grid in" style="grid-template-columns: 1fr 1fr 1.2fr;">
+      <div class="rule"><h3 style="font-size:26px">Without linking</h3><p class="muted">Fake closures and fake new plants in 2020.</p></div>
+      <div class="rule"><h3 style="font-size:26px">Match records</h3><p class="muted">Name, place, size and code, one to one.</p></div>
+      <div class="rule" style="border-color:var(--accent)"><div class="big num accent" data-count="1064">1,064</div><p class="muted small">plants re-linked across 2020 (97%)</p></div>
     </div>
   </div>
 </section>
 
 <!-- 8 Prior studies -->
 <section class="slide">
-  <div class="kicker">Prior studies</div>
-  <h2>What they did → how I use it</h2>
+  <h2 class="in">What earlier studies did, and how I use it</h2>
   <div class="body">
-    <div class="cmp">
-      <div class="cmp-head">Study</div><div class="cmp-head" style="padding-left:18px">Their method</div><div></div><div class="cmp-head" style="padding-left:18px">In this thesis</div>
-      <div class="who">Sasao 2018<span>Japan</span></div><div class="them">Regression on repeated plant data</div><div class="arrow">→</div><div class="us">+ linked histories, first entry</div>
-      <div class="who">Shino 2019<span>Tokyo</span></div><div class="them">Electricity per tonne</div><div class="arrow">→</div><div class="us">Split into three parts</div>
-      <div class="who">Cui et al. 2026<span>China</span></div><div class="them">Efficiency hierarchy by size</div><div class="arrow">→</div><div class="us">Hierarchy in coverage</div>
-      <div class="who">Liu et al. 2025<span>China</span></div><div class="them">Expansion vs effectiveness</div><div class="arrow">→</div><div class="us">New plants vs upgrades</div>
-      <div class="who">Chen; Yeh<span>Taiwan</span></div><div class="them">Cost-based frontier (DEA)</div><div class="arrow">→</div><div class="us">Observable parts, no cost data</div>
+    <div class="in" style="display:grid;grid-template-columns:200px 1fr 40px 1fr;font-size:20px">
+      <div class="muted small" style="padding-bottom:8px">Study</div><div class="muted small">Their method</div><div></div><div class="muted small">In this thesis</div>
+      <div class="rule"><b>Sasao 2018</b><br><span class="muted small">Japan</span></div><div class="rule">Regression on repeated plant data</div><div class="rule arrow">→</div><div class="rule accent"><b>Adds linked histories and first entry</b></div>
+      <div class="hair"><b>Shino 2019</b><br><span class="muted small">Tokyo</span></div><div class="hair">Electricity per tonne</div><div class="hair arrow">→</div><div class="hair accent"><b>Splits it into three parts</b></div>
+      <div class="hair"><b>Cui et al. 2026</b><br><span class="muted small">China</span></div><div class="hair">Efficiency hierarchy by size</div><div class="hair arrow">→</div><div class="hair accent"><b>Finds the hierarchy in coverage</b></div>
+      <div class="hair"><b>Liu et al. 2025</b><br><span class="muted small">China</span></div><div class="hair">Expansion vs effectiveness</div><div class="hair arrow">→</div><div class="hair accent"><b>Separates new plants from upgrades</b></div>
+      <div class="hair"><b>Chen; Yeh</b><br><span class="muted small">Taiwan</span></div><div class="hair">Cost-based frontier (DEA)</div><div class="hair arrow">→</div><div class="hair accent"><b>Observable parts, no cost data</b></div>
     </div>
   </div>
 </section>
 
 <!-- 9 Methods -->
 <section class="slide">
-  <div class="kicker">Methods</div>
-  <h2>Each tool fixes one data problem</h2>
+  <h2 class="in">Each method fixes one problem in the data</h2>
   <div class="body">
-    <div class="cmp" style="grid-template-columns:1fr 44px 1fr">
-      <div class="node warm">Annual data, uneven lengths</div><div class="arrow">→</div><div class="node"><b>Event-history model</b><span class="small muted">Allison 1982; Beck et al. 1998</span></div>
-      <div class="node warm">Only 35 entry events</div><div class="arrow">→</div><div class="node"><b>Firth regression</b><span class="small muted">Firth 1993</span></div>
-      <div class="node warm">Same plant, many years</div><div class="arrow">→</div><div class="node"><b>Whole-plant bootstrap</b><span class="small muted">1,999 resamples</span></div>
-      <div class="node warm">Links could be wrong</div><div class="arrow">→</div><div class="node grey"><b>Blind link review</b><span class="small muted">Harron et al. 2020 · worksheet ready, not yet done</span></div>
+    <div class="in tall-rows" style="display:grid;grid-template-columns:1fr 50px 1.1fr;font-size:26px">
+      <div class="rule">Annual data, uneven lengths</div><div class="rule arrow">→</div><div class="rule"><b>Event-history model</b> <span class="muted small">Allison 1982</span></div>
+      <div class="hair">Only 35 entry events</div><div class="hair arrow">→</div><div class="hair"><b>Firth regression</b> <span class="muted small">Firth 1993</span></div>
+      <div class="hair">Same plant, many years</div><div class="hair arrow">→</div><div class="hair"><b>Whole-plant bootstrap</b> <span class="muted small">1,999 resamples</span></div>
+      <div class="hair">Links could be wrong</div><div class="hair arrow">→</div><div class="hair"><b>Blind link review</b> <span class="muted small">ready, not yet done</span></div>
     </div>
   </div>
 </section>
 
-<!-- 10 Method flow -->
+<!-- 10 Methods in plain words -->
 <section class="slide">
-  <div class="kicker">Method</div>
-  <h2>What happens for each question</h2>
+  <h2 class="in">The methods, in plain words</h2>
   <div class="body">
-    <div class="flow" style="font-size:22px;min-height:118px"><div class="node grey" style="flex:0 0 130px"><b>RQ1</b></div><div class="arrow">→</div><div class="node">3 coverage ratios</div><div class="arrow">→</div><div class="node">Same plants, 2005 vs 2024</div><div class="arrow">→</div><div class="node warm"><b>New vs upgraded</b></div></div>
-    <div class="flow" style="font-size:22px;min-height:118px"><div class="node grey" style="flex:0 0 130px"><b>RQ2</b></div><div class="arrow">→</div><div class="node">Plants without generators</div><div class="arrow">→</div><div class="node">Firth model + checks</div><div class="arrow">→</div><div class="node warm"><b>Annual entry risk</b></div></div>
-    <div class="flow" style="font-size:22px;min-height:118px"><div class="node grey" style="flex:0 0 130px"><b>RQ3</b></div><div class="arrow">→</div><div class="node">Split MWh per tonne</div><div class="arrow">→</div><div class="node">Compare plant cohorts</div><div class="arrow">→</div><div class="node warm"><b>Which part matters</b></div></div>
+    <div class="grid in" style="grid-template-columns: 1fr 1fr; gap: 22px 56px;">
+      <div class="rule"><h3>Event-history model</h3><p class="small">Follows each plant year by year and asks one question: did it add a generator this year?</p><p class="tag">RQ2</p></div>
+      <div class="rule"><h3>Logistic regression and odds ratio</h3><p class="small">Estimates how the chance of that event changes with a plant's features. An odds ratio of 6.7 means a 300 t/day plant has about 6.7 times the odds of a 100 t/day plant.</p><p class="tag">RQ2</p></div>
+      <div class="hair"><h3>Firth correction</h3><p class="small">A small adjustment that keeps the estimates sensible when the event is rare, as here with only 35 entries.</p><p class="tag">RQ2</p></div>
+      <div class="hair"><h3>Bootstrap</h3><p class="small">Re-draws the plants 1,999 times and re-runs the model each time, to see how much the answer could move by chance.</p><p class="tag">RQ2</p></div>
+      <div class="hair"><h3>Regression with controls</h3><p class="small">Compares old and new plants of the same size, technology and year, so a gap is not just because one group is bigger.</p><p class="tag">RQ3</p></div>
+      <div class="hair"><h3>Decomposition</h3><p class="small">Splits a total into parts that add up exactly, like splitting a bill into food, drinks and tip.</p><p class="tag">RQ1 and RQ3</p></div>
+    </div>
   </div>
 </section>
 
-<!-- 11 RQ1 -->
+<!-- 11 Method flow -->
 <section class="slide">
-  <div class="kicker">Result · RQ1</div>
-  <h2>Most of the rise came from fleet turnover</h2>
+  <h2 class="in">What happens for each question</h2>
   <div class="body">
-    <div class="row" style="align-items:center">
-      <div class="col"><img class="fig" src="../../figures/figure1_two_part_framework.png" alt="Share of facilities, throughput and capacity with generation, FY2005-FY2024"></div>
-      <div class="col">
-        <p class="small muted">Share with generators</p>
-        <div class="hbar"><div class="lbl" style="width:150px">Left records</div><div class="track"><div class="fill" style="width:11.3%;background:var(--muted)"></div></div><div class="val" style="width:70px">11%</div></div>
-        <div class="hbar"><div class="lbl" style="width:150px">Stayed 2005</div><div class="track"><div class="fill" style="width:29.9%"></div></div><div class="val" style="width:70px">30%</div></div>
-        <div class="hbar"><div class="lbl" style="width:150px">Stayed 2024</div><div class="track"><div class="fill" style="width:32.1%"></div></div><div class="val" style="width:70px">32%</div></div>
-        <div class="hbar"><div class="lbl" style="width:150px">Joined records</div><div class="track"><div class="fill" style="width:64.5%;background:var(--warm)"></div></div><div class="val" style="width:70px">65%</div></div>
+    <div class="in tall-rows" style="display:grid;grid-template-columns:110px 1fr 44px 1fr 44px 1fr;font-size:27px;--row:40px">
+      <div class="rule"><b>RQ1</b></div><div class="rule">Three coverage ratios</div><div class="rule arrow">→</div><div class="rule">Same plants, 2005 vs 2024</div><div class="rule arrow">→</div><div class="rule accent"><b>New plants vs upgrades</b></div>
+      <div class="hair"><b>RQ2</b></div><div class="hair">Plants without generators</div><div class="hair arrow">→</div><div class="hair">Firth model and checks</div><div class="hair arrow">→</div><div class="hair accent"><b>Annual entry risk</b></div>
+      <div class="hair"><b>RQ3</b></div><div class="hair">Split MWh per tonne</div><div class="hair arrow">→</div><div class="hair">Compare plant cohorts</div><div class="hair arrow">→</div><div class="hair accent"><b>Which part matters</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 RQ1 -->
+<section class="slide">
+  <h2 class="in">Most of the rise came from fleet turnover</h2>
+  <div class="body">
+    <div class="grid in" style="grid-template-columns: 1.15fr 1fr; align-items: center;">
+      <img class="fig" src="../../figures/figure1_two_part_framework.png" alt="Share of facilities, throughput and capacity with generation, FY2005-FY2024">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="muted small">Share with generators</p>
+        <div class="hrow" style="grid-template-columns:150px 1fr 60px"><div>Left records</div><div class="hbar" style="width:11.3%;background:var(--soft);--j:0"></div><div class="num">11%</div></div>
+        <div class="hrow" style="grid-template-columns:150px 1fr 60px"><div>Stayed, 2005</div><div class="hbar" style="width:29.9%;background:var(--soft);--j:1"></div><div class="num">30%</div></div>
+        <div class="hrow" style="grid-template-columns:150px 1fr 60px"><div>Stayed, 2024</div><div class="hbar" style="width:32.1%;background:var(--soft);--j:2"></div><div class="num">32%</div></div>
+        <div class="hrow" style="grid-template-columns:150px 1fr 60px"><div>Joined records</div><div class="hbar" style="width:64.5%;--j:3"></div><div class="num accent">65%</div></div>
       </div>
     </div>
-    <div class="claim"><b>+19.5</b> points = <b>+2.2</b> continuing plants + <b>9.0</b> joining + <b>8.3</b> leaving records.</div>
+    <p class="statement in">+19.5 points = 2.2 from continuing plants, 9.0 from plants joining the records, 8.3 from plants leaving.</p>
   </div>
 </section>
 
-<!-- 12 RQ2 -->
+<!-- 13 RQ2 -->
 <section class="slide">
-  <div class="kicker">Result · RQ2</div>
-  <h2>Adding a generator is rare, more so in small plants</h2>
+  <h2 class="in">Adding a generator is rare, and rarer in small plants</h2>
   <div class="body">
-    <div class="row" style="align-items:flex-end">
-      <div class="col" style="flex:1.4">
-        <div class="bar-wrap">
-          <div class="bar" style="height:11px"><span>0.7</span></div>
-          <div class="bar" style="height:22px"><span>1.4</span></div>
-          <div class="bar" style="height:41px"><span>2.5</span></div>
-          <div class="bar" style="height:53px"><span>3.3</span></div>
-          <div class="bar tail" style="height:266px"><span>16.7</span></div>
+    <div class="grid in" style="grid-template-columns: 1.45fr 1fr; align-items: end;">
+      <div>
+        <div class="vbars">
+          <div class="vbar" style="height:11px;--j:0"><span>0.7</span></div>
+          <div class="vbar" style="height:22px;--j:1"><span>1.4</span></div>
+          <div class="vbar" style="height:41px;--j:2"><span>2.5</span></div>
+          <div class="vbar" style="height:53px;--j:3"><span>3.3</span></div>
+          <div class="vbar tail" style="height:266px;--j:4"><span>16.7</span></div>
         </div>
-        <div class="bar-labels"><div>24 t/day</div><div>60</div><div>100</div><div>120</div><div>300*</div></div>
-        <p class="small muted" style="margin-top:8px">Entries per 1,000 plant-years · *thin tail</p>
+        <div class="vlabels"><div>24 t/day</div><div>60</div><div>100</div><div>120</div><div>300*</div></div>
+        <p class="small muted" style="margin-top:10px">Entries per 1,000 plant-years. *Thin tail: 4 events at or above 300.</p>
       </div>
-      <div class="col" style="display:flex;flex-direction:column;gap:16px">
-        <div class="card center"><p class="muted small">300 vs 100 t/day</p><div class="big">OR 6.7</div><p class="small muted">95% CI 4.3–12.5</p></div>
-        <div class="card center"><p><b>Holding continuous operation fixed:</b> OR 3.9 (1.9–8.8)</p><p class="small muted">Range across all checks: 3.9–7.6</p></div>
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <div class="rule"><p class="muted small">300 vs 100 t/day</p><div class="huge num accent" data-count="6.7" data-decimals="1">6.7</div><p class="muted small">odds ratio, 95% CI 4.3-12.5</p></div>
+        <div class="hair"><p class="muted small">Holding 24-hour operation fixed</p><div class="big num" data-count="3.9" data-decimals="1">3.9</div><p class="muted small">CI 1.9-8.8; all checks span 3.9-7.6</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13 RQ3 identity -->
+<!-- 14 RQ3 identity -->
 <section class="slide">
-  <div class="kicker">Result · RQ3</div>
-  <h2>Electricity per tonne has three parts</h2>
+  <h2 class="in">Electricity per tonne has three parts</h2>
   <div class="body">
-    <div class="eq">MWh/t = <span style="color:var(--accent)">Size</span> × <span style="color:var(--warm)">Use</span> ÷ <span style="color:var(--muted)">Loading</span></div>
-    <div class="chips">
-      <div class="chip teal">Size: set when built</div>
-      <div class="chip warm">Use: set by operation</div>
-      <div class="chip">Loading: set by waste supply</div>
+    <p class="in" style="font-size:54px;font-weight:600;letter-spacing:-0.02em">MWh/t = <span class="accent">Size</span> × Use ÷ <span class="muted">Loading</span></p>
+    <div class="grid in" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="rule" style="border-color:var(--accent)"><h3 class="accent">Size</h3><p class="muted small">kW per t/day, set when the plant is built</p></div>
+      <div class="rule"><h3>Use</h3><p class="muted small">capacity factor, set by operation</p></div>
+      <div class="rule"><h3>Loading</h3><p class="muted small">how full the plant runs, set by waste supply</p></div>
     </div>
-    <div class="flow" style="max-width:960px;margin:0 auto;width:100%;min-height:130px">
-      <div class="node"><span class="n">0.48</span>MWh/t · new plants</div><div class="arrow">vs</div>
-      <div class="node grey"><span class="n" style="color:var(--muted)">0.15</span>MWh/t · pre-1990</div>
+    <div class="grid in" style="grid-template-columns: auto auto 1fr; align-items: baseline; gap: 56px;">
+      <div><div class="huge num accent" data-count="0.48" data-decimals="2">0.48</div><p class="muted small">MWh/t, plants from 2010</p></div>
+      <div><div class="huge num" style="color:var(--soft)" data-count="0.15" data-decimals="2">0.15</div><p class="muted small">MWh/t, plants before 1990</p></div>
+      <p class="muted" style="align-self:center">Which part explains the gap?</p>
     </div>
   </div>
 </section>
 
-<!-- 14 RQ3 result -->
+<!-- 15 RQ3 result -->
 <section class="slide">
-  <div class="kicker">Result · RQ3</div>
-  <h2>Old plants: smaller generators, capacity factor not lower</h2>
+  <h2 class="in">Old plants have smaller generators, and their capacity factor is not lower</h2>
   <div class="body">
-    <div>
-      <div class="div-head"><div style="flex:1;text-align:right;padding-right:12px;color:var(--warm)">Generator size ←</div><div style="flex:1;padding-left:12px;color:var(--accent)">→ Capacity factor</div></div>
-      <div class="div-row"><div class="lbl">Before 1990</div><div class="div-half left"><div class="fill" style="width:79.1%">−79%</div></div><div class="div-half right"><div class="fill" style="width:35.3%">+35%</div></div></div>
-      <div class="div-row"><div class="lbl">1990s</div><div class="div-half left"><div class="fill" style="width:58.6%">−59%</div></div><div class="div-half right"><div class="fill" style="width:22%">+22%</div></div></div>
-      <div class="div-row"><div class="lbl">2000s</div><div class="div-half left"><div class="fill" style="width:23.5%">−24%</div></div><div class="div-half right"><span style="position:absolute;left:12px;top:12px;font-size:20px;font-weight:700">≈ 0</span></div></div>
-      <p class="small muted" style="margin-left:170px">vs plants started 2010 or later</p>
+    <div class="in">
+      <div style="display:grid;grid-template-columns:170px 1fr 1fr;font-size:18px;font-weight:600;padding-bottom:8px">
+        <div></div><div class="accent" style="text-align:right;padding-right:14px">Generator size</div><div class="muted" style="padding-left:14px">Capacity factor</div>
+      </div>
+      <div class="div-row"><div style="font-size:21px">Before 1990</div><div class="div-left"><i style="width:79.1%;--j:0">-79%</i></div><div class="div-right"><i style="width:35.3%;--j:0">+35%</i></div></div>
+      <div class="div-row"><div style="font-size:21px">1990s</div><div class="div-left"><i style="width:58.6%;--j:1">-59%</i></div><div class="div-right"><i style="width:22%;--j:1">+22%</i></div></div>
+      <div class="div-row"><div style="font-size:21px">2000s</div><div class="div-left"><i style="width:23.5%;--j:2">-24%</i></div><div class="div-right"><span style="position:absolute;left:14px;top:9px;font-size:19px;font-weight:600">about 0</span></div></div>
+      <p class="small muted" style="margin:10px 0 0 170px">Compared with plants started in 2010 or later.</p>
     </div>
-    <div class="claim">Generator <b>size</b> is the largest accounting part of every gap. Cohort here also means plant age.</div>
+    <p class="statement in">Size is the largest accounting part of every gap. Here, cohort also means plant age.</p>
   </div>
 </section>
 
-<!-- 15 Policy -->
+<!-- 16 Policy -->
 <section class="slide">
-  <div class="kicker">Policy context · new for 5.2</div>
-  <h2>Consistent with Japan's consolidation policy</h2>
+  <h2 class="in">Consistent with Japan's consolidation policy</h2>
   <div class="body">
-    <div class="row" style="align-items:center">
-      <div class="col" style="flex:1.2">
+    <div class="grid in" style="grid-template-columns: 1.3fr 1fr; align-items: center;">
+      <div>
         <div class="pol">
-          <div class="grp"><div class="b" style="height:240px;background:var(--muted)"><span>1,769</span></div><div class="b" style="height:59px;background:var(--accent)"><span>109</span></div></div>
-          <div class="grp"><div class="b" style="height:152px;background:var(--muted)"><span>1,120</span></div><div class="b" style="height:87px;background:var(--accent)"><span>161</span></div></div>
-          <div class="grp"><div class="b" style="height:138px;background:var(--muted)"><span>1,016</span></div><div class="b" style="height:93px;background:var(--accent)"><span>172</span></div></div>
+          <div class="pair"><div class="b" style="height:240px;background:var(--soft);--j:0"><span>1,769</span></div><div class="b" style="height:59px;background:var(--accent);--j:1"><span>109</span></div></div>
+          <div class="pair"><div class="b" style="height:152px;background:var(--soft);--j:2"><span>1,120</span></div><div class="b" style="height:87px;background:var(--accent);--j:3"><span>161</span></div></div>
+          <div class="pair"><div class="b" style="height:138px;background:var(--soft);--j:4"><span>1,016</span></div><div class="b" style="height:93px;background:var(--accent);--j:5"><span>172</span></div></div>
         </div>
-        <div class="pol-labels"><div>FY1998</div><div>FY2016</div><div>FY2022</div></div>
-        <div class="legend"><span><i style="background:var(--muted)"></i>Incinerators</span><span><i style="background:var(--accent)"></i>Average t/day</span></div>
+        <div class="vlabels"><div style="width:140px">FY1998</div><div style="width:140px">FY2016</div><div style="width:140px">FY2022</div></div>
+        <div class="legend" style="margin-top:12px"><span><i style="background:var(--soft)"></i>Incinerators</span><span><i style="background:var(--accent)"></i>Average t/day</span></div>
       </div>
-      <div class="col">
-        <div class="card center"><p class="muted small">1997 Ministry target</p><div class="big">≥ 300 t/day</div><p class="muted">minimum 100</p></div>
-        <p class="center" style="margin-top:16px">= the 100 vs 300 contrast in RQ2</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 16 Limits -->
-<section class="slide">
-  <div class="kicker">Limits</div>
-  <h2>What the thesis does not claim</h2>
-  <div class="body">
-    <div class="tiles">
-      <div class="tile">Not causal<span>associations only</span></div>
-      <div class="tile">Gross output<span>not net export or heat</span></div>
-      <div class="tile">Record histories<span>not verified sites</span></div>
-      <div class="tile">35 entry events<span>small sample</span></div>
-      <div class="tile">Start year<span>not equipment date</span></div>
-      <div class="tile">Closures<span>not modeled</span></div>
-    </div>
-    <div class="claim teal"><b>Next evidence:</b> commissioning records · net export and heat data.</div>
-  </div>
-</section>
-
-<!-- 17 Conclusion in plain words -->
-<section class="slide">
-  <div class="kicker">Conclusion · in plain words</div>
-  <h2>What I found, simply</h2>
-  <div class="body">
-    <div class="row">
-      <div class="col card center" style="padding:40px 24px;min-height:370px;display:flex;flex-direction:column;justify-content:center;gap:6px">
-        <div class="icon" style="width:84px;height:84px"><svg width="46" height="46" viewBox="0 0 30 30"><rect x="3" y="12" width="10" height="15" fill="#5b6b7c"/><rect x="15" y="5" width="12" height="22" fill="#0f7b8a"/><rect x="18" y="1" width="3" height="5" fill="#0f7b8a"/></svg></div>
-        <div class="big" style="font-size:40px">Few plants,<br>most trash</div>
-        <p class="muted">4 in 10 plants have generators, but they burn 8 in 10 tonnes.</p>
-      </div>
-      <div class="col card center" style="padding:40px 24px;min-height:370px;display:flex;flex-direction:column;justify-content:center;gap:6px">
-        <div class="icon" style="width:84px;height:84px"><svg width="46" height="46" viewBox="0 0 30 30"><path d="M4 26h22" stroke="#0f7b8a" stroke-width="2.5"/><rect x="5" y="18" width="5" height="8" fill="#b8c2cb"/><rect x="12.5" y="12" width="5" height="14" fill="#7fb7bf"/><rect x="20" y="5" width="5" height="21" fill="#0f7b8a"/><path d="M22.5 1l3 3h-6z" fill="#c2571a"/></svg></div>
-        <div class="big" style="font-size:40px">Big plants<br>add generators</div>
-        <p class="muted">Mostly big plants that run 24 hours; small plants rarely do.</p>
-      </div>
-      <div class="col card center" style="padding:40px 24px;min-height:370px;display:flex;flex-direction:column;justify-content:center;gap:6px">
-        <div class="icon" style="width:84px;height:84px"><svg width="46" height="46" viewBox="0 0 30 30"><rect x="3" y="9" width="10" height="16" rx="2" fill="none" stroke="#5b6b7c" stroke-width="2.5"/><rect x="5.5" y="18" width="5" height="5" fill="#5b6b7c"/><rect x="16" y="5" width="11" height="20" rx="2" fill="none" stroke="#0f7b8a" stroke-width="2.5"/><rect x="18.5" y="9" width="6" height="14" fill="#0f7b8a"/></svg></div>
-        <div class="big" style="font-size:40px">Old is not<br>lazy</div>
-        <p class="muted">Older plants have smaller generators, and their capacity factor is not lower.</p>
+      <div class="rule">
+        <p class="muted small">1997 Ministry target</p>
+        <div class="huge num accent" data-count="300">300</div>
+        <p>t/day or more, minimum 100</p>
+        <p class="muted small" style="margin-top:14px">The same two values as the RQ2 contrast.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 18 One-sentence takeaway -->
+<!-- 17 Limits -->
 <section class="slide">
-  <div class="kicker">Conclusion · the takeaway</div>
-  <h2>If you remember one thing</h2>
+  <h2 class="in">What the thesis does not claim</h2>
   <div class="body">
-    <div class="card center" style="padding:40px 48px;border:3px solid var(--accent)">
-      <p style="font-size:36px;line-height:1.3;font-weight:700">Japan's electricity from trash grew mainly as the <span style="color:var(--accent)">list of plants changed</span>, not as <span style="color:var(--warm)">existing plants</span> added generators.</p>
+    <div class="grid in" style="grid-template-columns: repeat(3, 1fr); row-gap: 44px;">
+      <div class="rule"><h3 style="font-size:28px">Not causal</h3><p class="muted" style="font-size:20px">Associations only</p></div>
+      <div class="rule"><h3 style="font-size:28px">Gross output</h3><p class="muted" style="font-size:20px">Not net export or heat</p></div>
+      <div class="rule"><h3 style="font-size:28px">Record histories</h3><p class="muted" style="font-size:20px">Not verified sites</p></div>
+      <div class="hair"><h3 style="font-size:28px">35 entry events</h3><p class="muted" style="font-size:20px">A small sample</p></div>
+      <div class="hair"><h3 style="font-size:28px">Start year</h3><p class="muted" style="font-size:20px">Not the equipment date</p></div>
+      <div class="hair"><h3 style="font-size:28px">Closures</h3><p class="muted" style="font-size:20px">Not modeled</p></div>
     </div>
-    <div class="row">
-      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Count waste</h3><p class="muted">not just plants</p></div>
-      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Look at size</h3><p class="muted">and whether a plant runs 24 hours</p></div>
-      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Size is built in</h3><p class="muted">generator size is set at construction</p></div>
+    <p class="muted in">Next evidence: commissioning records, net-export and heat data.</p>
+  </div>
+</section>
+
+<!-- 18 Conclusion in plain words -->
+<section class="slide">
+  <h2 class="in">What I found, in plain words</h2>
+  <div class="body">
+    <div class="in tall-rows" style="display:grid;grid-template-columns:380px 1fr;font-size:26px;--row:34px">
+      <div class="rule"><p style="font-size:30px;font-weight:600">Few plants, most trash</p></div>
+      <div class="rule"><p>4 in 10 plants have generators, but they burn 8 in 10 tonnes.</p></div>
+      <div class="hair" style="padding-top:22px"><p style="font-size:30px;font-weight:600">Big plants add generators</p></div>
+      <div class="hair" style="padding-top:22px"><p>Mostly big plants that run 24 hours. Small plants rarely do.</p></div>
+      <div class="hair" style="padding-top:22px"><p style="font-size:30px;font-weight:600">Old is not lazy</p></div>
+      <div class="hair" style="padding-top:22px"><p>Older plants have smaller generators, and their capacity factor is not lower.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 19 Progress -->
+<!-- 19 Takeaway -->
 <section class="slide">
-  <div class="kicker">Progress</div>
-  <h2>Six done, two in progress, one next</h2>
   <div class="body">
-    <div class="row" style="align-items:center;gap:56px">
-      <div style="flex:0 0 300px" class="center">
-        <div class="ring" style="width:280px;height:280px;background:conic-gradient(var(--ok) 0 66.7%, #d9b84a 0 88.9%, var(--track) 0)"><div class="hole" style="width:206px;height:206px;flex-direction:column;font-size:60px;color:var(--ok)">6/9<span style="font-size:20px;color:var(--muted);font-weight:600">done</span></div></div>
+    <p class="muted in" style="font-size:22px">If you remember one thing</p>
+    <p class="in" style="font-size:46px;font-weight:600;line-height:1.18;letter-spacing:-0.015em;max-width:26ch">Japan's electricity from trash grew mainly as the <span class="accent">list of plants changed</span>, not as existing plants added generators.</p>
+    <div class="grid in" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="rule"><h3>Count waste</h3><p class="muted small">not just plants</p></div>
+      <div class="rule"><h3>Look at size</h3><p class="muted small">and whether a plant runs 24 hours</p></div>
+      <div class="rule"><h3>Size is built in</h3><p class="muted small">generator size is set at construction</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 Progress -->
+<section class="slide">
+  <h2 class="in">Six done, two in progress, one next</h2>
+  <div class="body">
+    <div class="grid in" style="grid-template-columns: 300px 1fr; align-items: center; gap: 60px;">
+      <div class="ring" style="--to:66.7;--j:0;width:250px;height:250px"><span style="font-size:58px">6/9</span></div>
+      <div>
+        <div class="check"><b>✓</b>Analysis for all three questions</div>
+        <div class="check"><b>✓</b>APU template and criteria</div>
+        <div class="check"><b>✓</b>Main text 11,757 → 9,979 words</div>
+        <div class="check"><b>✓</b>All 40 references verified</div>
+        <div class="check"><b>✓</b>AI use declared</div>
+        <div class="check"><b>✓</b>Mock examination, fixes applied</div>
+        <div class="check open"><b>…</b>Section 5.2, relation to prior research</div>
+        <div class="check open"><b>…</b>Second-reviewer link check</div>
+        <div class="check open" style="border-bottom:none"><b>○</b>Final proofread and submission</div>
       </div>
-      <div class="col" style="display:flex;flex-direction:column;gap:7px">
-        <div class="check"><span class="dot done">✓</span>Analysis for all three RQs</div>
-        <div class="check"><span class="dot done">✓</span>APU template and criteria</div>
-        <div class="check"><span class="dot done">✓</span>Main text 11,757 → 9,979 words</div>
-        <div class="check"><span class="dot done">✓</span>All 40 references verified</div>
-        <div class="check"><span class="dot done">✓</span>AI use declared</div>
-        <div class="check"><span class="dot done">✓</span>Mock examination; fixes applied</div>
-        <div class="check"><span class="dot doing">…</span>5.2 Relation to prior research</div>
-        <div class="check"><span class="dot doing">…</span>Second-reviewer link check</div>
-        <div class="check"><span class="dot todo">→</span>Final proofread and submit</div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 20 Questions -->
+<!-- 21 Questions -->
 <section class="slide">
-  <div class="kicker">Your view</div>
-  <h2>Four questions</h2>
+  <h2 class="in">Four questions for you</h2>
   <div class="body">
-    <div class="row">
-      <div class="col card center" style="padding:40px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:center"><div class="big" style="font-size:64px">1</div><p style="min-height:2.8em;display:flex;align-items:center;justify-content:center">AI declaration wording OK?</p></div>
-      <div class="col card center" style="padding:40px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:center"><div class="big" style="font-size:64px">2</div><p style="min-height:2.8em;display:flex;align-items:center;justify-content:center">Use the policy notices in 5.2?</p></div>
-      <div class="col card center" style="padding:40px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:center"><div class="big" style="font-size:64px">3</div><p style="min-height:2.8em;display:flex;align-items:center;justify-content:center">51-link check enough?</p></div>
-      <div class="col card center" style="padding:40px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:center"><div class="big" style="font-size:64px">4</div><p style="min-height:2.8em;display:flex;align-items:center;justify-content:center">Keep Appendix A?</p></div>
+    <div class="grid in" style="grid-template-columns: 1fr 1fr; row-gap: 34px;">
+      <div class="rule"><div class="big num accent">1</div><p style="margin-top:8px">Is the AI declaration's wording and placement acceptable?</p></div>
+      <div class="rule"><div class="big num accent">2</div><p style="margin-top:8px">Should 5.2 use the consolidation notices as context?</p></div>
+      <div class="hair"><div class="big num accent">3</div><p style="margin-top:8px">Is a second-reviewer check of 51 links enough?</p></div>
+      <div class="hair"><div class="big num accent">4</div><p style="margin-top:8px">Keep Appendix A, or drop it?</p></div>
     </div>
-    <p class="center" style="font-size:34px;font-weight:700;color:var(--accent)">Thank you</p>
+    <p class="in" style="font-size:30px;font-weight:600">Thank you.</p>
   </div>
 </section>
 
-<!-- 21 Backup 1 -->
+<!-- 22 Backup 1 -->
 <section class="slide">
-  <div class="kicker">Backup · prepared answers (1/2)</div>
-  <h2>Tough questions, short answers</h2>
+  <h2 class="in">Prepared answers</h2>
   <div class="body">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Isn't "big plants generate" obvious?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Expected, yes. New: which number to use (tonnes, not plant counts), and growth came from fleet turnover.</p></div>
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Is plant size really what drives entry?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Partly. Size and 24-hour operation go together: OR 6.7 falls to 3.9 when operation is held fixed. Not causal.</p></div>
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Are 35 events enough?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Small, so: Firth regression, whole-plant bootstrap, every event removed in turn (6.1–7.3), all 55 events kept (6.7–7.6).</p></div>
+    <div class="in tall-rows" style="display:grid;grid-template-columns:440px 1fr;column-gap:40px;font-size:23px">
+      <div class="rule"><b>Isn't "big plants generate" obvious?</b></div>
+      <div class="rule muted">Expected, yes. New: which number to use (tonnes, not plant counts), and growth came from fleet turnover.</div>
+      <div class="hair"><b>Is plant size really what drives entry?</b></div>
+      <div class="hair muted">Partly. Size and 24-hour operation go together: the odds ratio falls from 6.7 to 3.9 with operation held fixed. Not causal.</div>
+      <div class="hair"><b>Are 35 events enough?</b></div>
+      <div class="hair muted">Small, so Firth regression, a whole-plant bootstrap, each event removed in turn (6.1-7.3), and all 55 events kept (6.7-7.6).</div>
     </div>
   </div>
 </section>
 
-<!-- 22 Backup 2 -->
+<!-- 23 Backup 2 -->
 <section class="slide">
-  <div class="kicker">Backup · prepared answers (2/2)</div>
-  <h2>Tough questions, short answers</h2>
+  <h2 class="in">Prepared answers, continued</h2>
   <div class="body">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Could record linking create fake events?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Possible. Dropping all uncertain links gives OR 6.76; a second reviewer is checking the 51 riskiest links.</p></div>
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Isn't the RQ3 split circular?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> It is an accounting identity, like energy index decomposition. The evidence is the separate kW and capacity-factor models.</p></div>
-      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Why compare 300 with 100 t/day?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Fixed before the final fit; it matches the 1997 policy thresholds. Risks in the dense 24–120 range are shown too.</p></div>
+    <div class="in tall-rows" style="display:grid;grid-template-columns:440px 1fr;column-gap:40px;font-size:23px">
+      <div class="rule"><b>Could record linking create fake events?</b></div>
+      <div class="rule muted">Possible. Dropping all uncertain links gives 6.76. A second reviewer is checking the 51 riskiest links.</div>
+      <div class="hair"><b>Isn't the RQ3 split circular?</b></div>
+      <div class="hair muted">It is an accounting identity, like energy index decomposition. The evidence is the separate kW and capacity-factor models.</div>
+      <div class="hair"><b>Why compare 300 with 100 t/day?</b></div>
+      <div class="hair muted">Fixed before the final fit, and it matches the 1997 policy thresholds. Risks in the dense 24-120 range are shown too.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 Resources index -->
+<section class="slide">
+  <h2 class="in">Resources: figures and tables from the thesis</h2>
+  <div class="body">
+    <div class="grid in" style="grid-template-columns: 1fr 1fr; gap: 0 56px; font-size: 22px;">
+      <div class="rule"><b>Figure 1</b> <span class="muted">Coverage by plants, waste and capacity</span></div>
+      <div class="rule"><b>Table 3</b> <span class="muted">Plants present at the start and end</span></div>
+      <div class="hair"><b>Figure 2</b> <span class="muted">How the entry sample is built</span></div>
+      <div class="hair"><b>Table 4</b> <span class="muted">Every check on the size result</span></div>
+      <div class="hair"><b>Figure 3</b> <span class="muted">Entry risk by plant size</span></div>
+      <div class="hair"><b>Table 5</b> <span class="muted">Splitting the old-new gap</span></div>
+      <div class="hair"><b>Figure 4</b> <span class="muted">Old vs new plants, three panels</span></div>
+      <div class="hair"></div>
+    </div>
+    <p class="muted in">Shown on request; numbers match the thesis.</p>
+  </div>
+</section>
+
+<!-- 25 Resource -->
+<section class="slide">
+  <h2 class="in">Figure 1. Coverage over time</h2>
+  <div class="body">
+    <div class="res in">
+      <img src="../../figures/figure1_two_part_framework.png" alt="Share of facilities, throughput and capacity with generation, FY2005-FY2024">
+      <div class="note"><h3>What it shows</h3><p>Three ways of measuring how much of the fleet has electricity recovery, every year from 2005 to 2024.</p><h3>How to read it</h3><p>Each line uses a different denominator. The bottom line counts plants; the top line counts tonnes of waste. The gap between them is the main RQ1 finding.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 Resource -->
+<section class="slide">
+  <h2 class="in">Figure 2. How the entry sample is built</h2>
+  <div class="body">
+    <div class="res stack in">
+      <img src="../../figures/figure_entry_sample_flow.png" alt="Sample flow from 23,593 records to the 15,154-row entry model">
+      <div class="note"><h3>What it shows</h3><p>The steps from all records to the plants that could add a generator, and the rows the model uses.</p><h3>How to read it</h3><p>Read left to right. Each box keeps fewer rows. The shaded box is the main model: 15,154 plant-years with 35 first entries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 Resource -->
+<section class="slide">
+  <h2 class="in">Figure 3. Entry risk by plant size</h2>
+  <div class="body">
+    <div class="res in">
+      <img src="../../figures/thesis_entry_support.png" alt="Standardized annual entry risk by prior processing capacity">
+      <div class="note"><h3>What it shows</h3><p>The predicted chance, per 1,000 plant-years, that a plant without a generator adds one, at five plant sizes.</p><h3>How to read it</h3><p>Dots are estimates; bars are 95% intervals. The left panel is where most plants are. The right panel (300 t/day) uses a different scale and has few plants, so its interval is wide.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 Resource -->
+<section class="slide">
+  <h2 class="in">Figure 4. Old vs new plants</h2>
+  <div class="body">
+    <div class="res in" style="grid-template-columns: 470px 1fr; gap: 56px;">
+      <img style="max-height:500px" src="../../figures/thesis_cohort_components.png" alt="Cohort differences in installed capacity, capacity factor, and component accounting">
+      <div class="note"><h3>What it shows</h3><p>How plants started in each decade differ from plants started in 2010 or later, at the same size, technology and year.</p><h3>How to read it</h3><p>Panel A: older plants have much smaller generators. Panel B: their capacity factor is not lower. Panel C: the size gap (circles) is the largest part of the total gap (dashes).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 Resource -->
+<section class="slide">
+  <h2 class="in">Table 3. Plants present at the start and end</h2>
+  <div class="body">
+    <div class="res in" style="grid-template-columns: 1.9fr 1fr;">
+      <table class="data">
+        <tr><th>Group</th><th class="n">Year</th><th class="n">Plants</th><th class="n">With generator</th><th class="n">Share</th></tr>
+        <tr><td>All records</td><td class="n">2005</td><td class="n">1,318</td><td class="n">285</td><td class="n">21.6%</td></tr>
+        <tr><td>All records</td><td class="n">2024</td><td class="n">1,014</td><td class="n">417</td><td class="n">41.1%</td></tr>
+        <tr class="hl"><td>Same plants, both years</td><td class="n">2005</td><td class="n">732</td><td class="n">219</td><td class="n">29.9%</td></tr>
+        <tr class="hl"><td>Same plants, both years</td><td class="n">2024</td><td class="n">732</td><td class="n">235</td><td class="n">32.1%</td></tr>
+        <tr><td>Same plants, same episode</td><td class="n">2005</td><td class="n">678</td><td class="n">207</td><td class="n">30.5%</td></tr>
+        <tr><td>Same plants, same episode</td><td class="n">2024</td><td class="n">678</td><td class="n">213</td><td class="n">31.4%</td></tr>
+        <tr><td>Only in 2005 records</td><td class="n">2005</td><td class="n">586</td><td class="n">66</td><td class="n">11.3%</td></tr>
+        <tr><td>Only in 2024 records</td><td class="n">2024</td><td class="n">282</td><td class="n">182</td><td class="n">64.5%</td></tr>
+      </table>
+      <div class="note"><h3>What it shows</h3><p>The share of plants with a generator in different groups, in 2005 and 2024.</p><h3>How to read it</h3><p>Compare the highlighted rows: plants present in both years barely changed (30% to 32%). The big rise in all records comes from plants leaving and joining the records.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 Resource -->
+<section class="slide">
+  <h2 class="in">Table 4. Every check on the size result</h2>
+  <div class="body">
+    <div class="res in" style="grid-template-columns: 1.9fr 1fr;">
+      <table class="data" style="font-size:16px">
+        <tr><th>Check</th><th class="n">Events</th><th class="n">Odds ratio</th><th class="n">95% interval</th></tr>
+        <tr class="hl"><td>Primary model</td><td class="n">35</td><td class="n">6.72</td><td class="n">4.31-12.46</td></tr>
+        <tr><td>Positive prior-year waste only</td><td class="n">33</td><td class="n">7.09</td><td class="n">4.08-13.76</td></tr>
+        <tr><td>Same asset episode only</td><td class="n">24</td><td class="n">7.15</td><td class="n">4.44-14.05</td></tr>
+        <tr><td>Certain links only</td><td class="n">35</td><td class="n">6.76</td><td class="n">4.23-12.30</td></tr>
+        <tr><td>Flexible time trend</td><td class="n">35</td><td class="n">6.13</td><td class="n">3.92-11.21</td></tr>
+        <tr><td>Other ways to measure size</td><td class="n">2 fits</td><td class="n">4.22-5.01</td><td class="n"></td></tr>
+        <tr><td>Stricter "no generator" history</td><td class="n">30</td><td class="n">6.21</td><td class="n">3.26-11.81</td></tr>
+        <tr><td>Drop one prefecture at a time</td><td class="n">21 fits</td><td class="n">6.14-7.18</td><td class="n"></td></tr>
+        <tr><td>Drop one event at a time</td><td class="n">70 fits</td><td class="n">6.12-7.30</td><td class="n"></td></tr>
+        <tr><td>All 55 events kept</td><td class="n">55</td><td class="n">7.64; 6.70</td><td class="n"></td></tr>
+        <tr class="hl"><td>Hold 24-hour operation fixed</td><td class="n">35</td><td class="n">3.85</td><td class="n">1.89-8.76</td></tr>
+      </table>
+      <div class="note"><h3>What it shows</h3><p>The 300 vs 100 t/day odds ratio under each alternative way of running the entry model.</p><h3>How to read it</h3><p>Above 1 means bigger plants are more likely to add a generator. Every check stays above 1. Holding 24-hour operation fixed lowers it most, to 3.85.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 Resource -->
+<section class="slide">
+  <h2 class="in">Table 5. Splitting the old-new gap</h2>
+  <div class="body">
+    <div class="res stack in">
+      <table class="data" style="font-size:26px">
+        <tr><th>Cohort vs 2010 or later</th><th class="n">Size</th><th class="n">Use</th><th class="n">Loading</th><th class="n">Total gap</th></tr>
+        <tr><td>Before 1990</td><td class="n"><b class="accent">-1.565</b></td><td class="n">+0.016</td><td class="n">+0.299</td><td class="n">-1.250</td></tr>
+        <tr><td>1990-1999</td><td class="n"><b class="accent">-0.883</b></td><td class="n">+0.020</td><td class="n">+0.172</td><td class="n">-0.690</td></tr>
+        <tr><td>2000-2009</td><td class="n"><b class="accent">-0.267</b></td><td class="n">-0.094</td><td class="n">+0.089</td><td class="n">-0.272</td></tr>
+      </table>
+      <div class="note"><h3>What it shows</h3><p>The gap in electricity per tonne between each older cohort and plants from 2010 or later, split into three parts.</p><h3>How to read it</h3><p>The numbers are on a log scale and add up exactly: Size + Use + Loading = Total. Size (blue) is the largest part in every row.</p></div>
     </div>
   </div>
 </section>
 
 <div id="progress"></div>
-<div class="footer"><span>Three Margins of Electricity Recovery · Pann Phetra</span><span id="count"></span></div>
+<div class="footer"><span>Three Margins of Electricity Recovery</span><span id="count"></span></div>
 </div>
-<div id="nav">← → or click · F for fullscreen</div>
+<div id="nav">Arrow keys or click to move. F for full screen.</div>
 <script>
   const slides = [...document.querySelectorAll('.slide')];
   const stage = document.getElementById('stage');
   const BASE_W = 1280, MIN_H = 720, MAX_H = 860;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   try { i = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) - 1 || 0)); } catch (e) {}
   let shown = 0;
   // Keeps script.html, open in another window, on the current slide.
   const channel = 'BroadcastChannel' in window ? new BroadcastChannel('progress-report') : null;
   if (channel) channel.onmessage = e => { if (e.data && e.data.hello) channel.postMessage({ slide: i + 1 }); };
+
+  // Reading order for the entrance sequence.
+  slides.forEach(slide => slide.querySelectorAll('.in').forEach((el, k) => el.style.setProperty('--i', k)));
+
+  function format(value, decimals) {
+    return value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  // Key numbers count up when their slide opens; the final value is in the
+  // markup, so the page reads correctly without script or motion.
+  function countUp(slide) {
+    if (reduceMotion) return;
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const start = performance.now(), duration = 1100;
+      const tick = now => {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = format(target * (1 - Math.pow(1 - t, 3)), decimals);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   function show(n) {
     if (shown++ > 0) document.getElementById('nav').style.display = 'none';
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    countUp(slides[i]);
     document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
     document.getElementById('progress').style.width = ((i + 1) / slides.length * 100) + '%';
     history.replaceState(null, '', '#' + (i + 1));
