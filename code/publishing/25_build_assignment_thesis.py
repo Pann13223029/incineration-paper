@@ -307,7 +307,9 @@ reconstruction of facility lineages, and the methods used for each research
 question. Section 4 reports the results for RQ1 to RQ3 in turn. Section 5
 interprets the findings and discusses their implications and limitations.
 Section 6 concludes. Appendix A presents an exploratory post-entry comparison,
-and Appendix B gives the formal model definitions and coefficient tables.
+Appendix B gives the formal model definitions and coefficient tables, and
+Appendix C documents the lineage algorithm, engineering bounds, and additional
+component diagnostics.
 
 """
 
@@ -325,6 +327,463 @@ request.
 """
 
 DATA_AVAILABILITY_TEX = DATA_AVAILABILITY_MD
+
+# Word-count reduction for the Moodle profile. The professor profile keeps the
+# full text; these cuts move technical detail to Appendix C, replace prose that
+# repeats a table, and state each standard caveat once.
+
+SIGNIFICANCE_MD = """The significance is threefold. Academically, the thesis shows how coverage,
+entry, and generator performance can be studied together without collapsing
+their different denominators and comparison populations, and why identity
+reconstruction is part of the research design. Practically, it tells national
+and municipal decision-makers whether low participation by count also means low
+coverage of waste activity and whether a gross-output difference reflects
+generator size or annual use. Socially, it keeps electricity recovery within the
+waste hierarchy. Section 5.3 returns to each implication after the results.
+
+"""
+
+LINEAGE_SUMMARY_MD = """The resolver therefore constructs a *stable administrative lineage*: a sequence
+of records judged to describe the same continuing administrative facility or
+site history, not a claim that ownership, buildings, or equipment remain
+unchanged. The deterministic algorithm normalizes names and identifiers,
+collapses exact duplicates, compares records only within prefecture using name,
+municipality, start year, capacity, furnace count, facility type, and official
+code, resolves adjacent years before short gaps, and assigns links one-to-one.
+Large reported configuration changes within a lineage start a new asset
+episode. The result contains 1,690 stable administrative lineages and 1,767
+asset episodes. Sixteen accepted links, spanning 14 lineages, have a low
+matching margin but strong evidence; the entry and component analyses
+therefore include identity-certain sensitivities that exclude all 14 lineages.
+Appendix C gives the full algorithm, match-audit counts, executable tests, and
+the blinded clerical-review packet, whose independent completion remains
+outstanding.
+
+"""
+
+SENSITIVITY_MD = """The broad exact-year frame is primary. The prior-operation,
+same-asset-episode, and identity-certain frames, the expanded 11-parameter Firth
+model, and conventional logit and complementary log-log fits are sensitivities.
+Three further diagnostics keep the five-parameter structure: the capacity term
+is replaced by $\\log(1+C)$ or linear $C/100$; the model is refitted after
+omitting each of the 21 prefectures containing an event; and it is fitted to
+the two-prior-year reporting-state frame. These use model-based intervals and
+do not replace the bootstrap interval for the primary model. A design audit
+also reports predictor correlations and variance inflation factors (VIFs),
+because calendar time and elapsed risk tend to rise together. {TABLE4} lists
+every check and its purpose.
+
+"""
+
+ENTRY_DIAGNOSTICS_MD = """{TABLE4} shows that no single check reverses the scale ordering. Deleting or
+reclassifying each event or event lineage leaves the odds ratio between 6.12 and
+7.30; alternative capacity forms give 4.22-5.01; leave-one-prefecture fits give
+6.14-7.18; and the stricter reporting-state frame gives 6.21. Calendar time and
+logged elapsed risk are correlated at 0.909 (VIFs 5.76 and 6.15), so those
+temporal terms are not interpreted separately, but the processing-scale VIF is
+only 1.10 and its correlations with the time terms are 0.013 and 0.039.
+
+"""
+
+COMPONENT_DIAGNOSTICS_MD = """Appendix C reports an accounting-consistency diagnostic, rank persistence, and
+robustness checks across periods, weights, bounds, and identity-uncertain
+lineages; the component conclusions are stable across them. Generator design
+intensity is the most persistent component, with adjacent-year rank persistence
+of 0.995 and a within-to-total variance ratio of 0.016, compared with 0.873 and
+0.426 for capacity factor. Sizing is therefore mostly a between-asset design
+attribute, while annual capacity factor varies much more within assets.
+
+"""
+
+RQ1_CLOSING_MD = """The result does not imply that the remaining 19.9% of operating throughput can
+or should all be equipped, and it does not measure internal electricity use, net
+export, heat recovery, or project cost. Matching the facility denominator to
+observed activity narrows the count-volume contrast but does not remove it.
+
+"""
+
+IMPLICATIONS_MD = """**Academic implications.** Existing studies analyse system outcomes, facility
+performance, and Japanese waste-to-energy policy, but those questions do not
+share one denominator or comparison population. Treating them as if they did can
+turn a descriptive fleet share into a performance statement, or a conditional
+generator comparison into an explanation of adoption. The thesis shows that the
+three questions can be studied together without collapsing their estimands, and
+that identity reconstruction is part of the research design: transition
+estimates depend on which annual records are considered continuous.
+
+**Implications for practice.** Monitoring should report facility, throughput,
+and design-capacity coverage together. Screening can treat processing scale as
+a marker for further feasibility work, but should not use an age-only rule.
+Generator-years should be compared conditional on sizing and start-year cohort
+before gross MWh/t is read as an operating gap. These are diagnostic
+implications, not a ranked list of projects: whether a municipality should
+build, replace, coordinate, maintain, or retire a facility also depends on
+capital costs, waste-supply agreements, grid and internal-use conditions, heat
+demand, and emissions controls.
+
+**Social implications.** Recovering electricity can reduce wasted combustion
+heat, but it does not make waste prevention, reuse, and recycling unnecessary.
+Clear measurement prevents a high throughput-coverage statistic from being
+presented as proof of environmental optimality, and avoids treating every
+non-generating facility as an equally feasible opportunity when local waste
+supply, costs, grid access, and alternative treatment arrangements remain
+unobserved.
+
+"""
+
+CONCLUSION_MD = """Japan's municipal-incineration fleet looks different at three margins. At the
+coverage margin, installed capacity appears in 41.1% of FY2024 records, yet
+positive-output facilities handle 80.1% of throughput and installed-capacity
+facilities hold 70.5% of processing design capacity; the 19.50-point all-record
+rise since FY2005 is only 2.19 points among endpoint-common lineages, consistent
+with a substantial fleet-composition contribution. At the transition margin,
+first reported entry is rare and rises with processing scale, from 0.68 to 3.29
+entries per 1,000 facility-years across the support-rich 24-120 t/day range,
+while age is continuity-sensitive. At the component margin, older start-year
+cohorts have much smaller installed generators but not uniformly lower annual
+capacity factors, so sizing is the largest accounting component of their
+gross-intensity gaps.
+
+The contribution is a three-margin diagnostic: reconstruct lineages before
+transitions, separate counts from covered activity, and separate installed
+design from annual use. None of these associations is causal. Future research
+should verify the 35 modeled entry events with commissioning or procurement
+records, add net-export, useful-heat, cost, and waste-composition data to
+characterize performance, and, once policy exposure is observed, evaluate the
+effects of feed-in tariffs, subsidies, and facility consolidation.
+
+"""
+
+RELATED_WORK_TITLE = "Relation to prior research"
+
+RELATED_WORK_PLACEHOLDER_MD = """**[Placeholder: the author is writing this section. See
+paper/notes/planning/graduation-thesis-revision-plan.md.]**
+
+"""
+
+# Sentences whose caveat is already stated in the Methods definitions or in
+# Section 5.4. Either format may lack a sentence; the build reports how many
+# matched.
+REPEATED_CAVEATS = [
+    "The study does not estimate the effect of a specific equipment project, "
+    "infer a physical closure from administrative absence, or calculate net "
+    "electricity export, useful heat, lifecycle emissions, or recoverable "
+    "technical potential.",
+    "It also does not estimate life-cycle greenhouse-gas savings, avoided "
+    "generation, pollutant exposure, ash management, heat use, or social welfare.",
+    "Keeping these outcomes outside the estimand prevents the gross electricity "
+    "measures reported below from becoming an unsupported claim of overall "
+    "sustainability.",
+    "This boundary is consequential: an association between size and entry is "
+    "evidence about observed selection in the fleet, not proof that size alone "
+    "caused adoption or that every large non-generator should be retrofitted.",
+    "It describes those profiles; it does not estimate what would happen if a "
+    "municipality physically enlarged or aged a facility.",
+    "The resulting values are adjusted descriptions of the observed risk "
+    "population, not effects of physically enlarging a facility.",
+    "This sparse count is central to interpretation.",
+    "The Firth model addresses finite-estimate and first-order bias problems, "
+    "but it cannot create information that the panel does not contain.",
+    "These coefficients describe annual use of installed kW.",
+    "They do not show that utilization has an independent positive association "
+    "with gross MWh/t after generator sizing is represented.",
+    "These exact conditional sums are accounting attribution, not causal mediation.",
+    "The outcome remains first reported positive installed capacity within an "
+    "administrative lineage, not a verified retrofit, construction start, or "
+    "causal response to changing capacity.",
+    "The exact component sum is reconciliation by construction, not independent "
+    "evidence, and the small pathway comparison remains a hypothesis-generating "
+    "appendix rather than an answer to RQ3.",
+]
+
+
+def _flex(phrase: str) -> str:
+    """Regex for a phrase that tolerates line wrapping and LaTeX-escaped %."""
+    return r"\s+".join(
+        re.escape(token).replace("%", r"\\?%") for token in phrase.split()
+    )
+
+
+def _find(text: str, phrase: str, pos: int = 0) -> re.Match[str]:
+    match = re.compile(_flex(phrase)).search(text, pos)
+    if match is None:
+        raise ValueError(f"Assignment cut marker not found: {phrase[:80]}")
+    return match
+
+
+def _line_start(text: str, index: int) -> int:
+    return text.rfind("\n", 0, index) + 1
+
+
+def cut_between(
+    text: str,
+    start: str,
+    end: str,
+    new: str,
+    *,
+    keep_end: bool = True,
+    whole_lines: bool = False,
+) -> str:
+    """Replace from start up to end; whole_lines snaps markers to line starts,
+    so a Markdown heading is matched by its title regardless of its number."""
+    start_match = _find(text, start)
+    end_match = _find(text, end, start_match.end())
+    begin = start_match.start()
+    stop = end_match.start() if keep_end else end_match.end()
+    if whole_lines:
+        begin = _line_start(text, begin)
+        if keep_end:
+            stop = _line_start(text, stop)
+    return text[:begin] + new + text[stop:]
+
+
+def insert_before(text: str, marker: str, new: str) -> str:
+    index = _line_start(text, _find(text, marker).start())
+    return text[:index] + new + text[index:]
+
+
+def take_between(text: str, start: str, end: str) -> tuple[str, str]:
+    start_match = _find(text, start)
+    end_match = _find(text, end, start_match.end())
+    taken = text[start_match.start() : end_match.start()]
+    return text[: start_match.start()] + text[end_match.start() :], taken
+
+
+def drop_sentence(text: str, sentence: str) -> tuple[str, bool]:
+    pattern = re.compile(_flex(sentence) + r"(?:[ \t]+|\n(?=\S))?")
+    updated, count = pattern.subn("", text, count=1)
+    return updated, bool(count)
+
+
+def to_format(text: str, fmt: str) -> str:
+    if fmt == "md":
+        return text.replace("{TABLE4}", "Table 4")
+    text = text.replace("%", r"\%")
+    text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text, flags=re.S)
+    text = re.sub(r"(?<!\\)\*(.+?)\*", r"\\emph{\1}", text, flags=re.S)
+    text = re.sub(r"(?<=\d)-(?=\d)", "--", text)
+    return text.replace("{TABLE4}", r"Table~\ref{tab:entry-specifications}")
+
+
+def heading(level: int, number: str, title: str, fmt: str) -> str:
+    if fmt == "md":
+        return f"{'#' * level} {number} {title}".replace("  ", " ") + "\n\n"
+    command = {1: r"\section", 2: r"\subsection", 3: r"\subsubsection"}[level]
+    return f"{command}{{{title}}}\n\n"
+
+
+def renumber_discussion_md(text: str) -> str:
+    start = text.index("# 5. Discussion")
+    end = text.index("# 6. Conclusion")
+    counter = iter(range(1, 100))
+    section = re.sub(
+        r"(?m)^## 5\.\d+ ",
+        lambda _match: f"## 5.{next(counter)} ",
+        text[start:end],
+    )
+    return text[:start] + section + text[end:]
+
+
+def apply_word_cuts(text: str, fmt: str) -> str:
+    md = fmt == "md"
+
+    def pick(md_marker: str, tex_marker: str) -> str:
+        return md_marker if md else tex_marker
+
+    # Introduction: drop the RQ reader map (Table 2 lists each frame) and
+    # shorten the significance paragraphs, which Section 5.3 now carries.
+    text = cut_between(
+        text,
+        pick("**Reader map for the three research questions**",
+             r"\noindent\begin{minipage}{\textwidth}"),
+        pick("![Figure 1.", r"\begin{figure}[!htbp]"),
+        "",
+    )
+    text = cut_between(
+        text,
+        "The academic significance lies primarily",
+        "The remainder of the thesis is organized",
+        to_format(SIGNIFICANCE_MD, fmt),
+    )
+    text = cut_between(
+        text,
+        pick("**What this design changes.**", r"\noindent\textbf{What this design changes.}"),
+        pick("# 3. Methodology", r"\section{Methodology}"),
+        "",
+    )
+
+    # Section 3.2: keep a summary; move the algorithm, audit counts, tests, and
+    # clerical packet to Appendix C.
+    text, lineage_detail = take_between(
+        text,
+        "The algorithm is deterministic and proceeds as follows.",
+        pick("## 3.3 Analytical frames", r"\subsection{Analytical frames"),
+    )
+    text = cut_between(
+        text,
+        "The resolver therefore constructs",
+        pick("## 3.3 Analytical frames", r"\subsection{Analytical frames"),
+        to_format(LINEAGE_SUMMARY_MD, fmt),
+    )
+
+    # Section 3.5.4: Table 4 already lists each check.
+    text = cut_between(
+        text,
+        "The remaining checks ask whether the scale profile",
+        pick("## 3.6 RQ3", r"\subsection{RQ3"),
+        to_format(SENSITIVITY_MD, fmt),
+    )
+
+    # Section 3.6: move the bounds rationale and the component diagnostics to
+    # Appendix C.
+    component_models = pick(
+        "### 3.6.2 Primary component models", r"\subsubsection{Primary component models}"
+    )
+    text, bounds_detail = take_between(
+        text, "These thresholds are broad plausibility screens", component_models
+    )
+    text = insert_before(
+        text,
+        component_models,
+        "Appendix C explains these plausibility bounds and their conservative and "
+        "broad alternatives.\n\n",
+    )
+    text, diagnostic_methods = take_between(
+        text, "A specification diagnostic compares", "Finally, event pathways are classified"
+    )
+    text = insert_before(
+        text,
+        "Finally, event pathways are classified",
+        "Appendix C describes the specification diagnostic and robustness checks "
+        "for the component models.\n\n",
+    )
+
+    # Results: remove "Answer first" interpretation and prose that repeats
+    # Table 4.
+    answer_first = (
+        r"\*\*Answer first\.\*\*.*?\n\n" if md else r"\\noindent\\textbf\{Answer first\.\}.*?\n\n"
+    )
+    text = re.sub(answer_first, "", text, flags=re.S)
+    text = cut_between(
+        text,
+        "The official 415/991 ratio",
+        pick("Annual repeated-cross-section installed-capacity", "Installed-capacity participation rises"),
+        "",
+    )
+    text = cut_between(
+        text,
+        "The result does not imply that the remaining",
+        pick("## 4.2 RQ2", r"\subsection{RQ2"),
+        to_format(RQ1_CLOSING_MD, fmt),
+    )
+    text = cut_between(
+        text,
+        "The prior-operation, same-episode, and identity-certain 300-versus-100",
+        "The broad",
+        "",
+    )
+    text = cut_between(
+        text,
+        pick("Event influence is small", "Reclassifying each event leaves scale"),
+        pick("**Table 4.", r"\begin{table}[!htbp]"),
+        ("" if md else "\n\n") + to_format(ENTRY_DIAGNOSTICS_MD, fmt),
+    )
+    text = cut_between(
+        text,
+        pick("The table distinguishes bootstrap", r"Table~\ref{tab:entry-specifications} distinguishes"),
+        pick("![Figure 3.", r"\begin{figure}[H]"),
+        "",
+    )
+    text = cut_between(
+        text,
+        "The supported RQ2 conclusion is narrow",
+        pick("## 4.3 RQ3", r"\FloatBarrier"),
+        "",
+    )
+    text = cut_between(
+        text,
+        "The RQ3 conclusion rests first on separate",
+        "Reported facility start-year cohorts differ much more",
+        "",
+    )
+    discussion = pick("# 5. Discussion", r"\section{Discussion}")
+    text, component_diagnostics = take_between(
+        text, "An accounting-consistency diagnostic compares", discussion
+    )
+    text = insert_before(text, discussion, to_format(COMPONENT_DIAGNOSTICS_MD, fmt))
+
+    # Discussion: merge the narrative table with the direct answers, leave a
+    # slot for the author's Section 5.2, and state implications by audience.
+    text = cut_between(
+        text,
+        pick("## 5.1 What the thesis changes", r"\subsection{What the thesis changes"),
+        "Each analytical margin corrects",
+        heading(2, "5.1", "Answers to the research questions", fmt),
+    )
+    text = cut_between(
+        text,
+        "The transition model adds a separate correction",
+        pick("## 5.2 Direct answers to the research questions",
+             r"\subsection{Direct answers to the research questions}"),
+        "",
+        keep_end=False,
+    )
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    implications = pick("Evidence-bound implications", r"\subsection{Evidence-bound implications}")
+    if RELATED_WORK_TITLE not in text:
+        text = insert_before(
+            text,
+            implications,
+            heading(2, "5.2", RELATED_WORK_TITLE, fmt)
+            + to_format(RELATED_WORK_PLACEHOLDER_MD, fmt),
+        )
+        print(f"WARNING ({fmt}): Section 5.2 '{RELATED_WORK_TITLE}' is a placeholder.")
+    text = cut_between(
+        text,
+        implications,
+        pick("Limitations and next evidence needed", r"\subsection{Limitations"),
+        heading(2, "5.3", "Implications for academia, practice, and society", fmt)
+        + to_format(IMPLICATIONS_MD, fmt),
+        whole_lines=True,
+    )
+
+    # Conclusion: three headline findings plus future research.
+    text = cut_between(
+        text,
+        pick("# 6. Conclusion", r"\section{Conclusion}"),
+        pick("# Acknowledgements", r"\section*{Acknowledgements}"),
+        heading(1, "6.", "Conclusion", fmt) + to_format(CONCLUSION_MD, fmt),
+    )
+
+    # Repeated caveats.
+    dropped = 0
+    for sentence in REPEATED_CAVEATS:
+        text, found = drop_sentence(text, sentence)
+        dropped += found
+    print(f"{fmt}: dropped {dropped}/{len(REPEATED_CAVEATS)} repeated caveat sentences")
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+
+    # Appendix C collects the moved technical detail.
+    appendix = (
+        heading(1, "Appendix C.", "Additional methods and diagnostics", fmt)
+        + heading(2, "C.1", "Lineage reconstruction details", fmt)
+        + "This appendix documents the lineage resolver summarized in Section 3.2. "
+        + lineage_detail.strip()
+        + "\n\n"
+        + heading(2, "C.2", "Engineering plausibility bounds", fmt)
+        + bounds_detail.strip()
+        + "\n\n"
+        + heading(2, "C.3", "Additional engineering diagnostics", fmt)
+        + diagnostic_methods.strip()
+        + "\n\n"
+        + component_diagnostics.strip()
+        + "\n\n"
+    )
+    if md:
+        text = renumber_discussion_md(text)
+        return text.rstrip() + "\n\n" + appendix
+    return text.replace(r"\end{document}", appendix + r"\end{document}")
 
 
 def clean_language(text: str) -> str:
@@ -800,8 +1259,8 @@ def build_pdf() -> None:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    markdown = transform_markdown(SOURCE_MD.read_text(encoding="utf-8"))
-    latex = transform_tex(SOURCE_TEX.read_text(encoding="utf-8"))
+    markdown = apply_word_cuts(transform_markdown(SOURCE_MD.read_text(encoding="utf-8")), "md")
+    latex = apply_word_cuts(transform_tex(SOURCE_TEX.read_text(encoding="utf-8")), "tex")
     validate_visible_language("assignment Markdown", markdown)
     validate_visible_language("assignment LaTeX", latex)
     OUT_MD.write_text(markdown, encoding="utf-8")

@@ -14,11 +14,20 @@ and `paper.tex` by `code/publishing/25_build_assignment_thesis.py`. Write the
 new text in both professor sources, then rebuild with
 `npm run thesis:build:assignment`.
 
+**Status (23 October 2026):** Part 2 is done in the build (main text 9,564
+words before 5.2). Part 1 is open: until a section titled "Relation to prior
+research" exists, the build inserts a visible placeholder as Section 5.2 and
+prints a warning.
+
 ## Part 1. New Section 5.2: Relation to prior research
 
-Placement: between current 5.1 ("What the thesis changes") and current 5.2
-("Direct answers"), which then becomes 5.3. Target 700-900 words, five
-paragraphs. Each paragraph should follow the same pattern: what the prior study
+Placement: in both professor sources, add a subsection titled exactly
+"Relation to prior research" immediately before the "Evidence-bound
+implications" heading (`### 5.x Relation to prior research` in `paper.md`,
+`\subsection{Relation to prior research}` in `paper.tex`). The build then uses
+it as Section 5.2 in place of the placeholder and renumbers the Markdown
+headings. Section 5.3 (implications for academia, practice, and society) is
+already written by the build. Target 700-900 words, five paragraphs. Each paragraph should follow the same pattern: what the prior study
 found, what this thesis found, and whether they agree, extend, or qualify each
 other.
 
@@ -36,13 +45,16 @@ which changes gross MWh/t through the identity even with no engineering change.
 That links RQ3 back to the hierarchy argument in Section 2.1 (Astrup et al.;
 Brunner & Rechberger; European Commission, 2017).
 
-Also make Section 5.3 (Implications) match grading criterion 6 explicitly:
-one short paragraph each for **academic**, **practice** (MOE monitoring,
-prefectural consolidation planning), and **society** (waste hierarchy).
-After adding 5.2, extend the structure paragraph in Section 1: "Section 5
-interprets the findings in relation to prior research…".
+After adding 5.2, extend the structure paragraph (`STRUCTURE_MD` in the build
+script): "Section 5 interprets the findings in relation to prior research…".
 
-## Part 2. Getting under 10,000 words
+## Part 2. Getting under 10,000 words (done)
+
+Implemented by `apply_word_cuts` in the build script, so the professor profile
+keeps its full text. Result: the Markdown/Word main text fell from 11,757 to
+9,564 words (prose 8,321, tables 948, captions 295); the PDF fell from 48 to 46
+pages. Cut 13 was folded into a shorter 3.5.4, and the moved diagnostics went
+to a new Appendix C rather than Appendix B. The original plan follows.
 
 Current main text (Introduction to Conclusion): about 10,400 words of prose
 plus about 1,070 words in tables and 300 in figure captions, so about 11,800
