@@ -16,6 +16,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+from datetime import date
 from pathlib import Path
 
 
@@ -34,6 +35,9 @@ OUT_MD = OUT_DIR / "assignment-thesis.md"
 OUT_TEX = OUT_DIR / "assignment-thesis.tex"
 OUT_DOCX = OUT_DIR / "assignment-thesis.docx"
 OUT_PDF = OUT_DIR / "assignment-thesis.pdf"
+
+# Title-page date: the build date unless THESIS_DATE is set, e.g. "15 January 2027".
+THESIS_DATE = os.environ.get("THESIS_DATE") or f"{date.today().day} {date.today():%B %Y}"
 
 FIGURE_SCRIPTS = [
     ROOT / "paper" / "figures" / "build_figure1_two_part_framework.py",
@@ -139,10 +143,10 @@ formal definitions and accounting expressions are consolidated in Appendix B.
 
 """
 
-TECHNICAL_MD = r"""### B.1 Technical formulas moved from the main narrative
+TECHNICAL_MD = r"""### B.1 Coverage and component formulas
 
-This appendix preserves the formal definitions used in the analysis while the
-main methodology emphasizes the research logic and interpretation.
+This appendix gives the formal definitions behind the coverage, entry, and
+component analyses.
 
 For installed-capacity and positive-output participation:
 
@@ -217,10 +221,10 @@ contrast. This is an accounting identity, not a causal mediation result.
 
 """
 
-TECHNICAL_TEX = r"""\subsection{Technical formulas moved from the main narrative}
+TECHNICAL_TEX = r"""\subsection{Coverage and component formulas}
 
-This appendix preserves the formal definitions used in the analysis while the
-main methodology emphasizes the research logic and interpretation.
+This appendix gives the formal definitions behind the coverage, entry, and
+component analyses.
 
 For installed-capacity and positive-output participation,
 \begin{align*}
@@ -385,7 +389,7 @@ only 1.10 and its correlations with the time terms are 0.013 and 0.039.
 
 """
 
-COMPONENT_DIAGNOSTICS_MD = """Appendix C reports an accounting-consistency diagnostic, rank persistence, and
+COMPONENT_DIAGNOSTICS_MD = """Appendix C reports a specification diagnostic, rank persistence, and
 robustness checks across periods, weights, bounds, and identity-uncertain
 lineages; the component conclusions are stable across them. Generator design
 intensity is the most persistent component, with adjacent-year rank persistence
@@ -567,7 +571,7 @@ def to_format(text: str, fmt: str) -> str:
     text = re.sub(r"(?<=\d)-(?=\d)", "--", text)
     # Paths are inserted after the en-dash conversion so "5-2" stays literal.
     return text.replace("{TABLE4}", r"Table~\ref{tab:entry-specifications}").replace(
-        "{BRIEF}", rf"\texttt{{{RELATED_WORK_BRIEF}}}"
+        "{BRIEF}", rf"\url{{{RELATED_WORK_BRIEF}}}"
     )
 
 
@@ -656,12 +660,6 @@ def apply_word_cuts(text: str, fmt: str) -> str:
     )
     text, diagnostic_methods = take_between(
         text, "A specification diagnostic compares", "Finally, event pathways are classified"
-    )
-    text = insert_before(
-        text,
-        "Finally, event pathways are classified",
-        "Appendix C describes the specification diagnostic and robustness checks "
-        "for the component models.\n\n",
     )
 
     # Results: remove "Answer first" interpretation and prose that repeats
@@ -971,15 +969,16 @@ def transform_markdown(source: str) -> str:
         else:
             shifted.append(line)
     source = "\n".join(shifted).strip() + "\n"
-    metadata = """---
+    metadata = f"""---
 title: "Three Margins of Electricity Recovery"
-subtitle: "Coverage, Reported Entry, and Generator Sizing in Japan's Municipal Incinerator Fleet, FY2005-FY2024"
-author: |
-  Pann Phetra
-  Student ID: 13223029
-  Supervisor: Prof. Han Ji
-  Ritsumeikan Asia Pacific University
-date: "19 July 2026"
+subtitle: "Coverage, Reported Entry, and Generator Sizing in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
+author:
+  - Pann Phetra
+  - "Student ID: 13223029"
+  - "Supervisor: Prof. Han Ji"
+  - College of Sustainability and Tourism
+  - Ritsumeikan Asia Pacific University
+date: "{THESIS_DATE}"
 ---
 
 """
@@ -1003,7 +1002,7 @@ def transform_tex(source: str) -> str:
     source = replace_literal(
         source,
         r"{\large 2026\par}",
-        r"{\large 19 July 2026\par}",
+        r"{\large " + THESIS_DATE + r"\par}",
     )
     source = replace_span(
         source,
@@ -1124,6 +1123,137 @@ def transform_tex(source: str) -> str:
     return clean_language(source)
 
 
+US_SPELLING = {
+    "analyse": "analyze",
+    "programmes": "programs",
+    "programme": "program",
+    "organisations": "organizations",
+    "labelled": "labeled",
+    "centred": "centered",
+}
+
+
+def swap(text: str, old: str, new: str) -> str:
+    """Replace one phrase, tolerating line wrapping; the phrase must exist."""
+    match = _find(text, old)
+    return text[: match.start()] + new + text[match.end() :]
+
+
+def apply_review_fixes(text: str, fmt: str) -> str:
+    """Fixes from the final proofreading pass: references, dangling text, style."""
+    md = fmt == "md"
+
+    def ref(md_text: str, tex_text: str) -> str:
+        return md_text if md else tex_text
+
+    # Cite every table and figure in the text.
+    text = swap(
+        text,
+        "revenue frontier across all years.",
+        "revenue frontier across all years. "
+        + ref("Table 1", r"Table~\ref{tab:comparators}")
+        + " summarizes how each comparator is adapted.",
+    )
+    text = swap(
+        text,
+        "denominators from being blended.",
+        "denominators from being blended. "
+        + ref("Figure 2", r"Figure~\ref{fig:entry-flow}")
+        + " shows how the entry-model sample is built.",
+    )
+    text = swap(
+        text,
+        "29.73% to 32.26%.",
+        ref("29.73% to 32.26%. Table 3", r"29.73\% to 32.26\%. Table~\ref{tab:endpoint-composition}")
+        + " reports every endpoint group.",
+    )
+    if not md:
+        text = swap(
+            text,
+            "representative translation of the model.",
+            r"representative translation of the model. Figure~\ref{fig:entry} shows "
+            "the difference in support.",
+        )
+    text = swap(
+        text,
+        "size than in annual capacity factor.",
+        "size than in annual capacity factor. "
+        + ref("Figure 4", r"Figure~\ref{fig:components}")
+        + " summarizes this cohort evidence.",
+    )
+    if md:
+        text = swap(text, "The table below separates", "Table 6 separates")
+        text = swap(text, "Each row below uses", "Each row of Table 5 uses")
+    text = swap(
+        text,
+        ref("Sections 3.5.1-3.5.3 define the models and variables; Tables 4-5 and "
+            "Appendix Tables B1-B2",
+            "Sections 3.5.1--3.5.3 define the models and variables; Tables 4--5 and "
+            "Appendix Tables B1--B2"),
+        ref("Sections 3.5-3.6 define the models and variables; Tables 4-5 and "
+            "Appendix Tables B.1-B.2",
+            "Sections 3.5--3.6 define the models and variables; Tables 4--5 and "
+            "Appendix Tables B.1--B.2"),
+    )
+
+    # Text left dangling by the cuts.
+    text = swap(
+        text,
+        "These checks examine whether the component interpretation survives",
+        "Appendix C reports checks of whether the component interpretation survives",
+    )
+    text = swap(
+        text,
+        "Finally, event pathways are classified",
+        "Finally, for the exploratory comparison in Appendix A, event pathways are classified",
+    )
+    text = swap(
+        text,
+        "Finally, the pathway contrast is small",
+        "Finally, the exploratory pathway contrast in Appendix A is small",
+    )
+    for sentence in (
+        "The four calendar eras contain 7, 4, 14, and 10 events, respectively.",
+        "The four calendar eras contain 7, 4, 14, and 10 modeled events, respectively.",
+        "Sizing is therefore mostly a between-asset design attribute, while annual "
+        "capacity factor contains much more within-asset movement.",
+    ):
+        text, _ = drop_sentence(text, sentence)
+    text = swap(
+        text,
+        "An accounting-consistency diagnostic compares gross-intensity specifications on "
+        "the 5,806-row plausible-heating-value subset. In the baseline model",
+        "In the diagnostic's baseline model",
+    )
+    text = swap(text, "probabilistic record linkage certain", "record linkage certain")
+
+    # Layout and front matter.
+    if md:
+        text = text.replace("\n# Research transparency\n", "\n# Research Transparency\n")
+    else:
+        text = swap(
+            text,
+            "\\clearpage\n\\begingroup\n\\scriptsize\n\\setlength{\\tabcolsep}{2.4pt}",
+            "\\begingroup\n\\scriptsize\n\\setlength{\\tabcolsep}{2.4pt}",
+        )
+        text = text.replace(
+            "\\section*{Acknowledgements}\n",
+            "\\section*{Acknowledgements}\n\\addcontentsline{toc}{section}{Acknowledgements}\n",
+            1,
+        )
+
+    # US spelling in the body; reference titles keep their published form.
+    references = text.index("# References" if md else r"\section*{References}")
+    body, tail = text[:references], text[references:]
+    for old, new in US_SPELLING.items():
+        body = re.sub(rf"\b{old}\b", new, body)
+        body = re.sub(rf"\b{old.capitalize()}\b", new.capitalize(), body)
+    text = body + tail
+
+    # A line ending in a hyphen would otherwise print as "word- word".
+    return re.sub(r"(?<=[A-Za-z0-9])-\n(?=[A-Za-z0-9])", "-", text)
+
+
 def validate_visible_language(label: str, text: str) -> None:
     failures = []
     for name, pattern in BANNED_VISIBLE_PATTERNS.items():
@@ -1171,7 +1301,7 @@ def build_docx() -> None:
     command = [
         pandoc_binary(),
         str(OUT_MD),
-        "--from=markdown+tex_math_dollars+raw_tex",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+raw_tex",
         "--to=docx",
         "--standalone",
         "--toc",
@@ -1272,8 +1402,12 @@ def build_pdf() -> None:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    markdown = apply_word_cuts(transform_markdown(SOURCE_MD.read_text(encoding="utf-8")), "md")
-    latex = apply_word_cuts(transform_tex(SOURCE_TEX.read_text(encoding="utf-8")), "tex")
+    markdown = apply_review_fixes(
+        apply_word_cuts(transform_markdown(SOURCE_MD.read_text(encoding="utf-8")), "md"), "md"
+    )
+    latex = apply_review_fixes(
+        apply_word_cuts(transform_tex(SOURCE_TEX.read_text(encoding="utf-8")), "tex"), "tex"
+    )
     validate_visible_language("assignment Markdown", markdown)
     validate_visible_language("assignment LaTeX", latex)
     OUT_MD.write_text(markdown, encoding="utf-8")

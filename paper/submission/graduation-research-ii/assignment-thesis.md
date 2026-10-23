@@ -1,12 +1,13 @@
 ---
 title: "Three Margins of Electricity Recovery"
-subtitle: "Coverage, Reported Entry, and Generator Sizing in Japan's Municipal Incinerator Fleet, FY2005-FY2024"
-author: |
-  Pann Phetra
-  Student ID: 13223029
-  Supervisor: Prof. Han Ji
-  Ritsumeikan Asia Pacific University
-date: "19 July 2026"
+subtitle: "Coverage, Reported Entry, and Generator Sizing in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
+author:
+  - Pann Phetra
+  - "Student ID: 13223029"
+  - "Supervisor: Prof. Han Ji"
+  - College of Sustainability and Tourism
+  - Ritsumeikan Asia Pacific University
+date: "23 October 2026"
 ---
 
 # Abstract
@@ -189,8 +190,8 @@ incineration should replace prevention or recycling.
 Japan's municipal solid-waste system combines national policy with local
 implementation. Municipal instruments can alter the quantity and composition of
 residual waste before it reaches an incinerator. For example, Japanese
-unit-charging programmes have been studied as waste-reduction and recycling
-measures, with effects depending on programme design and complementary
+unit-charging programs have been studied as waste-reduction and recycling
+measures, with effects depending on program design and complementary
 collection arrangements (Sakai et al., 2008). This means that annual incinerator
 throughput is not simply an engineering input: it is partly the downstream result
 of local waste-management choices that are not fully observed in the facility
@@ -286,7 +287,7 @@ components.
 
 ## 2.4 Infrastructure heterogeneity, transition, and persistence
 
-Incinerators are long-lived infrastructure embedded in municipal organisations,
+Incinerators are long-lived infrastructure embedded in municipal organizations,
 regulation, collection systems, energy networks, and local service obligations.
 Socio-technical research distinguishes a technology from the wider system of
 actors, rules, users, and material arrangements that supports it (Geels, 2004).
@@ -305,7 +306,7 @@ record. Accordingly, the longitudinal unit is called a stable administrative
 lineage, and large configuration changes create separate asset episodes. A
 first-entry event means the first witnessed transition from no reported
 generation to reported generation under a stated continuity rule; it is not
-automatically labelled a retrofit.
+automatically labeled a retrofit.
 
 This distinction explains why identity reconstruction is substantive. If a
 national recoding is mistaken for facility replacement, apparent entry and exit
@@ -331,7 +332,7 @@ accounting intensity requiring decomposition.
 Chen et al. (2012) and Yeh (2020) motivate separating activities within
 operating plants. This study adds an entry risk set and uses component
 regressions because the available fields do not support a comparable network or
-revenue frontier across all years.
+revenue frontier across all years. Table 1 summarizes how each comparator is adapted.
 
 **Table 1. Comparator gap matrix and transparent method adaptation**
 
@@ -449,7 +450,7 @@ outstanding.
 ## 3.3 Analytical frames and estimands
 
 The three RQs use related but non-identical samples. Table 2 prevents their
-denominators from being blended.
+denominators from being blended. Figure 2 shows how the entry-model sample is built.
 
 **Table 2. Analytical frames after identity and data-quality checks**
 
@@ -490,8 +491,7 @@ than asking readers to follow several similar formulas. Facility participation
 is the percentage of retained records reporting positive installed electrical
 capacity. The active-facility version uses only records with positive annual
 throughput in the denominator. Throughput coverage is the share of recorded
-waste processed at facilities reporting positive electricity output. Design-
-capacity coverage is the share of national waste-processing capacity located at
+waste processed at facilities reporting positive electricity output. Design-capacity coverage is the share of national waste-processing capacity located at
 facilities reporting positive installed electrical capacity.
 
 These measures answer different questions. Facility participation shows how
@@ -701,8 +701,7 @@ sizing, annual electrical-capacity use, and waste loading.
 Four additional regressions use exactly the same rows and control variables for generator design intensity, capacity factor, waste utilization, and gross generation intensity. Because the four outcomes are algebraically connected, each adjusted gross-intensity cohort gap equals the generator-design component plus the capacity-factor component minus the waste-utilization component. Appendix B reports the formal regression system.
 
 This common-control identity decomposition is an accounting reconciliation of
-the relative log-scale components of generator sizing, annual electrical-
-capacity use, and waste loading. Because the equality is guaranteed by the
+the relative log-scale components of generator sizing, annual electrical-capacity use, and waste loading. Because the equality is guaranteed by the
 definitions and identical regression design matrices, it cannot independently
 confirm the outcome models or establish causal mediation. It is distinct from
 the primary capacity-factor model above, which
@@ -714,14 +713,12 @@ lineages.
 
 ### 3.6.4 Diagnostics, robustness, and exploratory extension
 
-These checks examine whether the component interpretation survives alternative
+Appendix C reports checks of whether the component interpretation survives alternative
 samples, bounds, time periods, and within-episode comparisons. The final
 pathway comparison remains exploratory because observed administrative labels
 cannot identify physical project mechanisms.
 
-Appendix C describes the specification diagnostic and robustness checks for the component models.
-
-Finally, event pathways are classified from observed administrative continuity.
+Finally, for the exploratory comparison in Appendix A, event pathways are classified from observed administrative continuity.
 A continuity-lineage entry remains in the same lineage and asset episode across
 adjacent years without a reported reset. A rebuild/replacement-like entry has an
 asset-episode, reported-start-year, or mature-to-new age reset. A
@@ -736,8 +733,7 @@ each pathway.
 
 The results follow the three analytical populations defined in Table 2. In this
 section, *entry* always means first reported positive installed capacity within
-an observed administrative lineage, and gross MWh/t remains a composite gross-
-output ratio rather than an independent efficiency measure.
+an observed administrative lineage, and gross MWh/t remains a composite gross-output ratio rather than an independent efficiency measure.
 
 ## 4.1 RQ1: facility counts understate waste-volume coverage
 
@@ -749,13 +745,12 @@ from 56.0% to 70.5%. Figure 1 therefore shows long-run increases with
 year-to-year variation under all three denominators, alongside a persistent
 count-volume gap.
 
-The lineage diagnostic changes the interpretation of that 19.50-percentage-
-point rise. Among the 732 administrative lineages observed in both FY2005 and
+The lineage diagnostic changes the interpretation of that 19.50-percentage-point rise. Among the 732 administrative lineages observed in both FY2005 and
 FY2024, installed-capacity prevalence increases only from 29.92% to 32.10%, or
 2.19 points. Among the 678 endpoint-common lineages retaining the same reported
 asset episode, it increases from 30.53% to 31.42%, or 0.88 points. The 713
 lineages observed in all 20 fiscal years show a similarly modest change, from
-29.73% to 32.26%.
+29.73% to 32.26%. Table 3 reports every endpoint group.
 
 **Table 3. Endpoint fleet-composition diagnostic**
 
@@ -783,8 +778,7 @@ The FY2024 cross-section makes the distinction concrete. The administrative
 panel contains 1,014 facility records, of which 417 report positive installed
 electrical capacity, giving the 41.1% all-record participation rate. Among the
 879 records with positive throughput, 408 report installed capacity, or 46.4%.
-Holding the installed-capacity state fixed therefore isolates a 5.3-percentage-
-point denominator difference. Positive output appears in 410 records: 40.4% of
+Holding the installed-capacity state fixed therefore isolates a 5.3-percentage-point denominator difference. Positive output appears in 410 records: 40.4% of
 all records and 46.6% of positive-throughput records. The two output percentages
 use the same numerator state and isolate a 6.2-point denominator difference.
 
@@ -817,8 +811,7 @@ The pathway audit classifies 35 as continuity-lineage entries, 11 as
 rebuild/replacement-like, and nine as forward-dated or placeholder entries. The
 35 exact-year modeled events have a different composition: 24 are
 continuity-lineage entries and 11 are rebuild/replacement-like; none is
-forward-dated. The four calendar eras contain 7, 4, 14, and 10 events,
-respectively. In the bridge to reported output, 47 of the 55 descriptive events
+forward-dated. In the bridge to reported output, 47 of the 55 descriptive events
 show positive gross generation in the event year and 51 do so by the following
 observed fiscal year. Installed capacity and positive annual output are closely
 related but not identical states.
@@ -895,7 +888,7 @@ median waste-processing utilization is 0.609. These summaries describe
 generator-years that pass stated bounds, not the full fleet.
 
 Reported facility start-year cohorts differ much more in installed generator
-size than in annual capacity factor. Median design intensity rises from 5.33 kW per t/day
+size than in annual capacity factor. Figure 4 summarizes this cohort evidence. Median design intensity rises from 5.33 kW per t/day
 before 1990 to 10.83 in the 1990s, 15.83 in the 2000s, and 20.59 in 2010 or
 later. Median gross intensity rises in parallel from 0.145 to 0.283, 0.348, and
 0.475 MWh/t. Median electrical capacity factors are 0.619, 0.625, 0.561, and
@@ -923,7 +916,7 @@ associated (-0.116, 95% CI -0.162 to -0.070). This model explains 33.9% of log
 capacity-factor variation.
 
 The common-control decomposition then provides a narrower accounting
-reconciliation. Each row below uses the same 6,511 observations and the same cohort,
+reconciliation. Each row of Table 5 uses the same 6,511 observations and the same cohort,
 processing-scale, technology, furnace-count, and year controls. The three
 component columns are log differences from the 2010-or-later cohort and sum
 exactly to the directly fitted log gross-intensity difference.
@@ -956,7 +949,7 @@ furnace count, and year. The model $R^2$ is 0.914. It shows that both waste
 loading and installed kW are associated with annual output, but it is not a production
 function with exogenous inputs.
 
-Appendix C reports an accounting-consistency diagnostic, rank persistence, and
+Appendix C reports a specification diagnostic, rank persistence, and
 robustness checks across periods, weights, bounds, and identity-uncertain
 lineages; the component conclusions are stable across them. Generator design
 intensity is the most persistent component, with adjacent-year rank persistence
@@ -969,7 +962,7 @@ attribute, while annual capacity factor varies much more within assets.
 ## 5.1 Answers to the research questions
 
 Each analytical margin corrects a different intuitive but incomplete reading of
-the fleet. The table below separates the tempting interpretation from the
+the fleet. Table 6 separates the tempting interpretation from the
 strongest statement supported by the evidence.
 
 **Table 6. Interpretive corrections produced by the three-margin design**
@@ -1025,7 +1018,7 @@ paper/notes/planning/section-5-2-source-brief.md.]**
 
 ## 5.3 Implications for academia, practice, and society
 
-**Academic implications.** Existing studies analyse system outcomes, facility
+**Academic implications.** Existing studies analyze system outcomes, facility
 performance, and Japanese waste-to-energy policy, but those questions do not
 share one denominator or comparison population. Treating them as if they did can
 turn a descriptive fleet share into a performance statement, or a conditional
@@ -1104,15 +1097,14 @@ selective survival, unrecorded replacement, or cohort-specific reporting. The
 adjusted contrasts are conditional administrative differences, not physical
 depreciation or technology effects.
 
-The next evidence programme has three priorities. First, commissioning,
+The next evidence program has three priorities. First, commissioning,
 procurement, or equipment records should verify the 35 modeled events and the
-administrative lineages around them. Second, net-export, internal-use, useful-
-heat, outage, cost, and waste-composition records should characterize project
+administrative lineages around them. Second, net-export, internal-use, useful-heat, outage, cost, and waste-composition records should characterize project
 and operating performance. Third, only after policy exposure and credible
 comparison units are observed should a later study attempt causal evaluation of
 FIT, subsidy, retrofit, or replacement effects.
 
-Finally, the pathway contrast is small and selected, and reported resets do not
+Finally, the exploratory pathway contrast in Appendix A is small and selected, and reported resets do not
 verify physical replacement. It remains a hypothesis-generating pointer toward
 the first and second evidence priorities, not a project-effect estimate.
 
@@ -1144,7 +1136,7 @@ effects of feed-in tariffs, subsidies, and facility consolidation.
 The author thanks Prof. Han Ji for supervision and critical feedback during the
 development of this thesis.
 
-# Research transparency
+# Research Transparency
 
 ## Data and ethics
 
@@ -1366,10 +1358,10 @@ counterfactual comparison between otherwise equivalent projects.
 
 # Appendix B. Model coding and focal estimates
 
-## B.1 Technical formulas moved from the main narrative
+## B.1 Coverage and component formulas
 
-This appendix preserves the formal definitions used in the analysis while the
-main methodology emphasizes the research logic and interpretation.
+This appendix gives the formal definitions behind the coverage, entry, and
+component analyses.
 
 For installed-capacity and positive-output participation:
 
@@ -1537,9 +1529,7 @@ and log installed capacity.
 
 Table B.2 reports every focal coefficient used for the RQ3 interpretation.
 Furnace-group, facility-group, furnace-count, fiscal-year, and intercept
-coefficients are nuisance adjustments rather than thesis estimands. Sections
-3.5.1-3.5.3 define the models and variables; Tables 4-5 and Appendix Tables
-B1-B2 report the estimates needed to evaluate the three principal research
+coefficients are nuisance adjustments rather than thesis estimands. Sections 3.5-3.6 define the models and variables; Tables 4-5 and Appendix Tables B.1-B.2 report the estimates needed to evaluate the three principal research
 questions within this document.
 
 # Appendix C. Additional methods and diagnostics
@@ -1592,7 +1582,7 @@ also rerun after random row permutation and after insertion of an unrelated
 synthetic record in six difficult or duplicate-bearing prefectures. The
 lineage/episode mapping must remain unchanged. These golden-link, separation,
 permutation, and insertion tests reduce identifiable implementation risks; they
-do not make probabilistic record linkage certain. Any result depending on a
+do not make record linkage certain. Any result depending on a
 small number of lineages remains vulnerable to unresolved name or configuration
 ambiguity. The uncertainty flag makes that vulnerability testable rather than
 implicit.
@@ -1644,9 +1634,7 @@ differences are used only for operating components that vary meaningfully
 within an episode. Design intensity is predominantly a between-asset attribute,
 so within-episode change is not presented as its primary estimand.
 
-An accounting-consistency diagnostic compares gross-intensity specifications on
-the 5,806-row plausible-heating-value subset. In the
-baseline model without generator design intensity, the reported-age
+In the diagnostic's baseline model without generator design intensity, the reported-age
 coefficient is -0.0349, the processing-capacity coefficient is 0.1001, and the
 waste-utilization coefficient is 0.6699; all have *p*<0.001. After adding log
 generator design intensity, the corresponding coefficients become -0.0020
@@ -1662,9 +1650,7 @@ Adjacent-year rank persistence is highest for generator design intensity:
 0.995 across 5,963 pairs from 470 lineages. Gross-intensity rank persistence is
 0.961 and capacity-factor persistence is 0.873. The corresponding within-to-total
 variance ratios are 0.016 for log design intensity, 0.089 for log gross
-intensity, and 0.426 for log capacity factor. Sizing is therefore mostly a
-between-asset design attribute, while annual capacity factor contains much more
-within-asset movement.
+intensity, and 0.426 for log capacity factor. 
 
 The principal component conclusions remain stable across the two ten-year
 windows, lineage-equal weighting, and conservative or broad engineering bounds.
