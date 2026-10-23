@@ -45,9 +45,13 @@ FIGURE_SCRIPTS = [
     ROOT / "paper" / "figures" / "build_thesis_cohort_components.py",
 ]
 
+# APU's plagiarism policy treats unacknowledged AI assistance as plagiarism, so
+# the submitted thesis must keep the author's generative-AI declaration.
+REQUIRED_VISIBLE_PATTERNS = {
+    "generative-AI declaration": r"During the preparation of this thesis, the author used",
+}
+
 BANNED_VISIBLE_PATTERNS = {
-    "AI-tool disclosure": r"\b(?:OpenAI|Anthropic|Codex|Claude)\b|"
-    r"generative artificial intelligence|AI-assisted",
     "internal revision language": r"revision-frozen|internally frozen|"
     r"model-decision memo|memo-continuity|checked-in parser",
     "repository workflow": r"github\.com|public repository|repository history|"
@@ -269,6 +273,60 @@ contrast. This is an accounting identity, not a causal mediation result.
 """
 
 
+ABSTRACT_MD = """Facility counts can misdiagnose electricity recovery when they collapse fleet
+coverage, entry, and engineering performance into one statistic. This thesis
+deterministically links 23,593 Japanese municipal-incinerator records from
+fiscal year (FY) 2005 to FY2024 into 1,690 stable administrative lineages. In
+FY2024, 41.1% of records reported installed electrical capacity, yet
+positive-output facilities handled 80.1% of recorded waste throughput and
+installed-capacity facilities represented 70.5% of processing design capacity.
+The all-record installed-capacity share rose by 19.5 percentage points from
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints,
+consistent with a substantial contribution from changing fleet composition.
+First reported capacity entry was rare: the primary bias-reduced (Firth)
+discrete-time model contained 35 events. Standardized annual entry risk rose
+from 0.68 to 3.29 per 1,000 facility-years between 24 and 120 tonnes per day of
+processing capacity, and the positive scale association survived continuity,
+functional-form, reporting-state, geographic, and event-influence checks. Among
+6,511 engineering-valid generator-years from 493 lineages, adjusted installed
+capacity was 79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s
+start-year cohorts than in the 2010-or-later cohort, while annual
+capacity-factor proxies were not uniformly lower. Installed sizing was
+therefore the largest accounting component of each older cohort's gap in gross
+generation per tonne. The contribution is a three-margin national diagnosis; it
+does not identify physical projects, recoverable potential, or causal effects.
+"""
+
+ABSTRACT_TEX = ABSTRACT_MD.replace("%", r"\%")
+
+STRUCTURE_MD = """The remainder of the thesis is organized as follows. Section 2 reviews
+research on waste-to-energy within the waste hierarchy, Japan's municipal
+context, the measurement of energy-recovery performance, and infrastructure
+persistence, and identifies the research gap. Section 3 describes the data, the
+reconstruction of facility lineages, and the methods used for each research
+question. Section 4 reports the results for RQ1 to RQ3 in turn. Section 5
+interprets the findings and discusses their implications and limitations.
+Section 6 concludes. Appendix A presents an exploratory post-entry comparison,
+and Appendix B gives the formal model definitions and coefficient tables.
+
+"""
+
+STRUCTURE_TEX = STRUCTURE_MD
+
+DATA_AVAILABILITY_MD = """The facility-level source data are derived from the Ministry of the Environment
+Japan General Waste Treatment Survey, which is publicly released by the
+Ministry and e-Stat. e-Stat permits reuse and modification with source citation
+under terms compatible with Creative Commons Attribution 4.0. The thesis itself
+contains the data definitions, sample construction, model equations, principal
+estimates, robustness summaries, and interpretive limitations needed to assess
+its argument. Analysis code and derived tables are available from the author on
+request.
+
+"""
+
+DATA_AVAILABILITY_TEX = DATA_AVAILABILITY_MD
+
+
 def clean_language(text: str) -> str:
     replacements = {
         "human validation gate": "outstanding validation step",
@@ -309,12 +367,23 @@ def clean_language(text: str) -> str:
 
 def transform_markdown(source: str) -> str:
     source = source.split("\n", 1)[1]
+    source = replace_span(
+        source,
+        "Facility counts can misdiagnose electricity recovery",
+        "**Keywords:**",
+        ABSTRACT_MD + "\n",
+    )
     source = replace_literal(
         source,
         "**Keywords:** municipal solid waste; incineration; waste-to-energy; Japan;\n"
         "generator sizing; capacity factor; administrative record linkage",
-        "**Keywords:** municipal solid waste; incineration; waste-to-energy; Japan;\n"
-        "generator sizing; capacity factor",
+        "**Keywords:** municipal solid waste, incineration, waste-to-energy, Japan,\n"
+        "generator sizing, capacity factor",
+    )
+    source = replace_literal(
+        source,
+        "## 2. Literature Review and Analytical Foundation",
+        STRUCTURE_MD + "## 2. Literature Review and Analytical Foundation",
     )
     source = source.replace(
         "## 2. Literature Review and Analytical Foundation",
@@ -402,9 +471,9 @@ def transform_markdown(source: str) -> str:
     )
     source = replace_span(
         source,
-        "## Research transparency",
-        "## References",
-        "",
+        "### Data availability\n\n",
+        "### Use of generative artificial intelligence",
+        "### Data availability\n\n" + DATA_AVAILABILITY_MD,
     )
     source = source.replace(
         "That architecture gives a professor or later reviewer a clear foundation",
@@ -464,12 +533,23 @@ def transform_tex(source: str) -> str:
         r"{\large 2026\par}",
         r"{\large 19 July 2026\par}",
     )
+    source = replace_span(
+        source,
+        "Facility counts can misdiagnose electricity recovery",
+        r"\end{abstract}",
+        ABSTRACT_TEX,
+    )
     source = replace_literal(
         source,
         "\\noindent\\textbf{Keywords:} municipal solid waste; incineration; waste-to-energy;\n"
         "Japan; generator sizing; capacity factor; administrative record linkage",
-        "\\noindent\\textbf{Keywords:} municipal solid waste; incineration; waste-to-energy;\n"
-        "Japan; generator sizing; capacity factor",
+        "\\noindent\\textbf{Keywords:} municipal solid waste, incineration, waste-to-energy,\n"
+        "Japan, generator sizing, capacity factor",
+    )
+    source = replace_literal(
+        source,
+        r"\section{Literature Review and Analytical Foundation}",
+        STRUCTURE_TEX + r"\section{Literature Review and Analytical Foundation}",
     )
     source = source.replace(
         r"\section{Literature Review and Analytical Foundation}",
@@ -557,9 +637,9 @@ def transform_tex(source: str) -> str:
     )
     source = replace_span(
         source,
-        r"\section*{Research Transparency}",
-        r"\section*{References}",
-        "",
+        "\\subsection*{Data availability}\n\n",
+        r"\subsection*{Use of generative artificial intelligence",
+        "\\subsection*{Data availability}\n\n" + DATA_AVAILABILITY_TEX,
     )
     source = source.replace(
         "That architecture gives a professor or later reviewer a clear foundation",
@@ -578,8 +658,11 @@ def validate_visible_language(label: str, text: str) -> None:
         match = re.search(pattern, text, flags=re.IGNORECASE)
         if match:
             failures.append(f"{name}: {match.group(0)!r}")
+    for name, pattern in REQUIRED_VISIBLE_PATTERNS.items():
+        if not re.search(pattern, re.sub(r"\s+", " ", text)):
+            failures.append(f"missing {name}")
     if failures:
-        raise ValueError(f"{label} contains banned assignment language: {failures}")
+        raise ValueError(f"{label} fails assignment language checks: {failures}")
 
 
 def pandoc_binary() -> str:

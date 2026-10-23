@@ -98,38 +98,30 @@
 Facility counts can misdiagnose electricity recovery when they collapse fleet
 coverage, entry, and engineering performance into one statistic. This thesis
 deterministically links 23,593 Japanese municipal-incinerator records from
-fiscal year (FY) 2005 to FY2024 into 1,690 stable administrative lineages and
-1,767 reported asset episodes. In FY2024, 41.1\%
-of all records reported installed electrical capacity, but positive-output
-facilities handled 80.1\% of recorded waste throughput. Facilities reporting
-installed capacity represented 70.5\% of processing design capacity. The
-all-record installed-capacity share rose by 19.5 percentage points from FY2005,
-whereas the rise was 2.2 points among 732 lineages observed at both endpoints.
-This contrast is consistent with a substantial contribution from changing
-fleet composition. First reported capacity entry was rare: the primary
-discrete-time model contained 35 events. At support-rich capacities of 24, 60,
-and 120 tonnes per day, standardized annual risks were 0.68, 1.37, and 3.29
-entries per 1,000 facility-years. A five-parameter Firth model gave a
-300-versus-100 tonnes-per-day odds ratio of 6.72 (1,999-lineage-bootstrap 95\%
-confidence interval: 4.31--12.46), although 300 tonnes per day was a thinly
-supported tail value. The positive scale association survived continuity,
-functional-form, reporting-state, leave-one-prefecture influence, and
-event-influence checks. Among 6,511 engineering-valid generator-years from 493 lineages,
-adjusted installed capacity was 79.1\%, 58.6\%, and 23.5\% lower in pre-1990,
-1990s, and 2000s start-year cohorts than in the 2010-or-later cohort.
-Administrative annual capacity-factor proxies were not uniformly lower in
-older cohorts. Under common controls,
-installed sizing was the largest absolute point-estimate accounting component
-of each older cohort's log gross-generation-intensity gap. The exact component
-sum is an identity, not independent causal evidence. The contribution is a
-three-margin national diagnosis; it does not identify physical projects,
-recoverable potential, or causal effects. Independent clerical review of the
-highest-risk lineage links remains an outstanding validation step.
+fiscal year (FY) 2005 to FY2024 into 1,690 stable administrative lineages. In
+FY2024, 41.1\% of records reported installed electrical capacity, yet
+positive-output facilities handled 80.1\% of recorded waste throughput and
+installed-capacity facilities represented 70.5\% of processing design capacity.
+The all-record installed-capacity share rose by 19.5 percentage points from
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints,
+consistent with a substantial contribution from changing fleet composition.
+First reported capacity entry was rare: the primary bias-reduced (Firth)
+discrete-time model contained 35 events. Standardized annual entry risk rose
+from 0.68 to 3.29 per 1,000 facility-years between 24 and 120 tonnes per day of
+processing capacity, and the positive scale association survived continuity,
+functional-form, reporting-state, geographic, and event-influence checks. Among
+6,511 engineering-valid generator-years from 493 lineages, adjusted installed
+capacity was 79.1\%, 58.6\%, and 23.5\% lower in pre-1990, 1990s, and 2000s
+start-year cohorts than in the 2010-or-later cohort, while annual
+capacity-factor proxies were not uniformly lower. Installed sizing was
+therefore the largest accounting component of each older cohort's gap in gross
+generation per tonne. The contribution is a three-margin national diagnosis; it
+does not identify physical projects, recoverable potential, or causal effects.
 \end{abstract}
 
 \vspace{0.15em}
-\noindent\textbf{Keywords:} municipal solid waste; incineration; waste-to-energy;
-Japan; generator sizing; capacity factor
+\noindent\textbf{Keywords:} municipal solid waste, incineration, waste-to-energy,
+Japan, generator sizing, capacity factor
 
 \clearpage
 \tableofcontents
@@ -318,6 +310,16 @@ presented as proof of environmental optimality. It also avoids treating every
 non-generating facility as an equally feasible opportunity when local waste
 supply, costs, grid access, heat demand, and alternative treatment arrangements
 remain unobserved.
+
+The remainder of the thesis is organized as follows. Section 2 reviews
+research on waste-to-energy within the waste hierarchy, Japan's municipal
+context, the measurement of energy-recovery performance, and infrastructure
+persistence, and identifies the research gap. Section 3 describes the data, the
+reconstruction of facility lineages, and the methods used for each research
+question. Section 4 reports the results for RQ1 to RQ3 in turn. Section 5
+interprets the findings and discusses their implications and limitations.
+Section 6 concludes. Appendix A presents an exploratory post-entry comparison,
+and Appendix B gives the formal model definitions and coefficient tables.
 
 \section{Literature Review}
 
@@ -1617,6 +1619,36 @@ evidence.
 
 The author thanks Prof. Han Ji for supervision and critical feedback during the
 development of this thesis.
+
+\section*{Research Transparency}
+\addcontentsline{toc}{section}{Research Transparency}
+
+\subsection*{Data and ethics}
+
+This study uses publicly released administrative facility data and does not
+involve human participants, animal subjects, or private personal data.
+
+\subsection*{Data availability}
+
+The facility-level source data are derived from the Ministry of the Environment
+Japan General Waste Treatment Survey, which is publicly released by the
+Ministry and e-Stat. e-Stat permits reuse and modification with source citation
+under terms compatible with Creative Commons Attribution 4.0. The thesis itself
+contains the data definitions, sample construction, model equations, principal
+estimates, robustness summaries, and interpretive limitations needed to assess
+its argument. Analysis code and derived tables are available from the author on
+request.
+
+\subsection*{Use of generative artificial intelligence (AI) and AI-assisted
+technologies}
+
+During the preparation of this thesis, the author used OpenAI Codex and
+Anthropic Claude for language revision, thesis organization, and assistance
+with code development and review. The author executed the analyses, inspected
+the source data and generated outputs, independently checked the reported
+results, reviewed and edited all AI-assisted material, and takes full
+responsibility for the content. These tools were not used as authors and did not
+replace author judgment or accountability.
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
