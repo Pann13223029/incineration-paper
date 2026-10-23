@@ -20,20 +20,21 @@ FY2024, 41.1% of records reported installed electrical capacity, yet
 positive-output facilities handled 80.1% of recorded waste throughput and
 installed-capacity facilities represented 70.5% of processing design capacity.
 The all-record installed-capacity share rose by 19.5 percentage points from
-FY2005 but by only 2.2 points among 732 lineages observed at both endpoints,
-consistent with a substantial contribution from changing fleet composition.
-First reported capacity entry was rare: the primary bias-reduced (Firth)
-discrete-time model contained 35 events. Standardized annual entry risk rose
-from 0.68 to 3.29 per 1,000 facility-years between 24 and 120 tonnes per day of
-processing capacity, and the positive scale association survived continuity,
-functional-form, reporting-state, geographic, and event-influence checks. Among
-6,511 engineering-valid generator-years from 493 lineages, adjusted installed
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints;
+appearing and disappearing records account for the rest. First reported
+capacity entry was rare: the primary bias-reduced (Firth) discrete-time model
+contained 35 events. Standardized annual entry risk rose from 0.68 to 3.29 per
+1,000 facility-years between 24 and 120 tonnes per day of processing capacity.
+The scale association survived continuity, functional-form, geographic, and
+event-influence checks, but roughly halved when continuous operation was held
+fixed. Among 6,511 engineering-valid generator-years, adjusted installed
 capacity was 79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s
 start-year cohorts than in the 2010-or-later cohort, while annual
-capacity-factor proxies were not uniformly lower. Installed sizing was
-therefore the largest accounting component of each older cohort's gap in gross
-generation per tonne. The contribution is a three-margin national diagnosis; it
-does not identify physical projects, recoverable potential, or causal effects.
+capacity-factor proxies were not uniformly lower; these cohort gaps combine
+design vintage, ageing, and survival. Installed sizing was the largest
+accounting component of each older cohort's gap in gross generation per tonne.
+The contribution is a three-margin national diagnosis; it does not identify
+physical projects or causal effects.
 
 **Keywords:** municipal solid waste, incineration, waste-to-energy, Japan,
 generator sizing, capacity factor
@@ -228,6 +229,18 @@ shock. The entry model therefore includes a smooth calendar term to absorb broad
 time ordering; it does not treat FY2011 or FY2012 as an exogenous breakpoint or
 estimate a Fukushima or FIT effect.
 
+Facility scale has also been an explicit policy target. In 1997 the Ministry of
+Health and Welfare asked every prefecture, mainly to cut dioxin emissions, to
+group municipalities into blocks able to run continuous incinerators of 300
+t/day or more, with 100 t/day as the minimum, and noted that continuous
+operation allows efficient power generation (Ministry of Health and Welfare
+Japan, 1997). The Ministry of the Environment renewed the policy in 2019,
+reporting that incinerators fell from 1,769 in FY1998 to 1,120 in FY2016 while
+average capacity rose from 109 to 161 t/day (Ministry of the Environment Japan,
+2019). Consolidation is therefore a rival explanation for both fleet turnover
+and the association between scale and generator entry. The thesis treats it as
+context, not as an estimated effect.
+
 Scale is important in this literature, but it is not a complete decision rule.
 Large, continuously operated plants can support steam conditions and generating
 equipment that are difficult to reproduce at small sites. Yet a heat-balance case
@@ -239,7 +252,7 @@ operating costs, grid connection, heat demand, and regional coordination.
 
 The national administrative panel used here does not consistently observe those
 project-level factors. It can show which reported facility profiles are
-associated with witnessed entry, but it cannot identify why a municipality made
+associated with observed entry, but it cannot identify why a municipality made
 a particular investment.
 
 ## 2.3 Measuring coverage, performance, and efficiency
@@ -304,7 +317,7 @@ whether first reported generation was installed through an in-place retrofit, a
 furnace replacement, a wider site redevelopment, or correction of a previous
 record. Accordingly, the longitudinal unit is called a stable administrative
 lineage, and large configuration changes create separate asset episodes. A
-first-entry event means the first witnessed transition from no reported
+first-entry event means the first observed transition from no reported
 generation to reported generation under a stated continuity rule; it is not
 automatically labeled a retrofit.
 
@@ -369,8 +382,7 @@ count understates how much observed activity is already covered: the all-record
 participation rate remains below one half even though positive-output facilities
 process most recorded waste. The much smaller increase among endpoint-common
 lineages is consistent with a substantial contribution from changing observed
-fleet composition rather than widespread within-lineage conversion; it is not
-a formal additive decomposition.
+fleet composition rather than widespread within-lineage conversion.
 Second, first reported entry is not evenly spread
 across non-generators; it is scale-associated even after sparse-event,
 continuity, functional-form, reporting-state, geographic, and event-influence
@@ -379,7 +391,7 @@ in a pattern consistent with a substantial installed-sizing contribution rather
 than uniformly better annual use. These three reinterpretations change what the
 familiar national statistics mean.
 
-Within the literature reviewed for this thesis, the bounded integration claim is
+Within the literature reviewed for this thesis, the integration claim is
 that these reinterpretations have not been connected for Japan over
 FY2005-FY2024 using deterministically reconstructed lineages across coding breaks, denominator-matched
 coverage, an explicit first-entry risk set, and an exact engineering identity.
@@ -403,14 +415,7 @@ facility and municipality information, reported start year, waste-processing
 design capacity, annual throughput, furnace and facility attributes, installed
 electrical capacity, and gross electricity generated.
 
-The provenance audit records all 20 workbooks, their filenames, byte sizes,
-256-bit Secure Hash Algorithm (SHA-256) hashes, parsed sheet names, detected
-header rows, and final field
-mappings. The files total 15,158,836 bytes and have 20 distinct hashes. Seventeen
-standardized fields are detected in the older workbooks; 19 are detected from
-FY2018 onward. Sold-electricity and sales-revenue fields are not detected for
-FY2005-FY2017, which is one reason the outcome is gross generation rather than
-net export or revenue. Each workbook is identified by its filename, byte size, parsed sheet, detected header row, field mapping, and SHA-256 hash. The original download timestamps were not recorded, so the hashes identify the files used in this study but do not reconstruct the publisher's full file history.
+Appendix C.4 records each workbook's hash, header row, and field mapping. Sold-electricity and sales-revenue fields are missing for FY2005-FY2017, one reason the outcome is gross generation rather than net export or revenue.
 
 Parsing yields 23,599 raw rows. Six rows are exact duplicates of another source
 record and are collapsed before identity resolution, leaving 23,593 unique
@@ -475,7 +480,7 @@ capacity observation or its last observed non-generating year. The first
 observed risk row is dropped from modeling because a lagged predictor is not
 available. The complete-covariate frame further drops 120 rows with missing
 lagged age or processing capacity, and 22 non-adjacent rows are excluded from
-the exact-year model; none of those 22 rows contains an event.
+the exact-year model; none of those 22 rows contains an event. The 120 dropped rows hold 20 of the 55 descriptive events, all with a negative prior-year reported age, so the primary model describes entry among lineages with a valid prior-year age; Section 4.2 reports models that keep these events.
 
 The 55 descriptive events, the 35 complete-covariate events, and the pathway
 categories answer different bookkeeping questions. Coincidentally, the pathway
@@ -506,7 +511,9 @@ for continuing facilities. The analysis therefore repeats the FY2005 and FY2024
 comparison among administrative lineages observed in both endpoint years, then
 applies stricter same-episode and complete-panel checks. Endpoint-only groups
 describe changes in observed fleet composition, but administrative appearance
-or disappearance is not treated as verified physical opening or closure. The
+or disappearance is not treated as verified physical opening or closure. An
+exact decomposition (Melitz & Polanec, 2015) splits the all-record change into
+continuing, appearing, and disappearing records. The
 formal definitions and accounting expressions are consolidated in Appendix B.
 
 ## 3.5 RQ2: sparse first-entry model
@@ -718,16 +725,7 @@ samples, bounds, time periods, and within-episode comparisons. The final
 pathway comparison remains exploratory because observed administrative labels
 cannot identify physical project mechanisms.
 
-Finally, for the exploratory comparison in Appendix A, event pathways are classified from observed administrative continuity.
-A continuity-lineage entry remains in the same lineage and asset episode across
-adjacent years without a reported reset. A rebuild/replacement-like entry has an
-asset-episode, reported-start-year, or mature-to-new age reset. A
-forward-dated/placeholder entry has a future start year or new-build placeholder
-name. These labels are descriptive evidence rules. They do not verify the
-physical project mechanism. First-complete-year outcomes are compared as
-within-fiscal-year percentile ranks among engineering-valid generators, which
-reduces confounding by fleet-wide time trends but does not remove selection into
-each pathway.
+Appendix A describes an exploratory comparison of entry pathways.
 
 # 4. Results
 
@@ -769,10 +767,8 @@ The endpoint-only groups are sharply different: 64.54% of FY2024-only lineages
 report installed capacity, compared with 11.26% of FY2005-only lineages. Together
 with the much smaller endpoint-common increase, this pattern is consistent with
 a substantial contribution from changing observed fleet composition rather than
-widespread conversion among continuing lineages. It is not an additive
-decomposition and does not identify physical construction or closure because
-administrative appearance and disappearance can also reflect reporting and
-identity history.
+widespread conversion among continuing lineages. Appearing and disappearing records do not identify physical construction or closure because
+administrative appearance and disappearance can also reflect reporting and identity history. An exact decomposition (Melitz & Polanec, 2015) splits the 19.50-point rise into 2.19 points from continuing lineages, 9.02 from appearing records, and 8.29 from disappearing records.
 
 The FY2024 cross-section makes the distinction concrete. The administrative
 panel contains 1,014 facility records, of which 417 report positive installed
@@ -832,7 +828,7 @@ t/day, standardized annual predictions are 0.68 (95% confidence interval [CI]
 0.35-1.08), 1.37
 (0.84-1.97), and 3.29 (2.28-4.57) entries per 1,000 facility-years. The 100
 t/day comparison level gives 2.53 (1.73-3.52). Entry is uncommon
-throughout this support-rich range, but the fitted absolute risk rises with
+throughout this well-supported range, but the fitted absolute risk rises with
 processing scale.
 
 The primary five-parameter broad Firth model gives a coefficient of 2.749 on
@@ -863,6 +859,22 @@ logged elapsed risk are correlated at 0.909 (VIFs 5.76 and 6.15), so those
 temporal terms are not interpreted separately, but the processing-scale VIF is
 only 1.10 and its correlations with the time terms are 0.013 and 0.039.
 
+Two further checks test what the scale association contains. First, keeping
+the 20 events with a negative prior-year reported age, through a missing-age
+indicator or by dropping the age term, gives odds ratios of 7.64 (95% CI
+5.46-14.13) and 6.70 (4.87-11.38) across all 55 events. Second, prior-year
+continuous operation precedes 31 of the 35 modeled events; adding it lowers
+the scale odds ratio to 3.85 (1.89-8.76), while continuously operated plants
+have about four times the entry odds (3.94; 1.43-17.98). Processing scale and
+continuous operation are therefore bundled, as the 1997 consolidation policy
+intended: the scale association remains positive but roughly halves once
+operating mode is held fixed. These checks use 499 whole-lineage bootstrap
+replications. Across all specifications the 300-versus-100 t/day odds ratio
+ranges from 3.85 to 7.64. Intercept-corrected Firth predictions (Puhr et al.,
+2017) lower the standardized risks by 6-7%, for example from 3.29 to 3.07
+entries per 1,000 facility-years at 120 t/day; the mean Firth prediction of
+2.47 per 1,000 compares with an observed 2.31.
+
 **Table 4. Consolidated entry specification audit**
 
 | Specification | Events or fits | 300-versus-100 t/day odds ratio (95% CI or range) | What the check addresses |
@@ -875,9 +887,11 @@ only 1.10 and its correlations with the time terms are 0.013 and 0.039.
 | Alternative capacity forms | 2 fits | 4.22-5.01 (lower CI bounds 2.69-2.85) | Functional form; model-based intervals |
 | Two-prior-year reporting state | 30 events | 6.21 (3.26-11.81) | Stricter prior-state evidence |
 | Leave-one-event-prefecture fits | 21 fits | 6.14-7.18 | Geographic concentration and influence, not confounding control |
-| Event or event-lineage attacks | 70 fits | 6.12-7.30 | Single-event influence |
+| All 55 events (age indicator; no age term) | 55 events | 7.64; 6.70 | Keeps negative-age events; 499 bootstraps |
+| Plus prior-year continuous operation | 35 events | 3.85 (1.89-8.76) | Operating-mode confounding; 499 bootstraps |
+| Event or event-lineage deletions | 70 fits | 6.12-7.30 | Single-event influence |
 
-![Figure 3. Standardized annual first-entry risk from the five-parameter Firth logistic model, expressed as entries per 1,000 facility-years at specified prior-year processing capacities. Points are model-standardized predictions; vertical bars are 95% intervals from 1,999 whole-lineage bootstrap replications. Panel A shows the support-rich 24-120 t/day range. Panel B uses a different vertical scale to isolate the 300 t/day prediction; 300 t/day is the 98.98th percentile, with only 315 risk rows and four events at or above that level.](../../figures/thesis_entry_support.png)
+![Figure 3. Standardized annual first-entry risk from the five-parameter Firth logistic model, expressed as entries per 1,000 facility-years at specified prior-year processing capacities. Points are model-standardized predictions; vertical bars are 95% intervals from 1,999 whole-lineage bootstrap replications. Panel A shows the well-supported 24-120 t/day range. Panel B uses a different vertical scale to isolate the 300 t/day prediction; 300 t/day is the 98.98th percentile, with only 315 risk rows and four events at or above that level.](../../figures/thesis_entry_support.png)
 
 ## 4.3 RQ3: cohort differences show a substantial installed-sizing component
 
@@ -888,7 +902,7 @@ median waste-processing utilization is 0.609. These summaries describe
 generator-years that pass stated bounds, not the full fleet.
 
 Reported facility start-year cohorts differ much more in installed generator
-size than in annual capacity factor. Figure 4 summarizes this cohort evidence. Median design intensity rises from 5.33 kW per t/day
+size than in annual capacity factor. Figure 4 summarizes this cohort evidence. Within a fiscal year, start-year cohort and plant age coincide, so these gaps combine design vintage, ageing, and survival. Median design intensity rises from 5.33 kW per t/day
 before 1990 to 10.83 in the 1990s, 15.83 in the 2000s, and 20.59 in 2010 or
 later. Median gross intensity rises in parallel from 0.145 to 0.283, 0.348, and
 0.475 MWh/t. Median electrical capacity factors are 0.619, 0.625, 0.561, and
@@ -912,14 +926,12 @@ year, pre-1990 and 1990s capacity factors are 35.3% (95% CI 24.6%-46.8%) and
 is 1.5% higher, with a CI from 4.1% lower to 7.4% higher. Waste
 utilization is positively associated with log electrical capacity factor
 (coefficient 1.695, 95% CI 1.448 to 1.942), while processing scale is negatively
-associated (-0.116, 95% CI -0.162 to -0.070). This model explains 33.9% of log
-capacity-factor variation.
+associated (-0.116, 95% CI -0.162 to -0.070). This model explains 33.9% of log capacity-factor variation. Capacity factor and generator size are mechanically linked: for a given heat input, a smaller generator runs closer to its rating, so the higher equal-utilization capacity factors of older cohorts partly mirror their smaller generators rather than showing better operation.
 
 The common-control decomposition then provides a narrower accounting
 reconciliation. Each row of Table 5 uses the same 6,511 observations and the same cohort,
 processing-scale, technology, furnace-count, and year controls. The three
-component columns are log differences from the 2010-or-later cohort and sum
-exactly to the directly fitted log gross-intensity difference.
+component columns are log differences from the 2010-or-later cohort and sum exactly to the directly fitted log gross-intensity difference, a log-additive index decomposition of the kind used in energy analysis (Ang, 2004).
 
 **Table 5. Common-control cohort decomposition of log gross MWh/t**
 
@@ -970,7 +982,7 @@ strongest statement supported by the evidence.
 | Common reading | Evidence-based correction | Defensible interpretation |
 |:--|:--|:--|
 | “Only about 41% generate, so electricity recovery reaches little waste.” | Positive-output facilities handle 80.1% of recorded throughput, while installed-capacity facilities represent 70.5% of design capacity. | Record prevalence is incomplete, but generation is concentrated in larger or more active parts of the observed fleet. |
-| “The 19.50-point rise means widespread retrofit of incumbent facilities.” | The rise is 2.19 points among 732 lineages observed at both endpoints. | Changing observed fleet composition is substantial, but the endpoint groups do not provide a formal additive decomposition or verify retrofit projects. |
+| “The 19.50-point rise means widespread retrofit of incumbent facilities.” | The rise is 2.19 points among 732 lineages observed at both endpoints. | Changing observed fleet composition is substantial, but appearing and disappearing records supply 17.3 of the 19.5 points, but they are not verified openings or closures. |
 | “Newer cohorts are simply more efficient.” | Older cohorts have much smaller adjusted installed kW, but not uniformly lower capacity factors; sizing is the largest absolute point-estimate accounting component of each log intensity gap. | Gross MWh/t combines installed sizing, annual capacity use, and waste loading; the component identity is descriptive, not causal. |
 
 **RQ1 is answered by matched state and denominator contrasts, not by one
@@ -985,7 +997,7 @@ increase is 19.50 percentage points, compared with 2.19 points among 732
 lineages observed in both endpoint years.
 
 **RQ2 is answered by a scale association stable across the reported sensitivity
-analyses and a continuity-sensitive age association.** In the support-rich
+analyses and a continuity-sensitive age association.** In the well-supported
 24-120 t/day range, standardized annual predictions rise from 0.68 to 3.29
 entries per 1,000 facility-years. The primary 300-versus-100 t/day odds
 ratio is 6.72, and the consolidated specification audit shows that the positive
@@ -1028,7 +1040,13 @@ that identity reconstruction is part of the research design: transition
 estimates depend on which annual records are considered continuous.
 
 **Implications for practice.** Monitoring should report facility, throughput,
-and design-capacity coverage together. Screening can treat processing scale as
+and design-capacity coverage together. The Ministry's headline count, 41.9% of
+incinerators generating electricity, could be published alongside throughput
+coverage: in FY2024 the 469 operating non-generators processed 6.14 million
+tonnes, 19.9% of recorded waste, which is the volume any further expansion of
+generation would address. Prefectural consolidation plans, which target
+continuous plants of 300 t/day or more, could be monitored with the same three
+measures. Screening can treat processing scale as
 a marker for further feasibility work, but should not use an age-only rule.
 Generator-years should be compared conditional on sizing and start-year cohort
 before gross MWh/t is read as an operating gap. These are diagnostic
@@ -1051,7 +1069,7 @@ The 20 workbooks are hash-identified and parser mappings are documented, but
 their original retrieval timestamps and publisher-side revision history are
 unavailable. Future acquisition should archive both.
 
-Stable administrative lineages remain inferred. The resolver addresses exact
+Stable administrative lineages remain inferred, and the study period overlaps the Heisei municipal mergers, which changed municipality codes and names; matching on municipality may miss or mis-assign some links in merged areas. The resolver addresses exact
 duplicates, code breaks, row-order dependence, and known difficult links, but no
 physical-site registry verifies ownership, construction, or closure histories.
 The blinded clerical-review packet is generated, but an independent reviewer has
@@ -1117,8 +1135,9 @@ facilities hold 70.5% of processing design capacity; the 19.50-point all-record
 rise since FY2005 is only 2.19 points among endpoint-common lineages, consistent
 with a substantial fleet-composition contribution. At the transition margin,
 first reported entry is rare and rises with processing scale, from 0.68 to 3.29
-entries per 1,000 facility-years across the support-rich 24-120 t/day range,
-while age is continuity-sensitive. At the component margin, older start-year
+entries per 1,000 facility-years across the well-supported 24-120 t/day range;
+the scale association roughly halves, but remains, once continuous operation is
+held fixed, and age is continuity-sensitive. At the component margin, older start-year
 cohorts have much smaller installed generators but not uniformly lower annual
 capacity factors, so sizing is the largest accounting component of their
 gross-intensity gaps.
@@ -1173,6 +1192,10 @@ https://www.enecho.meti.go.jp/en/category/whitepaper/pdf/2017_outline.pdf
 Allison, P. D. (1982). Discrete-time methods for the analysis of event histories.
 *Sociological Methodology*, *13*, 61-98. https://doi.org/10.2307/270718
 
+Ang, B. W. (2004). Decomposition analysis for policymaking in energy: Which is
+the preferred method? *Energy Policy*, *32*(9), 1131-1139.
+https://doi.org/10.1016/S0301-4215(03)00076-4
+
 Astrup, T., Møller, J., & Fruergaard, T. (2009). Incineration and
 co-combustion of waste: Accounting of greenhouse gases and global warming
 contributions. *Waste Management & Research*, *27*(8), 789-799.
@@ -1205,8 +1228,7 @@ https://doi.org/10.1038/s41467-026-69897-w
 
 e-Stat. (n.d.). *Nation Survey on the State of Discharge and Treatment of
 Municipal Solid Waste* (Statistics code 00650101). Portal Site of Official
-Statistics of Japan. https://www.e-stat.go.jp/en/statistics/00650101 (accessed
-10 July 2026).
+Statistics of Japan. Retrieved July 10, 2026, from https://www.e-stat.go.jp/en/statistics/00650101
 
 European Commission. (2017). *The role of waste-to-energy in the circular
 economy* (COM(2017) 34 final). European Commission.
@@ -1249,24 +1271,42 @@ performances of thermal treatment systems for energy recovery from waste.
 *Waste Management*, *37*, 26-44.
 https://doi.org/10.1016/j.wasman.2014.11.010
 
+Melitz, M. J., & Polanec, S. (2015). Dynamic Olley-Pakes productivity
+decomposition with entry and exit. *The RAND Journal of Economics*, *46*(2),
+362-375. https://doi.org/10.1111/1756-2171.12088
+
+Ministry of Health and Welfare Japan. (1997). *Gomi shori no kōikika keikaku ni
+tsuite* [On wide-area planning for municipal waste processing] (Eikan No. 173).
+https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf
+
 Ministry of the Environment Japan. (n.d.). *High-efficiency waste power
 generation facility development manual*. Ministry of the Environment Japan.
-https://www.env.go.jp/recycle/misc/he-wge_facil/ (accessed 17 July 2026).
+Retrieved July 17, 2026, from https://www.env.go.jp/recycle/misc/he-wge_facil/
 
 Ministry of the Environment Japan. (2014). *FY2014 waste-energy introduction
 and low-carbon promotion project: Application guidelines*. Ministry of the
-Environment Japan. https://www.env.go.jp/recycle/info/ondanka/kobo.html
-(accessed 17 July 2026).
+Environment Japan. Retrieved July 17, 2026, from https://www.env.go.jp/recycle/info/ondanka/kobo.html
+
+Ministry of the Environment Japan. (2019). *Jizoku kanō na tekisei shori no
+kakuho ni muketa gomi shori no kōikika oyobi gomi shori shisetsu no shūyakuka
+ni tsuite* [On wide-area processing and the consolidation of waste treatment
+facilities] (Kanjun-Tekihatsu No. 1903293).
+https://www.env.go.jp/hourei/11/000652.html
 
 Ministry of the Environment Japan. (2026). *General Waste Treatment Survey
 results: FY2024 municipal solid waste treatment survey*. Environmental
 Management Bureau, Ministry of the Environment Japan.
-https://www.env.go.jp/recycle/waste_tech/ippan/ (accessed 10 July 2026).
+Retrieved July 10, 2026, from https://www.env.go.jp/recycle/waste_tech/ippan/
 
 Münster, M., & Meibom, P. (2010). Long-term affected energy production of waste
 to energy technologies identified by use of energy system analysis.
 *Waste Management*, *30*(12), 2510-2519.
 https://doi.org/10.1016/j.wasman.2010.04.015
+
+Puhr, R., Heinze, G., Nold, M., Lusa, L., & Geroldinger, A. (2017). Firth's
+logistic regression with rare events: Accurate effect estimates and
+predictions? *Statistics in Medicine*, *36*(14), 2302-2317.
+https://doi.org/10.1002/sim.7273
 
 Sakai, S., Ikematsu, T., Hirai, Y., & Yoshida, H. (2008). Unit-charging
 programs for municipal solid waste in Japan. *Waste Management*, *28*(12),
@@ -1330,6 +1370,18 @@ of Japan Society of Civil Engineers, Ser. G (Environmental Research)*, *74*(6),
 II_287-II_298. https://doi.org/10.2208/jscejer.74.II_287
 
 # Appendix A. Exploratory post-entry pathway comparison
+
+Event pathways are classified from observed administrative continuity.
+A continuity-lineage entry remains in the same lineage and asset episode across
+adjacent years without a reported reset. A rebuild/replacement-like entry has an
+asset-episode, reported-start-year, or mature-to-new age reset. A
+forward-dated/placeholder entry has a future start year or new-build placeholder
+name. These labels are descriptive evidence rules. They do not verify the
+physical project mechanism. First-complete-year outcomes are compared as
+within-fiscal-year percentile ranks among engineering-valid generators, which
+reduces confounding by fleet-wide time trends but does not remove selection into
+each pathway.
+
 
 This secondary analysis is outside the three research questions because the
 pathway labels do not verify physical project types and the followed groups are
@@ -1662,4 +1714,15 @@ of 0.533. Within-asset-episode models also retain a
 positive association between utilization and electrical capacity factor. Those
 checks strengthen the component description but do not resolve simultaneous
 changes in throughput, maintenance, installed capacity, and output.
+
+## C.4 Source workbook provenance
+
+The provenance audit records all 20 workbooks, their filenames, byte sizes,
+256-bit Secure Hash Algorithm (SHA-256) hashes, parsed sheet names, detected
+header rows, and final field
+mappings. The files total 15,158,836 bytes and have 20 distinct hashes. Seventeen
+standardized fields are detected in the older workbooks; 19 are detected from
+FY2018 onward. Sold-electricity and sales-revenue fields are not detected for
+FY2005-FY2017, which is one reason the outcome is gross generation rather than
+net export or revenue. Each workbook is identified by its filename, byte size, parsed sheet, detected header row, field mapping, and SHA-256 hash. The original download timestamps were not recorded, so the hashes identify the files used in this study but do not reconstruct the publisher's full file history.
 

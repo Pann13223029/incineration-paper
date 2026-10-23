@@ -112,7 +112,9 @@ for continuing facilities. The analysis therefore repeats the FY2005 and FY2024
 comparison among administrative lineages observed in both endpoint years, then
 applies stricter same-episode and complete-panel checks. Endpoint-only groups
 describe changes in observed fleet composition, but administrative appearance
-or disappearance is not treated as verified physical opening or closure. The
+or disappearance is not treated as verified physical opening or closure. An
+exact decomposition (Melitz & Polanec, 2015) splits the all-record change into
+continuing, appearing, and disappearing records. The
 formal definitions and accounting expressions are consolidated in Appendix B.
 
 """
@@ -138,7 +140,9 @@ for continuing facilities. The analysis therefore repeats the FY2005 and FY2024
 comparison among administrative lineages observed in both endpoint years, then
 applies stricter same-episode and complete-panel checks. Endpoint-only groups
 describe changes in observed fleet composition, but administrative appearance
-or disappearance is not treated as verified physical opening or closure. The
+or disappearance is not treated as verified physical opening or closure. An
+exact decomposition (Melitz \& Polanec, 2015) splits the all-record change into
+continuing, appearing, and disappearing records. The
 formal definitions and accounting expressions are consolidated in Appendix B.
 
 """
@@ -285,20 +289,21 @@ FY2024, 41.1% of records reported installed electrical capacity, yet
 positive-output facilities handled 80.1% of recorded waste throughput and
 installed-capacity facilities represented 70.5% of processing design capacity.
 The all-record installed-capacity share rose by 19.5 percentage points from
-FY2005 but by only 2.2 points among 732 lineages observed at both endpoints,
-consistent with a substantial contribution from changing fleet composition.
-First reported capacity entry was rare: the primary bias-reduced (Firth)
-discrete-time model contained 35 events. Standardized annual entry risk rose
-from 0.68 to 3.29 per 1,000 facility-years between 24 and 120 tonnes per day of
-processing capacity, and the positive scale association survived continuity,
-functional-form, reporting-state, geographic, and event-influence checks. Among
-6,511 engineering-valid generator-years from 493 lineages, adjusted installed
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints;
+appearing and disappearing records account for the rest. First reported
+capacity entry was rare: the primary bias-reduced (Firth) discrete-time model
+contained 35 events. Standardized annual entry risk rose from 0.68 to 3.29 per
+1,000 facility-years between 24 and 120 tonnes per day of processing capacity.
+The scale association survived continuity, functional-form, geographic, and
+event-influence checks, but roughly halved when continuous operation was held
+fixed. Among 6,511 engineering-valid generator-years, adjusted installed
 capacity was 79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s
 start-year cohorts than in the 2010-or-later cohort, while annual
-capacity-factor proxies were not uniformly lower. Installed sizing was
-therefore the largest accounting component of each older cohort's gap in gross
-generation per tonne. The contribution is a three-margin national diagnosis; it
-does not identify physical projects, recoverable potential, or causal effects.
+capacity-factor proxies were not uniformly lower; these cohort gaps combine
+design vintage, ageing, and survival. Installed sizing was the largest
+accounting component of each older cohort's gap in gross generation per tonne.
+The contribution is a three-margin national diagnosis; it does not identify
+physical projects or causal effects.
 """
 
 ABSTRACT_TEX = ABSTRACT_MD.replace("%", r"\%")
@@ -416,7 +421,13 @@ that identity reconstruction is part of the research design: transition
 estimates depend on which annual records are considered continuous.
 
 **Implications for practice.** Monitoring should report facility, throughput,
-and design-capacity coverage together. Screening can treat processing scale as
+and design-capacity coverage together. The Ministry's headline count, 41.9% of
+incinerators generating electricity, could be published alongside throughput
+coverage: in FY2024 the 469 operating non-generators processed 6.14 million
+tonnes, 19.9% of recorded waste, which is the volume any further expansion of
+generation would address. Prefectural consolidation plans, which target
+continuous plants of 300 t/day or more, could be monitored with the same three
+measures. Screening can treat processing scale as
 a marker for further feasibility work, but should not use an age-only rule.
 Generator-years should be compared conditional on sizing and start-year cohort
 before gross MWh/t is read as an operating gap. These are diagnostic
@@ -442,8 +453,9 @@ facilities hold 70.5% of processing design capacity; the 19.50-point all-record
 rise since FY2005 is only 2.19 points among endpoint-common lineages, consistent
 with a substantial fleet-composition contribution. At the transition margin,
 first reported entry is rare and rises with processing scale, from 0.68 to 3.29
-entries per 1,000 facility-years across the support-rich 24-120 t/day range,
-while age is continuity-sensitive. At the component margin, older start-year
+entries per 1,000 facility-years across the well-supported 24-120 t/day range;
+the scale association roughly halves, but remains, once continuous operation is
+held fixed, and age is continuity-sensitive. At the component margin, older start-year
 cohorts have much smaller installed generators but not uniformly lower annual
 capacity factors, so sizing is the largest accounting component of their
 gross-intensity gaps.
@@ -1254,6 +1266,265 @@ def apply_review_fixes(text: str, fmt: str) -> str:
     return re.sub(r"(?<=[A-Za-z0-9])-\n(?=[A-Za-z0-9])", "-", text)
 
 
+# Responses to the October 2026 examiner review; numbers come from
+# output/examiner_sensitivities.md (code/analysis/09_examiner_sensitivities.py).
+CONSOLIDATION_MD = """Facility scale has also been an explicit policy target. In 1997 the Ministry of
+Health and Welfare asked every prefecture, mainly to cut dioxin emissions, to
+group municipalities into blocks able to run continuous incinerators of 300
+t/day or more, with 100 t/day as the minimum, and noted that continuous
+operation allows efficient power generation (Ministry of Health and Welfare
+Japan, 1997). The Ministry of the Environment renewed the policy in 2019,
+reporting that incinerators fell from 1,769 in FY1998 to 1,120 in FY2016 while
+average capacity rose from 109 to 161 t/day (Ministry of the Environment Japan,
+2019). Consolidation is therefore a rival explanation for both fleet turnover
+and the association between scale and generator entry. The thesis treats it as
+context, not as an estimated effect.
+
+"""
+
+ENTRY_COMPOSITION_MD = """Two further checks test what the scale association contains. First, keeping
+the 20 events with a negative prior-year reported age, through a missing-age
+indicator or by dropping the age term, gives odds ratios of 7.64 (95% CI
+5.46-14.13) and 6.70 (4.87-11.38) across all 55 events. Second, prior-year
+continuous operation precedes 31 of the 35 modeled events; adding it lowers
+the scale odds ratio to 3.85 (1.89-8.76), while continuously operated plants
+have about four times the entry odds (3.94; 1.43-17.98). Processing scale and
+continuous operation are therefore bundled, as the 1997 consolidation policy
+intended: the scale association remains positive but roughly halves once
+operating mode is held fixed. These checks use 499 whole-lineage bootstrap
+replications. Across all specifications the 300-versus-100 t/day odds ratio
+ranges from 3.85 to 7.64. Intercept-corrected Firth predictions (Puhr et al.,
+2017) lower the standardized risks by 6-7%, for example from 3.29 to 3.07
+entries per 1,000 facility-years at 120 t/day; the mean Firth prediction of
+2.47 per 1,000 compares with an observed 2.31.
+
+"""
+
+NEW_REFERENCES = {
+    # (insert before this existing entry, markdown entry, LaTeX entry)
+    "ang": (
+        "Astrup, T., M",
+        "Ang, B. W. (2004). Decomposition analysis for policymaking in energy: Which is\n"
+        "the preferred method? *Energy Policy*, *32*(9), 1131-1139.\n"
+        "https://doi.org/10.1016/S0301-4215(03)00076-4\n\n",
+        "Ang, B. W. (2004). Decomposition analysis for policymaking in energy: Which is\n"
+        "the preferred method? \\textit{Energy Policy}, \\textit{32}(9), 1131--1139.\n"
+        "\\url{https://doi.org/10.1016/S0301-4215(03)00076-4}\n\n",
+    ),
+    "melitz_mhw": (
+        "Ministry of the Environment Japan. (n.d.)",
+        "Melitz, M. J., & Polanec, S. (2015). Dynamic Olley-Pakes productivity\n"
+        "decomposition with entry and exit. *The RAND Journal of Economics*, *46*(2),\n"
+        "362-375. https://doi.org/10.1111/1756-2171.12088\n\n"
+        "Ministry of Health and Welfare Japan. (1997). *Gomi shori no kōikika keikaku ni\n"
+        "tsuite* [On wide-area planning for municipal waste processing] (Eikan No. 173).\n"
+        "https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf\n\n",
+        "Melitz, M. J., \\& Polanec, S. (2015). Dynamic Olley-Pakes productivity\n"
+        "decomposition with entry and exit. \\textit{The RAND Journal of Economics},\n"
+        "\\textit{46}(2), 362--375. \\url{https://doi.org/10.1111/1756-2171.12088}\n\n"
+        "Ministry of Health and Welfare Japan. (1997). \\textit{Gomi shori no k\\=oikika\n"
+        "keikaku ni tsuite} [On wide-area planning for municipal waste processing]\n"
+        "(Eikan No. 173). \\url{https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf}\n\n",
+    ),
+    "moe2019": (
+        "Ministry of the Environment Japan. (2026)",
+        "Ministry of the Environment Japan. (2019). *Jizoku kanō na tekisei shori no\n"
+        "kakuho ni muketa gomi shori no kōikika oyobi gomi shori shisetsu no shūyakuka\n"
+        "ni tsuite* [On wide-area processing and the consolidation of waste treatment\n"
+        "facilities] (Kanjun-Tekihatsu No. 1903293).\n"
+        "https://www.env.go.jp/hourei/11/000652.html\n\n",
+        "Ministry of the Environment Japan. (2019). \\textit{Jizoku kan\\=o na tekisei shori\n"
+        "no kakuho ni muketa gomi shori no k\\=oikika oyobi gomi shori shisetsu no\n"
+        "sh\\=uyakuka ni tsuite} [On wide-area processing and the consolidation of waste\n"
+        "treatment facilities] (Kanjun-Tekihatsu No. 1903293).\n"
+        "\\url{https://www.env.go.jp/hourei/11/000652.html}\n\n",
+    ),
+    "puhr": (
+        "Sakai, S., Ikematsu",
+        "Puhr, R., Heinze, G., Nold, M., Lusa, L., & Geroldinger, A. (2017). Firth's\n"
+        "logistic regression with rare events: Accurate effect estimates and\n"
+        "predictions? *Statistics in Medicine*, *36*(14), 2302-2317.\n"
+        "https://doi.org/10.1002/sim.7273\n\n",
+        "Puhr, R., Heinze, G., Nold, M., Lusa, L., \\& Geroldinger, A. (2017). Firth's\n"
+        "logistic regression with rare events: Accurate effect estimates and\n"
+        "predictions? \\textit{Statistics in Medicine}, \\textit{36}(14), 2302--2317.\n"
+        "\\url{https://doi.org/10.1002/sim.7273}\n\n",
+    ),
+}
+
+PLAIN_TERMS = {
+    "support-rich": "well-supported",
+    "witnessed entry": "observed entry",
+    "witnessed transition": "observed transition",
+    "Event or event-lineage attacks": "Event or event-lineage deletions",
+    "event attacks": "event deletions",
+    "bounded integration claim": "integration claim",
+}
+
+
+def swap_if(text: str, old: str, new: str) -> str:
+    """Like swap, but for wording that exists in only one output format."""
+    try:
+        return swap(text, old, new)
+    except ValueError:
+        return text
+
+
+def apply_examiner_fixes(text: str, fmt: str) -> str:
+    md = fmt == "md"
+
+    # Policy context the examiner found missing (Section 2.2).
+    text = insert_before(text, "Scale is important in this literature", to_format(CONSOLIDATION_MD, fmt))
+
+    # Disclose where the 20 unmodeled events go (Section 3.3).
+    text = swap(
+        text,
+        "the exact-year model; none of those 22 rows contains an event.",
+        "the exact-year model; none of those 22 rows contains an event. The 120 dropped "
+        "rows hold 20 of the 55 descriptive events, all with a negative prior-year "
+        "reported age, so the primary model describes entry among lineages with a valid "
+        "prior-year age; Section 4.2 reports models that keep these events.",
+    )
+
+    # Entry: operating mode, all-event fits, FLIC (Section 4.2).
+    text = insert_before(
+        text,
+        ref_fmt(fmt, "**Table 4.", r"\begin{table}[!htbp]"),
+        to_format(ENTRY_COMPOSITION_MD, fmt),
+    )
+    extra_rows = ref_fmt(
+        fmt,
+        "| All 55 events (age indicator; no age term) | 55 events | 7.64; 6.70 | "
+        "Keeps negative-age events; 499 bootstraps |\n"
+        "| Plus prior-year continuous operation | 35 events | 3.85 (1.89-8.76) | "
+        "Operating-mode confounding; 499 bootstraps |\n",
+        "All 55 events & 55 & 7.64; 6.70 & Keeps negative-age events; 499 "
+        "bootstraps \\\\\nPlus continuous operation & 35 & 3.85 (1.89--8.76) & "
+        "Operating-mode confounding; 499 bootstraps \\\\\n",
+    )
+    text = insert_before(
+        text,
+        ref_fmt(fmt, "| Event or event-lineage attacks", "Event or event-lineage attacks &"),
+        extra_rows,
+    )
+
+    # Fleet composition: an exact decomposition replaces "not additive" (4.1).
+    text = swap(
+        text,
+        "It is not an additive decomposition and does not identify physical construction or closure because",
+        "Appearing and disappearing records do not identify physical construction or closure because",
+    )
+    text = swap(
+        text,
+        "can also reflect reporting and identity history.",
+        "can also reflect reporting and identity history. An exact decomposition (Melitz "
+        + ("&" if md else r"\&")
+        + " Polanec, 2015) splits the 19.50-point rise into 2.19 points from continuing "
+        "lineages, 9.02 from appearing records, and 8.29 from disappearing records.",
+    )
+    text = swap_if(text, "conversion; it is not a formal additive decomposition.", "conversion.")
+    text = swap_if(text, "composition; it is not a formal additive decomposition.", "composition.")
+    text = swap_if(
+        text,
+        "but the comparison is not an additive decomposition and does not verify retrofit projects.",
+        "and appearing and disappearing records supply 17.3 of the 19.5 points, but they are "
+        "not verified openings or closures.",
+    )
+    text = swap_if(
+        text,
+        "the endpoint groups do not provide a formal additive decomposition or verify retrofit projects",
+        "appearing and disappearing records supply 17.3 of the 19.5 points, but they are not "
+        "verified openings or closures",
+    )
+
+    # Components: coupling, index-decomposition framing, cohort = age (4.3).
+    text = swap(
+        text,
+        "summarizes this cohort evidence.",
+        "summarizes this cohort evidence. Within a fiscal year, start-year cohort and "
+        "plant age coincide, so these gaps combine design vintage, ageing, and survival.",
+    )
+    text = swap(
+        text,
+        "of log capacity-factor variation.",
+        "of log capacity-factor variation. Capacity factor and generator size are "
+        "mechanically linked: for a given heat input, a smaller generator runs closer to "
+        "its rating, so the higher equal-utilization capacity factors of older cohorts "
+        "partly mirror their smaller generators rather than showing better operation.",
+    )
+    text = swap(
+        text,
+        "sum exactly to the directly fitted log gross-intensity difference.",
+        "sum exactly to the directly fitted log gross-intensity difference, a log-additive "
+        "index decomposition of the kind used in energy analysis (Ang, 2004).",
+    )
+
+    # Limitations: municipal mergers (5.4).
+    text = swap(
+        text,
+        "Stable administrative lineages remain inferred.",
+        "Stable administrative lineages remain inferred, and the study period overlaps "
+        "the Heisei municipal mergers, which changed municipality codes and names; "
+        "matching on municipality may miss or mis-assign some links in merged areas.",
+    )
+
+    # Plain wording.
+    for old, new in PLAIN_TERMS.items():
+        text = text.replace(old, new)
+
+    # Make room for the additions: provenance detail to Appendix C, and the
+    # pathway method next to the Appendix A comparison it describes.
+    text, provenance = take_between(text, "The provenance audit records all 20", "Parsing yields 23,599 raw rows.")
+    text = insert_before(
+        text,
+        "Parsing yields 23,599 raw rows.",
+        to_format(
+            "Appendix C.4 records each workbook's hash, header row, and field mapping. "
+            "Sold-electricity and sales-revenue fields are missing for FY2005-FY2017, one "
+            "reason the outcome is gross generation rather than net export or revenue.\n\n",
+            fmt,
+        ),
+    )
+    text, pathway = take_between(
+        text,
+        "Finally, for the exploratory comparison in Appendix A, event pathways are classified",
+        ref_fmt(fmt, "# 4. Results", r"\section{Results}"),
+    )
+    text = insert_before(
+        text,
+        ref_fmt(fmt, "# 4. Results", r"\section{Results}"),
+        "Appendix A describes an exploratory comparison of entry pathways.\n\n",
+    )
+    pathway = pathway.replace(
+        "Finally, for the exploratory comparison in Appendix A, event pathways are classified",
+        "Event pathways are classified",
+    )
+    appendix_a = _find(text, "Exploratory post-entry pathway comparison")
+    after_heading = text.index("\n", appendix_a.end()) + 1
+    text = text[:after_heading] + "\n" + pathway.strip() + "\n\n" + text[after_heading:]
+    provenance_section = heading(2, "C.4", "Source workbook provenance", fmt) + provenance.strip() + "\n\n"
+    if md:
+        text = text.rstrip() + "\n\n" + provenance_section
+    else:
+        text = text.replace(r"\end{document}", provenance_section + r"\end{document}")
+
+    # References: new sources and APA retrieval dates.
+    references = text.index("# References" if md else r"\section*{References}")
+    head, tail = text[:references], text[references:]
+    for before, md_entry, tex_entry in NEW_REFERENCES.values():
+        tail = insert_before(tail, before, md_entry if md else tex_entry)
+    tail = re.sub(
+        r"(\\url\{[^}]+\}|https?://\S+?)\s+\(accessed\s+(\d+)\s+(\w+)\s+(\d{4})\)\.?",
+        r"Retrieved \3 \2, \4, from \1",
+        tail,
+    )
+    return head + tail
+
+
+def ref_fmt(fmt: str, md_text: str, tex_text: str) -> str:
+    return md_text if fmt == "md" else tex_text
+
+
 def validate_visible_language(label: str, text: str) -> None:
     failures = []
     for name, pattern in BANNED_VISIBLE_PATTERNS.items():
@@ -1402,12 +1673,12 @@ def build_pdf() -> None:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    markdown = apply_review_fixes(
+    markdown = apply_examiner_fixes(apply_review_fixes(
         apply_word_cuts(transform_markdown(SOURCE_MD.read_text(encoding="utf-8")), "md"), "md"
-    )
-    latex = apply_review_fixes(
+    ), "md")
+    latex = apply_examiner_fixes(apply_review_fixes(
         apply_word_cuts(transform_tex(SOURCE_TEX.read_text(encoding="utf-8")), "tex"), "tex"
-    )
+    ), "tex")
     validate_visible_language("assignment Markdown", markdown)
     validate_visible_language("assignment LaTeX", latex)
     OUT_MD.write_text(markdown, encoding="utf-8")

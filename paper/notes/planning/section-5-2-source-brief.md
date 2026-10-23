@@ -161,3 +161,18 @@ the Environment Japan, 2024).
       research".
 - [ ] Run `npm run thesis:build:assignment` and check that the "still empty"
       warning is gone.
+
+## Update after the mock examination (23 October 2026)
+
+- Word budget: the main text is now 9,979 words, so aim for about 600 words in
+  5.2 to stay near 10,000 (the APU minimum is 6,500, so going over is allowed).
+- Section 2.2 now cites the 1997 and 2019 notices, and the reference list
+  includes both, so 5.2 can cite them directly.
+- New finding to use in paragraph C: holding prior-year continuous operation
+  fixed lowers the scale odds ratio from 6.72 to 3.85 (1.89-8.76). This fits
+  Sasao (2018), who found that capacity and 24-hour operation both raise
+  output, and the 1997 notice, which tied continuous furnaces to power
+  generation.
+- New finding for paragraph A: the 19.50-point rise splits into 2.19 points
+  from continuing lineages, 9.02 from appearing records, and 8.29 from
+  disappearing records (Melitz & Polanec, 2015).
