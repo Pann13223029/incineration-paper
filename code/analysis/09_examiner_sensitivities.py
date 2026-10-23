@@ -7,12 +7,16 @@
 3. Firth intercept correction (FLIC) for the standardized absolute risks.
 4. An exact entry/exit/continuing decomposition of the all-record
    installed-capacity rise (Melitz and Polanec, 2015).
+5. Lineage-clustered 95% intervals for each common-control cohort component
+   (Figure 4C), which the component stage reports only for the direct gap.
 
-Outputs: output/examiner_sensitivities.csv and output/examiner_sensitivities.md.
+Outputs: output/examiner_sensitivities.csv, output/examiner_sensitivities.md
+and output/component_intervals.csv.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import os
 from pathlib import Path
 
@@ -26,6 +30,7 @@ from panel_utils import (
     build_adoption_frame,
     build_adoption_model_frame,
     build_full_fleet_frame,
+    build_regression_frame,
     load_panel,
 )
 from rare_event_utils import cluster_bootstrap_coefficients, fit_firth_logit
@@ -37,6 +42,8 @@ MISSING_AGE = -999.0
 CAPACITIES = [24.0, 60.0, 100.0, 120.0, 300.0]
 CSV_PATH = Path(OUTPUT_DIR) / "examiner_sensitivities.csv"
 MD_PATH = Path(OUTPUT_DIR) / "examiner_sensitivities.md"
+INTERVALS_PATH = Path(OUTPUT_DIR) / "component_intervals.csv"
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 def entry_design(frame: pd.DataFrame, *, age: str, continuous: bool) -> pd.DataFrame:
@@ -176,6 +183,41 @@ def composition_decomposition() -> list[dict]:
     ]
 
 
+def component_intervals(panel: pd.DataFrame) -> pd.DataFrame:
+    """Clustered 95% intervals for the Figure 4C components, same models as the component stage."""
+    spec = importlib.util.spec_from_file_location(
+        "scientific_revision", SCRIPT_DIR / "05b_scientific_revision.py"
+    )
+    revision = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(revision)
+    frame = build_regression_frame(panel)
+    design = revision.load_component_stage().common_design(frame, include_utilization=False)
+    groups = frame["analysis_facility_id"]
+    outcomes = {
+        "log_design_component": (frame["log_generator_design_intensity"], 1.0),
+        "log_capacity_factor_component": (frame["log_electrical_capacity_factor"], 1.0),
+        "negative_log_utilization_component": (np.log(frame["capacity_utilization_raw"]), -1.0),
+        "direct_log_gross_intensity_difference": (frame["log_efficiency_raw"], 1.0),
+    }
+    rows = []
+    for component, (outcome, sign) in outcomes.items():
+        model = revision.clustered_ols(outcome, design, groups)
+        for term, cohort in zip(revision.COHORT_TERMS, ["Before 1990", "1990-1999", "2000-2009"]):
+            estimate = sign * float(model.params[term])
+            se = float(model.bse[term])
+            rows.append({
+                "cohort": cohort,
+                "component": component,
+                "estimate": estimate,
+                "standard_error": se,
+                "ci_low": estimate - 1.96 * se,
+                "ci_high": estimate + 1.96 * se,
+                "observations": int(len(frame)),
+                "lineages": int(groups.nunique()),
+            })
+    return pd.DataFrame(rows)
+
+
 def main() -> int:
     panel = load_panel()
     adoption = build_adoption_frame(panel)
@@ -206,6 +248,7 @@ def main() -> int:
     composition = pd.DataFrame(composition_decomposition())
     output = pd.concat([model_rows, risk_rows, composition], ignore_index=True)
     output.to_csv(CSV_PATH, index=False, float_format="%.6g")
+    component_intervals(panel).to_csv(INTERVALS_PATH, index=False, float_format="%.6g")
 
     lines = [
         "# Examiner-Review Sensitivity Checks",
@@ -245,7 +288,7 @@ def main() -> int:
     lines += ["", "Components sum exactly to the total (Melitz and Polanec, 2015). "
               "Appearing and disappearing records are administrative, not verified openings or closures."]
     MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {CSV_PATH} and {MD_PATH}")
+    print(f"Wrote {CSV_PATH}, {MD_PATH} and {INTERVALS_PATH}")
     return 0
 
 

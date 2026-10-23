@@ -26,7 +26,7 @@ bootstrap (`code/analysis/09_examiner_sensitivities.py`, results in
 | 13 | Interpretation in Results; Figure 1 in the Introduction | Concede | Partly addressed earlier; Figure 1 kept in 1.1 as motivation |
 | 14 | References: "(accessed ...)" form; Japanese titles | Partly | APA retrieval dates fixed; 5 new references; Japanese originals not added |
 | 15 | Jargon ("support-rich", "witnessed entry", "attacks") | Concede | Replaced with plain terms |
-| 16 | Figure 4C has no intervals; stale figure file name | Concede | **Not done:** needs bootstrapped component intervals |
+| 16 | Figure 4C has no intervals; stale figure file name | Concede | Lineage-clustered 95% intervals added to every Figure 4C component (`output/component_intervals.csv`) |
 | 17 | Viva readiness on advanced methods; code availability | Concede | Rehearsal answers added to the script; code deposit is the author's call |
 
 ## What changed in the conclusions
@@ -41,6 +41,14 @@ bootstrap (`code/analysis/09_examiner_sensitivities.py`, results in
 
 1. Section 5.2 (author).
 2. Second-reviewer link check (people).
-3. Figure 4C intervals and the Word/PDF wording differences (optional polish).
-4. The new sensitivity numbers live in `output/examiner_sensitivities.*` and
-   are not yet registered in `code/analysis/08_verify_claims.py`.
+3. Word/PDF wording differences. Checked 23 October: the Word file (from
+   `paper.md`) and the PDF (from `paper.tex`) share every number and claim and
+   no number conflicts. The PDF is a condensed edit, about 1,350 words shorter
+   overall; it leaves out the raw cohort medians (5.33-20.59 kW per t/day;
+   0.145-0.475 MWh/t), the pathway audit counts, the output-bridge counts
+   (47 and 51 of 55) and the full clerical-review paragraph. Submit the Word
+   file (the Moodle template); if a PDF is needed, export it from Word rather
+   than sending the LaTeX PDF.
+4. The new sensitivity numbers live in `output/examiner_sensitivities.*`. The
+   assignment build now fails if the thesis text drifts from that file, but the
+   numbers are not registered in `code/analysis/08_verify_claims.py`.

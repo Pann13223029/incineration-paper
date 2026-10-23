@@ -35,6 +35,7 @@ OUT_MD = OUT_DIR / "assignment-thesis.md"
 OUT_TEX = OUT_DIR / "assignment-thesis.tex"
 OUT_DOCX = OUT_DIR / "assignment-thesis.docx"
 OUT_PDF = OUT_DIR / "assignment-thesis.pdf"
+EXAMINER_CSV = ROOT / "output" / "examiner_sensitivities.csv"
 
 # Title-page date: the build date unless THESIS_DATE is set, e.g. "15 January 2027".
 THESIS_DATE = os.environ.get("THESIS_DATE") or f"{date.today().day} {date.today():%B %Y}"
@@ -1585,6 +1586,18 @@ def build_docx() -> None:
     strip_docx_comments(OUT_DOCX)
 
 
+def keep_xml_prefixes(payload: bytes) -> None:
+    """Re-use the part's own namespace prefixes (w:, r:, ...) when it is written back.
+
+    Word accepts any prefix, but pandoc and other OOXML readers expect the standard ones.
+    """
+    import io
+
+    for _, (prefix, uri) in ET.iterparse(io.BytesIO(payload), events=("start-ns",)):
+        if prefix:
+            ET.register_namespace(prefix, uri)
+
+
 def strip_docx_comments(path: Path) -> None:
     """Remove comments and comment metadata inherited from the reference DOCX."""
     temp_path = path.with_suffix(".clean.docx")
@@ -1633,6 +1646,7 @@ def strip_docx_comments(path: Path) -> None:
     document = "word/document.xml"
     if document in entries:
         info, payload = entries[document]
+        keep_xml_prefixes(payload)
         root = ET.fromstring(payload)
         for parent in root.iter():
             for node in list(parent):
@@ -1671,6 +1685,60 @@ def build_pdf() -> None:
         intermediate.unlink(missing_ok=True)
 
 
+def validate_examiner_numbers(label: str, text: str) -> None:
+    """Fail when examiner-review numbers in the text drift from output/examiner_sensitivities.csv."""
+    import csv
+
+    with open(EXAMINER_CSV, encoding="utf-8") as handle:
+        rows = {row["check"]: row for row in csv.DictReader(handle)}
+    flat = re.sub(r"\s+", " ", text.replace("--", "-").replace("–", "-"))
+
+    def num(value: str) -> str:
+        return f"{float(value):.2f}"
+
+    def interval(low: str, high: str) -> str:
+        return f"{num(low)}-{num(high)}"
+
+    models = [row for name, row in rows.items() if row["odds_ratio_300_vs_100"]]
+    continuous = rows["Primary + prior-year continuous operation"]
+    expected = [
+        num(rows["All events, missing-age indicator"]["odds_ratio_300_vs_100"]),
+        interval(rows["All events, missing-age indicator"]["bootstrap_ci_low"],
+                 rows["All events, missing-age indicator"]["bootstrap_ci_high"]),
+        num(rows["All events, no age term"]["odds_ratio_300_vs_100"]),
+        interval(rows["All events, no age term"]["bootstrap_ci_low"],
+                 rows["All events, no age term"]["bootstrap_ci_high"]),
+        f"{num(continuous['odds_ratio_300_vs_100'])} "
+        f"({interval(continuous['bootstrap_ci_low'], continuous['bootstrap_ci_high'])})",
+        f"{num(continuous['continuous_operation_odds_ratio'])}; "
+        f"{interval(continuous['continuous_operation_ci_low'], continuous['continuous_operation_ci_high'])}",
+        f"ranges from {min(float(r['odds_ratio_300_vs_100']) for r in models):.2f} "
+        f"to {max(float(r['odds_ratio_300_vs_100']) for r in models):.2f}",
+        f"from {num(rows['Standardized risk at 120 t/day']['firth_per_1000'])} "
+        f"to {num(rows['Standardized risk at 120 t/day']['flic_per_1000'])}",
+        num(rows["Mean predicted vs observed annual risk"]["firth_per_1000"]),
+        num(rows["Mean predicted vs observed annual risk"]["flic_per_1000"]),
+    ]
+    expected += [
+        num(rows[f"Composition: {part} (points)"]["value"])
+        for part in ("total change", "continuing lineages", "appearing records", "disappearing records")
+    ]
+    missing = [value for value in expected if value not in flat]
+
+    stated = re.search(r"lower the standardized risks by (\d+)-(\d+)\\?%", flat)
+    reductions = [
+        100 * (1 - float(row["flic_per_1000"]) / float(row["firth_per_1000"]))
+        for name, row in rows.items()
+        if name.startswith("Standardized risk")
+    ]
+    if not stated:
+        missing.append("FLIC reduction range")
+    elif not all(int(stated[1]) <= r <= int(stated[2]) for r in reductions):
+        missing.append(f"FLIC reductions {min(reductions):.1f}-{max(reductions):.1f}%")
+    if missing:
+        raise SystemExit(f"{label}: examiner numbers do not match {EXAMINER_CSV.name}: {missing}")
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     markdown = apply_examiner_fixes(apply_review_fixes(
@@ -1681,6 +1749,8 @@ def main() -> int:
     ), "tex")
     validate_visible_language("assignment Markdown", markdown)
     validate_visible_language("assignment LaTeX", latex)
+    validate_examiner_numbers("assignment Markdown", markdown)
+    validate_examiner_numbers("assignment LaTeX", latex)
     OUT_MD.write_text(markdown, encoding="utf-8")
     OUT_TEX.write_text(latex, encoding="utf-8")
 

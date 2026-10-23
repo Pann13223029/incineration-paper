@@ -1,0 +1,13 @@
+cohort,component,estimate,standard_error,ci_low,ci_high,observations,lineages
+Before 1990,log_design_component,-1.56469,0.0843578,-1.73003,-1.39935,6511,493
+1990-1999,log_design_component,-0.882694,0.0634649,-1.00709,-0.758303,6511,493
+2000-2009,log_design_component,-0.26738,0.0429932,-0.351646,-0.183113,6511,493
+Before 1990,log_capacity_factor_component,0.015859,0.0443124,-0.0709933,0.102711,6511,493
+1990-1999,log_capacity_factor_component,0.0203172,0.0363171,-0.0508643,0.0914987,6511,493
+2000-2009,log_capacity_factor_component,-0.0939572,0.0305865,-0.153907,-0.0340075,6511,493
+Before 1990,negative_log_utilization_component,0.298932,0.0320782,0.236058,0.361805,6511,493
+1990-1999,negative_log_utilization_component,0.172452,0.0277282,0.118105,0.2268,6511,493
+2000-2009,negative_log_utilization_component,0.0891719,0.0186458,0.0526261,0.125718,6511,493
+Before 1990,direct_log_gross_intensity_difference,-1.2499,0.0776659,-1.40212,-1.09767,6511,493
+1990-1999,direct_log_gross_intensity_difference,-0.689924,0.0567739,-0.801201,-0.578647,6511,493
+2000-2009,direct_log_gross_intensity_difference,-0.272165,0.0361949,-0.343107,-0.201223,6511,493

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIGURE_DIR = Path(__file__).resolve().parent
 CONTRAST_PATH = ROOT / "output" / "figure3_adjusted_components.csv"
 DECOMPOSITION_PATH = ROOT / "output" / "common_control_component_decomposition.csv"
+INTERVALS_PATH = ROOT / "output" / "component_intervals.csv"
 PNG_OUT = FIGURE_DIR / "thesis_cohort_components.png"
 PDF_OUT = FIGURE_DIR / "thesis_cohort_components.pdf"
 
@@ -31,9 +32,9 @@ COHORT_LABELS = ("Before 1990", "1990-1999", "2000-2009", "2010 or later\n(refer
 DECOMPOSITION_ORDER = ("Before 1990", "1990-1999", "2000-2009")
 
 
-def load_data() -> tuple[pd.DataFrame, pd.DataFrame]:
-    if not CONTRAST_PATH.exists() or not DECOMPOSITION_PATH.exists():
-        raise SystemExit("Run the component analysis before the thesis cohort figure.")
+def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    if not all(path.exists() for path in (CONTRAST_PATH, DECOMPOSITION_PATH, INTERVALS_PATH)):
+        raise SystemExit("Run the component and examiner analyses before the thesis cohort figure.")
     contrasts = pd.read_csv(CONTRAST_PATH)
     decomposition = pd.read_csv(DECOMPOSITION_PATH)
     contrast_cols = {
@@ -54,7 +55,19 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError("Expected three primary common-control cohort rows.")
     if decomposition["identity_error"].abs().max() > 1e-10:
         raise ValueError("Component identity does not reconcile within tolerance.")
-    return contrasts, decomposition
+    intervals = pd.read_csv(INTERVALS_PATH)
+    merged = intervals.merge(
+        decomposition.melt(
+            id_vars="cohort",
+            value_vars=sorted(set(intervals["component"])),
+            var_name="component",
+            value_name="reported",
+        ),
+        on=["cohort", "component"],
+    )
+    if len(merged) != 12 or (merged["estimate"] - merged["reported"]).abs().max() > 1e-5:
+        raise ValueError("Component intervals do not match the common-control decomposition.")
+    return contrasts, decomposition, intervals
 
 
 def style_contrast_axis(ax: plt.Axes) -> None:
@@ -109,7 +122,7 @@ def contrast_panel(
     ax.set_xlabel("Adjusted difference from 2010-or-later cohort (%)", fontsize=7.3)
 
 
-def decomposition_panel(ax: plt.Axes, data: pd.DataFrame) -> None:
+def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFrame) -> None:
     subset = data.set_index("cohort").loc[list(DECOMPOSITION_ORDER)]
     y = np.arange(len(DECOMPOSITION_ORDER) - 1, -1, -1, dtype=float)
     columns = (
@@ -119,8 +132,25 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame) -> None:
     )
     style_contrast_axis(ax)
     for column, label, color, marker, offset in columns:
+        bounds = intervals[intervals["component"].eq(column)].set_index("cohort").loc[
+            list(DECOMPOSITION_ORDER)
+        ]
+        estimates = subset[column].to_numpy(float)
+        ax.errorbar(
+            estimates,
+            y + offset,
+            xerr=np.vstack([
+                estimates - bounds["ci_low"].to_numpy(float),
+                bounds["ci_high"].to_numpy(float) - estimates,
+            ]),
+            fmt="none",
+            ecolor=color,
+            elinewidth=0.9,
+            capsize=1.8,
+            zorder=2,
+        )
         ax.scatter(
-            subset[column].to_numpy(float),
+            estimates,
             y + offset,
             s=21,
             marker=marker,
@@ -155,7 +185,7 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame) -> None:
 
 
 def build() -> None:
-    contrasts, decomposition = load_data()
+    contrasts, decomposition, intervals = load_data()
     plt.rcParams.update(
         {
             "font.family": "DejaVu Serif",
@@ -177,7 +207,7 @@ def build() -> None:
         "B. Annual electrical capacity factor", (-15, 55),
         [-10, 0, 10, 20, 30, 40, 50],
     )
-    decomposition_panel(axes[2], decomposition)
+    decomposition_panel(axes[2], decomposition, intervals)
 
     handles, labels = axes[2].get_legend_handles_labels()
     fig.legend(

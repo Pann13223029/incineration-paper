@@ -25,6 +25,8 @@
   .cue { font-size: 15px; color: var(--warm); margin: 0 0 6px; }
   .qa h3 { font-size: 17px; margin: 14px 0 2px; }
   .qa p { margin: 0 0 6px; }
+  .ref h3 { font-size: 18px; margin-top: 22px; color: var(--accent); }
+  .ref p { font-size: 17px; }
   body.big { font-size: 23px; }
 </style>
 </head>
@@ -35,7 +37,7 @@
   <button id="size" type="button">Larger text</button>
 </header>
 <main>
-<p class="intro">About 21 minutes plus questions; slides 22-23 are the FAQ and slides 24-31 are figures and tables. Open the slides in one window and this page in another. When the slides change, this page jumps to the matching section. Share only the slides window in Zoom. Lines in orange are cues for you, not for saying aloud.</p>
+<p class="intro">About 21 minutes plus questions; slides 22-23 are the FAQ and slides 24-31 are figures and tables. Open the slides in one window and this page in another. When the slides change, this page jumps to the matching section. Share only the slides window in Zoom. Lines in orange are cues for you, not for saying aloud. The sections after the slide scripts explain every method, figure and table in case the professor asks.</p>
 
 <section data-slide="1"><h2>1 · Title <span class="time">0:00 · 30 s</span></h2>
 <p class="say">Hello, Professor. Today I'll give a progress report on my graduation thesis, "Three Margins of Electricity Recovery." It looks at how Japan's municipal incinerators recover electricity, using twenty years of Ministry of the Environment records, from FY2005 to FY2024.</p>
@@ -133,25 +135,149 @@
 <p class="say">These are the figures and tables from the thesis. I'll open whichever one is useful for a question.</p></section>
 
 <section data-slide="25"><h2>25 · Figure 1, coverage over time <span class="time">if asked</span></h2>
-<p class="say">Each line measures coverage a different way. The bottom line counts plants, about 41 percent in 2024; the top line counts tonnes of waste, about 80 percent. The space between the lines is why a plant count understates coverage.</p></section>
+<p class="say">Each line measures coverage a different way. The bottom line counts plants, about 41 percent in 2024; the top line counts tonnes of waste, about 80 percent. The space between the lines is why a plant count understates coverage.</p>
+<p class="cue">Why it is in the thesis: It is the evidence for RQ1: one count of plants hides how much waste is already covered, so I report three ratios.</p></section>
 
 <section data-slide="26"><h2>26 · Figure 2, entry sample <span class="time">if asked</span></h2>
-<p class="say">This shows how I get from all 23,593 records to the entry model. I drop plants that already had a generator when first seen, require the previous year's data, and end with 15,154 plant-years and 35 first entries.</p></section>
+<p class="say">This shows how I get from all 23,593 records to the entry model. I drop plants that already had a generator when first seen, require the previous year's data, and end with 15,154 plant-years and 35 first entries.</p>
+<p class="cue">Why it is in the thesis: An examiner needs to see who is at risk and where events are lost, including the 20 events dropped for negative reported age.</p></section>
 
 <section data-slide="27"><h2>27 · Figure 3, entry risk by size <span class="time">if asked</span></h2>
-<p class="say">Each dot is the predicted yearly chance of adding a generator, per 1,000 plants, at a given size. The bars show uncertainty. It rises from 0.7 to 3.3 across normal sizes; the 300-tonne point on the right is uncertain because few plants are that big.</p></section>
+<p class="say">Each dot is the predicted yearly chance of adding a generator, per 1,000 plants, at a given size. The bars show uncertainty. It rises from 0.7 to 3.3 across normal sizes; the 300-tonne point on the right is uncertain because few plants are that big.</p>
+<p class="cue">Why it is in the thesis: Odds ratios are hard to read for rare events; absolute rates show entry stays rare even for larger plants, and the right panel shows the thin tail openly.</p></section>
 
 <section data-slide="28"><h2>28 · Figure 4, old vs new plants <span class="time">if asked</span></h2>
-<p class="say">Panel A: older plants have much smaller generators. Panel B: their capacity factor is not lower. Panel C splits the total gap, and the circles, generator size, are the biggest part every time.</p></section>
+<p class="say">Panel A: older plants have much smaller generators. Panel B: their capacity factor is not lower. Panel C splits the total gap, and the circles, generator size, are the biggest part every time.</p>
+<p class="cue">Why it is in the thesis: It is the evidence for RQ3: older plants differ in generator size, not in how intensively the generator is used.</p></section>
 
 <section data-slide="29"><h2>29 · Table 3, plants at both ends <span class="time">if asked</span></h2>
-<p class="say">The two highlighted rows are the same 732 plants in 2005 and 2024: almost no change, 30 to 32 percent. The rise in all records comes from plants leaving the records, mostly without generators, and joining, mostly with them.</p></section>
+<p class="say">The two highlighted rows are the same 732 plants in 2005 and 2024: almost no change, 30 to 32 percent. The rise in all records comes from plants leaving the records, mostly without generators, and joining, mostly with them.</p>
+<p class="cue">Why it is in the thesis: It separates existing plants adding generators from the list of plants changing, which is the core of RQ1's second finding.</p></section>
 
 <section data-slide="30"><h2>30 · Table 4, all checks on size <span class="time">if asked</span></h2>
-<p class="say">Every alternative version of the model keeps the odds ratio above 1, so bigger plants are always more likely to add a generator. The biggest change is holding 24-hour operation fixed, which brings it down to 3.85.</p></section>
+<p class="say">Every alternative version of the model keeps the odds ratio above 1, so bigger plants are always more likely to add a generator. The biggest change is holding 24-hour operation fixed, which brings it down to 3.85.</p>
+<p class="cue">Why it is in the thesis: It shows the size result is not one lucky specification, and it names the check that weakens it most.</p></section>
 
 <section data-slide="31"><h2>31 · Table 5, splitting the gap <span class="time">if asked</span></h2>
-<p class="say">On a log scale, size plus use plus loading equals the total gap, exactly. Size is the largest part in every row. This is accounting, so it shows where the gap sits, not what caused it.</p></section>
+<p class="say">On a log scale, size plus use plus loading equals the total gap, exactly. Size is the largest part in every row. This is accounting, so it shows where the gap sits, not what caused it.</p>
+<p class="cue">Why it is in the thesis: It locates each cohort's gap in one table; the separate kW and capacity-factor models carry the evidence.</p></section>
+
+<section class="qa ref" data-slide="0"><h2>Methods: what, why, and the caveat <span class="time">if the professor asks</span></h2>
+<p class="cue">Each entry: what it is, why I chose it over the obvious alternative, and the limit to admit. Answer in that order.</p>
+
+<h3>Record linkage (building 1,690 facility histories)</h3>
+<p><b>What.</b> Within each prefecture, each year's records are matched to the previous year using facility name, municipality, start year, processing capacity, furnace count, facility type and the official code. Adjacent years are matched first, then gaps of up to four years. Matching is one to one, so one old record cannot be claimed by two new ones. A large change in start year or configuration starts a new "asset episode" inside the same history.</p>
+<p><b>Why.</b> The official code is missing in FY2010-12 and was completely renumbered in 2020, so the code alone would create fake closures and fake new plants. I used deterministic rules rather than a probabilistic (Fellegi-Sunter) linker because the rules are transparent and give the same answer every run, and there is no labelled training data. The rules are tested: 3 pairs that must link, 3 that must stay separate, and the result must not change when the rows are shuffled or an unrelated record is added.</p>
+<p><b>Caveat.</b> 16 links in 14 histories are uncertain; dropping those histories leaves the key result unchanged (odds ratio 6.76). The second-person review of the 51 riskiest links is ready but not done.</p>
+
+<h3>Three coverage ratios (RQ1)</h3>
+<p><b>What.</b> Each year: share of plant records with installed generating capacity; share of waste tonnes burned at plants reporting electricity output; share of design capacity at plants with generators.</p>
+<p><b>Why.</b> One number cannot answer three questions. A count treats a 20 t/day and a 600 t/day plant the same; tonnes and capacity weight plants by how much waste they handle.</p>
+<p><b>Caveat.</b> These are repeated snapshots, not a measure of plants converting. That is why I add the endpoint comparison.</p>
+
+<h3>Endpoint comparison and entry/exit decomposition (RQ1)</h3>
+<p><b>What.</b> I compare the same 732 plants in 2005 and 2024, then split the 19.5-point rise exactly into continuing plants (2.2), plants joining the records (9.0) and plants leaving them (8.3), following Melitz and Polanec (2015).</p>
+<p><b>Why.</b> It separates "existing plants added generators" from "the list of plants changed", which a single trend line cannot do.</p>
+<p><b>Caveat.</b> Joining and leaving the records is administrative; it is not a verified list of plants built or closed.</p>
+
+<h3>Discrete-time event-history model (RQ2)</h3>
+<p><b>What.</b> Each plant without a generator contributes one row per year until it first reports one. A logistic regression on those rows estimates the yearly chance of first entry from last year's age, last year's capacity, calendar time and time already at risk (Allison, 1982; Beck et al., 1998).</p>
+<p><b>Why.</b> The data are annual and plants are observed for different lengths of time. This model handles both and uses last year's values, so the predictors come before the event. A Cox model assumes continuous time and would have many tied years.</p>
+<p><b>Caveat.</b> It describes which plants enter; it does not say enlarging a plant would cause entry.</p>
+
+<h3>Why only five parameters</h3>
+<p><b>What.</b> Intercept, age, capacity, calendar time and time at risk.</p>
+<p><b>Why.</b> With 35 events, a common rule of thumb is about 10 events per parameter; five parameters is already about 7. Technology and region were left out of the main model for that reason and tested separately.</p>
+<p><b>Caveat.</b> Omitted factors can hide behind size. The clearest example is 24-hour operation: adding it lowers the odds ratio from 6.72 to 3.85 (1.89-8.76).</p>
+
+<h3>Firth regression</h3>
+<p><b>What.</b> Ordinary logistic regression with a small penalty (half the log of the information matrix's determinant) that reduces small-sample bias and keeps estimates finite when events are rare (Firth, 1993; Heinze and Schemper, 2002).</p>
+<p><b>Why.</b> With 35 events, ordinary estimates can be biased or blow up. Exact logistic regression was the alternative, but it is computationally heavy and harder to combine with the bootstrap.</p>
+<p><b>Caveat.</b> Firth slightly overstates predicted probabilities. The intercept-corrected version (FLIC; Puhr et al., 2017) gives risks 6-7% lower; the odds ratio is unchanged.</p>
+
+<h3>Odds ratio and the 300 vs 100 t/day contrast</h3>
+<p><b>What.</b> The odds ratio compares the odds of entry at 300 t/day with the odds at 100 t/day: 6.72 (95% interval 4.31-12.46).</p>
+<p><b>Why.</b> The contrast was fixed before the final model was run; it also matches the 1997 policy thresholds.</p>
+<p><b>Caveat.</b> 300 t/day is near the top of the data (98.98th percentile, 4 events at or above it), so I also report absolute risks at 24, 60 and 120 t/day, where most plants are.</p>
+
+<h3>Standardized risk</h3>
+<p><b>What.</b> For each size, I set every plant's capacity to that value, keep its other characteristics, and average the predicted yearly chance. This gives 0.68, 1.37 and 3.29 entries per 1,000 plant-years at 24, 60 and 120 t/day.</p>
+<p><b>Why.</b> Odds ratios are hard to read for rare events. An absolute rate shows how rare entry stays even for larger plants.</p>
+<p><b>Caveat.</b> It is a description of the observed plants, not the effect of enlarging one.</p>
+
+<h3>Whole-plant bootstrap</h3>
+<p><b>What.</b> I re-draw whole plant histories with replacement 1,999 times, refit the model each time, and take the middle 95% of the results as the interval.</p>
+<p><b>Why.</b> One plant contributes many years, so its rows are not independent. Resampling whole plants keeps those years together. The model's own standard errors would treat every row as independent and look too precise.</p>
+<p><b>Caveat.</b> Resampling cannot add information that the 35 events do not contain.</p>
+
+<h3>Robustness checks on the size result</h3>
+<p><b>What.</b> Alternative frames (positive prior waste, same asset episode, certain links only, stricter "no generator" history), other ways to measure size, dropping each prefecture and each event, keeping all 55 events, and holding 24-hour operation fixed.</p>
+<p><b>Why.</b> Each check targets one specific way the result could be an artifact. Every one keeps the odds ratio above 1 (range 3.85 to 7.64).</p>
+<p><b>Caveat.</b> A stable direction is not proof of cause; the size of the effect does change, most with operating mode.</p>
+
+<h3>Regression with controls on logs (RQ3)</h3>
+<p><b>What.</b> Ordinary least squares on the log of installed kW, and separately on the log of capacity factor, comparing start-year cohorts with plants from 2010 or later at the same processing capacity, technology, furnace count and fiscal year. Standard errors are clustered by plant (Wooldridge, 2010).</p>
+<p><b>Why.</b> Logs turn coefficients into percentage differences (79% = 1 minus e to the power -1.565). Controlling for size, technology and year means the cohort gap is not just "newer plants are bigger".</p>
+<p><b>Caveat.</b> Within one year, start-year cohort equals plant age, so gaps mix design vintage, ageing and survival. Capacity factor and generator size are also mechanically linked: a small generator runs closer to its limit.</p>
+
+<h3>The exact three-part split (RQ3)</h3>
+<p><b>What.</b> Electricity per tonne = 0.024 × generator size × capacity factor ÷ waste loading. Running the same regression on the log of each part, with identical controls, makes the cohort gaps add up exactly.</p>
+<p><b>Why.</b> It shows where each cohort's gap sits. It is the same idea as index decomposition in energy studies (Ang, 2004).</p>
+<p><b>Caveat.</b> It adds up by construction, so it is accounting, not evidence of cause. The evidence is the separate kW and capacity-factor models.</p>
+
+<h3>Engineering plausibility bounds</h3>
+<p><b>What.</b> Generator-years are dropped if electricity per tonne is outside 0.01-0.80 MWh/t, capacity factor or waste loading outside 0.02-1.20, or generator size outside 0.1-100 kW per t/day; 149 of 6,660 rows fail.</p>
+<p><b>Why.</b> Administrative fields contain unit and entry errors. The bounds are wide on purpose and were not tuned to the results; stricter and looser versions give the same conclusions.</p>
+<p><b>Caveat.</b> Some unusual but real plants may be dropped, and some plausible-looking errors may remain.</p>
+</section>
+
+<section class="qa ref" data-slide="0"><h2>Figures and tables: what, why, how to read <span class="time">if the professor asks</span></h2>
+
+<h3>Figure 1. Coverage over time (slide 25)</h3>
+<p><b>What.</b> The three coverage ratios each year from 2005 to 2024.</p>
+<p><b>Why it is in the thesis.</b> It is the evidence for RQ1's core point, that a plant count understates coverage, and it frames the whole thesis.</p>
+<p><b>How to read.</b> Compare the bottom line (plants, 41% in 2024) with the top line (tonnes, 80%). All three rise, and the gap persists.</p>
+
+<h3>Figure 2. Entry sample flow (slide 26)</h3>
+<p><b>What.</b> The steps from 23,593 records to the 15,154 plant-years and 35 events in the entry model.</p>
+<p><b>Why.</b> An examiner needs to see who is at risk and why events are lost: 467 histories already had a generator when first seen, and the 20 events with negative reported age drop out.</p>
+<p><b>How to read.</b> Left to right, each box keeps fewer rows; the shaded box is the main model.</p>
+
+<h3>Figure 3. Entry risk by size (slide 27)</h3>
+<p><b>What.</b> Standardized yearly entry risk at 24, 60, 100, 120 and 300 t/day, with 95% bootstrap intervals.</p>
+<p><b>Why.</b> It turns the odds ratio into absolute rates and shows openly that 300 t/day is a thin tail.</p>
+<p><b>How to read.</b> The left panel is where most plants are; the right panel uses a different scale and its wide interval reflects few large plants.</p>
+
+<h3>Figure 4. Old vs new plants (slide 28)</h3>
+<p><b>What.</b> Panel A: cohort differences in installed kW. Panel B: in capacity factor. Panel C: the exact split of each cohort's gap in electricity per tonne.</p>
+<p><b>Why.</b> It is the evidence for RQ3: older plants differ in generator size, not in how intensively they are used.</p>
+<p><b>How to read.</b> Points left of zero are smaller than plants from 2010 or later. Every point has a 95% interval clustered by plant. In panel C the circles (size) sit furthest from zero in every cohort and their intervals stay far from zero; the capacity-factor intervals cross zero for the two oldest cohorts.</p>
+
+<h3>Figure A.1. Entry pathways (appendix)</h3>
+<p><b>What.</b> Where new entrants rank among all generators one year after entry, for continuing plants and rebuilds.</p>
+<p><b>Why it is only in the appendix.</b> The groups are small (27 and 11) and the pathway labels are not verified, so it is exploratory. This is question 4 for the professor.</p>
+
+<h3>Table 1. Comparator studies</h3>
+<p><b>What and why.</b> For each close study: its data, outcome, how it handles plant identity, and what gap this thesis takes from it. It supports criterion 2, that the research question builds on the literature.</p>
+
+<h3>Table 2. Analysis samples</h3>
+<p><b>What and why.</b> Rows, plant histories and events in every sample used. It stops readers mixing the denominators of different questions.</p>
+
+<h3>Table 3. Plants at the start and end (slide 29)</h3>
+<p><b>What and why.</b> The share with generators among all records, the same plants at both ends, and plants found only at one end. It is the evidence that the rise is mostly fleet turnover.</p>
+
+<h3>Table 4. Checks on the size result (slide 30)</h3>
+<p><b>What and why.</b> The odds ratio under every alternative model. It shows the direction never changes and which check moves it most (24-hour operation).</p>
+
+<h3>Table 5. The three-part split (slide 31)</h3>
+<p><b>What and why.</b> Each cohort's gap in log electricity per tonne split into size, use and loading; the parts add to the total exactly. It shows size is the largest part in every cohort.</p>
+
+<h3>Table 6. Common readings and corrections</h3>
+<p><b>What and why.</b> Three tempting conclusions from the raw statistics, the evidence against each, and the defensible statement. It summarizes the contribution in one place.</p>
+
+<h3>Tables B.1 and B.2. Full coefficients</h3>
+<p><b>What and why.</b> Every coefficient behind the entry model and the RQ3 models, with intervals, so the results can be checked without the code.</p>
+</section>
 
 <section class="qa" data-slide="0"><h2>Method questions to rehearse <span class="time">backup</span></h2>
 <h3>What does Firth regression do, in plain words?</h3>
