@@ -82,3 +82,20 @@ the biggest savings for the least rewriting.
 
 Check the count after each pass. The APU minimum is 6,500 words, so there is
 plenty of room.
+
+## Part 3. Linkage check (ready)
+
+`paper/notes/review/linkage-check/linkage-check-worksheet.xlsx` covers the 51
+highest-risk links (all 35 modeled-event links and all 16 accepted uncertain
+links), shuffled and blinded. Two people each fill one reviewer sheet. Then run:
+
+```bash
+.venv/bin/python code/review/33_score_linkage_check.py
+```
+
+It writes `linkage-check-results.md` next to the worksheet, with raw agreement,
+Cohen's kappa, agreement with the algorithm, and the pairs to adjudicate. The
+answer key (`output/linkage_validation_key.csv`) is not tracked in git;
+regenerate it with `code/analysis/02c_build_linkage_validation_packet.py` if it
+is missing. Once the check is done, replace the "outstanding validation" wording
+in Sections 3.2 and 5.4 with the result.
