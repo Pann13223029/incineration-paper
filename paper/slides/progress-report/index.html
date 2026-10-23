@@ -120,7 +120,7 @@
   .progressbar { height: 24px; background: var(--track); border-radius: 12px; overflow: hidden; display: flex; }
   .progressbar div { height: 100%; }
   .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
-  .check { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 18px; font-size: 21px; }
+  .check { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; font-size: 19px; }
   .dot { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 30px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 800; }
   .dot.done { background: var(--ok); }
   .dot.doing { background: #d9b84a; }
@@ -161,14 +161,14 @@
       </div>
       <div class="col card center">
         <div class="icon"><svg width="34" height="34" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#0f7b8a" stroke-width="3"/><path d="M15 8v8l5 3" stroke="#0f7b8a" stroke-width="3" fill="none"/></svg></div>
-        <h3>Entry</h3><div class="big">Rare</div><p class="muted">and likelier in big plants</p>
+        <h3>Entry</h3><div class="big">Rare</div><p class="muted">likelier in big, continuous plants</p>
       </div>
       <div class="col card center">
         <div class="icon"><svg width="34" height="34" viewBox="0 0 30 30"><path d="M17 2 6 17h8l-2 11 12-16h-8z" fill="#0f7b8a"/></svg></div>
-        <h3>Components</h3><div class="big">−79% kW</div><p class="muted">smaller generators, not worse operation</p>
+        <h3>Components</h3><div class="big">−79% kW</div><p class="muted">smaller generators; capacity factor not lower</p>
       </div>
     </div>
-    <div class="claim">Growth came from <b>replacing</b> small plants, not upgrading them.</div>
+    <div class="claim">Most of the rise came from <b>plants entering and leaving the records</b>, not from old plants adding generators.</div>
   </div>
 </section>
 
@@ -186,7 +186,32 @@
   </div>
 </section>
 
-<!-- 4 Research questions -->
+<!-- 4 Why it matters -->
+<section class="slide">
+  <div class="kicker">Why this paper matters</div>
+  <h2>The gap, what this adds, and who it helps</h2>
+  <div class="body">
+    <div class="row">
+      <div class="col card" style="border-top:6px solid var(--warm);padding:28px 24px;min-height:330px">
+        <h3 style="color:var(--warm);font-size:26px">The gap</h3>
+        <p>Japan reports a <b>plant count</b>. Studies look at one plant group at a time.</p>
+        <p class="muted" style="margin-top:12px">No one had linked 20 years of records across the ID breaks.</p>
+      </div>
+      <div class="col card" style="border-top:6px solid var(--accent);padding:28px 24px;min-height:330px">
+        <h3 style="font-size:26px">What this adds</h3>
+        <p>One linked national panel, read <b>three ways</b>: coverage, entry, components.</p>
+        <p class="muted" style="margin-top:12px">Shows which number answers which question.</p>
+      </div>
+      <div class="col card" style="border-top:6px solid var(--ok);padding:28px 24px;min-height:330px">
+        <h3 style="color:var(--ok);font-size:26px">Who it helps</h3>
+        <p><b>Ministry and prefectures:</b> report waste coverage, track consolidation.</p>
+        <p class="muted" style="margin-top:12px"><b>Researchers:</b> a reusable panel. <b>Society:</b> honest numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Research questions -->
 <section class="slide">
   <div class="kicker">Research questions</div>
   <h2>Each question, its own group of plants</h2>
@@ -203,7 +228,7 @@
   </div>
 </section>
 
-<!-- 5 Pipeline -->
+<!-- 6 Pipeline -->
 <section class="slide">
   <div class="kicker">Data</div>
   <h2>From 20 spreadsheets to three samples</h2>
@@ -224,7 +249,7 @@
   </div>
 </section>
 
-<!-- 6 Linkage -->
+<!-- 7 Linkage -->
 <section class="slide">
   <div class="kicker">Linking</div>
   <h2>The official facility ID breaks twice</h2>
@@ -249,7 +274,7 @@
   </div>
 </section>
 
-<!-- 7 Prior studies -->
+<!-- 8 Prior studies -->
 <section class="slide">
   <div class="kicker">Prior studies</div>
   <h2>What they did → how I use it</h2>
@@ -265,7 +290,7 @@
   </div>
 </section>
 
-<!-- 8 Methods -->
+<!-- 9 Methods -->
 <section class="slide">
   <div class="kicker">Methods</div>
   <h2>Each tool fixes one data problem</h2>
@@ -274,12 +299,12 @@
       <div class="node warm">Annual data, uneven lengths</div><div class="arrow">→</div><div class="node"><b>Event-history model</b><span class="small muted">Allison 1982; Beck et al. 1998</span></div>
       <div class="node warm">Only 35 entry events</div><div class="arrow">→</div><div class="node"><b>Firth regression</b><span class="small muted">Firth 1993</span></div>
       <div class="node warm">Same plant, many years</div><div class="arrow">→</div><div class="node"><b>Whole-plant bootstrap</b><span class="small muted">1,999 resamples</span></div>
-      <div class="node warm">Links could be wrong</div><div class="arrow">→</div><div class="node"><b>Blind link review</b><span class="small muted">Harron et al. 2020</span></div>
+      <div class="node warm">Links could be wrong</div><div class="arrow">→</div><div class="node grey"><b>Blind link review</b><span class="small muted">Harron et al. 2020 · worksheet ready, not yet done</span></div>
     </div>
   </div>
 </section>
 
-<!-- 9 Method flow -->
+<!-- 10 Method flow -->
 <section class="slide">
   <div class="kicker">Method</div>
   <h2>What happens for each question</h2>
@@ -290,26 +315,26 @@
   </div>
 </section>
 
-<!-- 10 RQ1 -->
+<!-- 11 RQ1 -->
 <section class="slide">
   <div class="kicker">Result · RQ1</div>
-  <h2>Growth came from new plants, not upgrades</h2>
+  <h2>Most of the rise came from fleet turnover</h2>
   <div class="body">
     <div class="row" style="align-items:center">
       <div class="col"><img class="fig" src="../../figures/figure1_two_part_framework.png" alt="Share of facilities, throughput and capacity with generation, FY2005-FY2024"></div>
       <div class="col">
         <p class="small muted">Share with generators</p>
-        <div class="hbar"><div class="lbl" style="width:150px">Left</div><div class="track"><div class="fill" style="width:11.3%;background:var(--muted)"></div></div><div class="val" style="width:70px">11%</div></div>
+        <div class="hbar"><div class="lbl" style="width:150px">Left records</div><div class="track"><div class="fill" style="width:11.3%;background:var(--muted)"></div></div><div class="val" style="width:70px">11%</div></div>
         <div class="hbar"><div class="lbl" style="width:150px">Stayed 2005</div><div class="track"><div class="fill" style="width:29.9%"></div></div><div class="val" style="width:70px">30%</div></div>
         <div class="hbar"><div class="lbl" style="width:150px">Stayed 2024</div><div class="track"><div class="fill" style="width:32.1%"></div></div><div class="val" style="width:70px">32%</div></div>
-        <div class="hbar"><div class="lbl" style="width:150px">Arrived</div><div class="track"><div class="fill" style="width:64.5%;background:var(--warm)"></div></div><div class="val" style="width:70px">65%</div></div>
+        <div class="hbar"><div class="lbl" style="width:150px">Joined records</div><div class="track"><div class="fill" style="width:64.5%;background:var(--warm)"></div></div><div class="val" style="width:70px">65%</div></div>
       </div>
     </div>
-    <div class="claim"><b>+19.5</b> points overall, but only <b>+2.2</b> among the same plants.</div>
+    <div class="claim"><b>+19.5</b> points = <b>+2.2</b> continuing plants + <b>9.0</b> joining + <b>8.3</b> leaving records.</div>
   </div>
 </section>
 
-<!-- 11 RQ2 -->
+<!-- 12 RQ2 -->
 <section class="slide">
   <div class="kicker">Result · RQ2</div>
   <h2>Adding a generator is rare, more so in small plants</h2>
@@ -328,13 +353,13 @@
       </div>
       <div class="col" style="display:flex;flex-direction:column;gap:16px">
         <div class="card center"><p class="muted small">300 vs 100 t/day</p><div class="big">OR 6.7</div><p class="small muted">95% CI 4.3–12.5</p></div>
-        <div class="card center"><p><b>Robust:</b> 6.1–7.3 across all checks</p></div>
+        <div class="card center"><p><b>Holding continuous operation fixed:</b> OR 3.9 (1.9–8.8)</p><p class="small muted">Range across all checks: 3.9–7.6</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 12 RQ3 identity -->
+<!-- 13 RQ3 identity -->
 <section class="slide">
   <div class="kicker">Result · RQ3</div>
   <h2>Electricity per tonne has three parts</h2>
@@ -352,10 +377,10 @@
   </div>
 </section>
 
-<!-- 13 RQ3 result -->
+<!-- 14 RQ3 result -->
 <section class="slide">
   <div class="kicker">Result · RQ3</div>
-  <h2>Old plants: smaller generators, not worse operation</h2>
+  <h2>Old plants: smaller generators, capacity factor not lower</h2>
   <div class="body">
     <div>
       <div class="div-head"><div style="flex:1;text-align:right;padding-right:12px;color:var(--warm)">Generator size ←</div><div style="flex:1;padding-left:12px;color:var(--accent)">→ Capacity factor</div></div>
@@ -364,11 +389,11 @@
       <div class="div-row"><div class="lbl">2000s</div><div class="div-half left"><div class="fill" style="width:23.5%">−24%</div></div><div class="div-half right"><span style="position:absolute;left:12px;top:12px;font-size:20px;font-weight:700">≈ 0</span></div></div>
       <p class="small muted" style="margin-left:170px">vs plants started 2010 or later</p>
     </div>
-    <div class="claim">Size explains most of the gap, so gains come with <b>new or rebuilt</b> plants.</div>
+    <div class="claim">Generator <b>size</b> is the largest accounting part of every gap. Cohort here also means plant age.</div>
   </div>
 </section>
 
-<!-- 14 Policy -->
+<!-- 15 Policy -->
 <section class="slide">
   <div class="kicker">Policy context · new for 5.2</div>
   <h2>Consistent with Japan's consolidation policy</h2>
@@ -391,7 +416,7 @@
   </div>
 </section>
 
-<!-- 15 Limits -->
+<!-- 16 Limits -->
 <section class="slide">
   <div class="kicker">Limits</div>
   <h2>What the thesis does not claim</h2>
@@ -408,7 +433,7 @@
   </div>
 </section>
 
-<!-- 16 Conclusion in plain words -->
+<!-- 17 Conclusion in plain words -->
 <section class="slide">
   <div class="kicker">Conclusion · in plain words</div>
   <h2>What I found, simply</h2>
@@ -422,48 +447,49 @@
       <div class="col card center" style="padding:40px 24px;min-height:370px;display:flex;flex-direction:column;justify-content:center;gap:6px">
         <div class="icon" style="width:84px;height:84px"><svg width="46" height="46" viewBox="0 0 30 30"><path d="M4 26h22" stroke="#0f7b8a" stroke-width="2.5"/><rect x="5" y="18" width="5" height="8" fill="#b8c2cb"/><rect x="12.5" y="12" width="5" height="14" fill="#7fb7bf"/><rect x="20" y="5" width="5" height="21" fill="#0f7b8a"/><path d="M22.5 1l3 3h-6z" fill="#c2571a"/></svg></div>
         <div class="big" style="font-size:40px">Big plants<br>add generators</div>
-        <p class="muted">Small plants almost never do.</p>
+        <p class="muted">Mostly big plants that run 24 hours; small plants rarely do.</p>
       </div>
       <div class="col card center" style="padding:40px 24px;min-height:370px;display:flex;flex-direction:column;justify-content:center;gap:6px">
         <div class="icon" style="width:84px;height:84px"><svg width="46" height="46" viewBox="0 0 30 30"><rect x="3" y="9" width="10" height="16" rx="2" fill="none" stroke="#5b6b7c" stroke-width="2.5"/><rect x="5.5" y="18" width="5" height="5" fill="#5b6b7c"/><rect x="16" y="5" width="11" height="20" rx="2" fill="none" stroke="#0f7b8a" stroke-width="2.5"/><rect x="18.5" y="9" width="6" height="14" fill="#0f7b8a"/></svg></div>
         <div class="big" style="font-size:40px">Old is not<br>lazy</div>
-        <p class="muted">Old plants run fine; they were just built with small generators.</p>
+        <p class="muted">Older plants have smaller generators, and their capacity factor is not lower.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 17 One-sentence takeaway -->
+<!-- 18 One-sentence takeaway -->
 <section class="slide">
   <div class="kicker">Conclusion · the takeaway</div>
   <h2>If you remember one thing</h2>
   <div class="body">
     <div class="card center" style="padding:40px 48px;border:3px solid var(--accent)">
-      <p style="font-size:36px;line-height:1.3;font-weight:700">Japan makes more electricity from trash by <span style="color:var(--accent)">replacing</span> small old plants with big new ones, not by <span style="color:var(--warm)">upgrading</span> the old ones.</p>
+      <p style="font-size:36px;line-height:1.3;font-weight:700">Japan's electricity from trash grew mainly as the <span style="color:var(--accent)">list of plants changed</span>, not as <span style="color:var(--warm)">existing plants</span> added generators.</p>
     </div>
     <div class="row">
       <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Count waste</h3><p class="muted">not just plants</p></div>
-      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Plan by size</h3><p class="muted">big plants are the realistic candidates</p></div>
-      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Rebuilds matter</h3><p class="muted">that is when real gains happen</p></div>
+      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Look at size</h3><p class="muted">and whether a plant runs 24 hours</p></div>
+      <div class="col card center" style="padding:30px 22px"><h3 style="font-size:26px">Size is built in</h3><p class="muted">generator size is set at construction</p></div>
     </div>
   </div>
 </section>
 
-<!-- 18 Progress -->
+<!-- 19 Progress -->
 <section class="slide">
   <div class="kicker">Progress</div>
-  <h2>Five done, two in progress, one next</h2>
+  <h2>Six done, two in progress, one next</h2>
   <div class="body">
     <div class="row" style="align-items:center;gap:56px">
       <div style="flex:0 0 300px" class="center">
-        <div class="ring" style="width:280px;height:280px;background:conic-gradient(var(--ok) 0 62.5%, #d9b84a 0 87.5%, var(--track) 0)"><div class="hole" style="width:206px;height:206px;flex-direction:column;font-size:60px;color:var(--ok)">5/8<span style="font-size:20px;color:var(--muted);font-weight:600">done</span></div></div>
+        <div class="ring" style="width:280px;height:280px;background:conic-gradient(var(--ok) 0 66.7%, #d9b84a 0 88.9%, var(--track) 0)"><div class="hole" style="width:206px;height:206px;flex-direction:column;font-size:60px;color:var(--ok)">6/9<span style="font-size:20px;color:var(--muted);font-weight:600">done</span></div></div>
       </div>
-      <div class="col" style="display:flex;flex-direction:column;gap:10px">
+      <div class="col" style="display:flex;flex-direction:column;gap:7px">
         <div class="check"><span class="dot done">✓</span>Analysis for all three RQs</div>
         <div class="check"><span class="dot done">✓</span>APU template and criteria</div>
-        <div class="check"><span class="dot done">✓</span>Main text 11,757 → 9,564 words</div>
-        <div class="check"><span class="dot done">✓</span>All 28 references verified</div>
+        <div class="check"><span class="dot done">✓</span>Main text 11,757 → 9,979 words</div>
+        <div class="check"><span class="dot done">✓</span>All 40 references verified</div>
         <div class="check"><span class="dot done">✓</span>AI use declared</div>
+        <div class="check"><span class="dot done">✓</span>Mock examination; fixes applied</div>
         <div class="check"><span class="dot doing">…</span>5.2 Relation to prior research</div>
         <div class="check"><span class="dot doing">…</span>Second-reviewer link check</div>
         <div class="check"><span class="dot todo">→</span>Final proofread and submit</div>
@@ -472,7 +498,7 @@
   </div>
 </section>
 
-<!-- 19 Questions -->
+<!-- 20 Questions -->
 <section class="slide">
   <div class="kicker">Your view</div>
   <h2>Four questions</h2>
@@ -484,6 +510,32 @@
       <div class="col card center" style="padding:40px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:center"><div class="big" style="font-size:64px">4</div><p style="min-height:2.8em;display:flex;align-items:center;justify-content:center">Keep Appendix A?</p></div>
     </div>
     <p class="center" style="font-size:34px;font-weight:700;color:var(--accent)">Thank you</p>
+  </div>
+</section>
+
+<!-- 21 Backup 1 -->
+<section class="slide">
+  <div class="kicker">Backup · prepared answers (1/2)</div>
+  <h2>Tough questions, short answers</h2>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Isn't "big plants generate" obvious?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Expected, yes. New: which number to use (tonnes, not plant counts), and growth came from fleet turnover.</p></div>
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Is plant size really what drives entry?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Partly. Size and 24-hour operation go together: OR 6.7 falls to 3.9 when operation is held fixed. Not causal.</p></div>
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Are 35 events enough?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Small, so: Firth regression, whole-plant bootstrap, every event removed in turn (6.1–7.3), all 55 events kept (6.7–7.6).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 Backup 2 -->
+<section class="slide">
+  <div class="kicker">Backup · prepared answers (2/2)</div>
+  <h2>Tough questions, short answers</h2>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Could record linking create fake events?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Possible. Dropping all uncertain links gives OR 6.76; a second reviewer is checking the 51 riskiest links.</p></div>
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Isn't the RQ3 split circular?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> It is an accounting identity, like energy index decomposition. The evidence is the separate kW and capacity-factor models.</p></div>
+      <div class="card" style="padding:22px 26px"><h3 style="color:var(--ink);font-size:23px">Q: Why compare 300 with 100 t/day?</h3><p style="font-size:21px"><b style="color:var(--accent)">A:</b> Fixed before the final fit; it matches the 1997 policy thresholds. Risks in the dense 24–120 range are shown too.</p></div>
+    </div>
   </div>
 </section>
 
