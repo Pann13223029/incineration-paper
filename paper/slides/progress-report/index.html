@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis Progress Report</title>
+<style>
+  :root {
+    --ink: #1b2a3a;
+    --muted: #5b6b7c;
+    --line: #d5dde5;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --accent: #0f7b8a;
+    --accent-soft: #e2f2f4;
+    --warm: #c2571a;
+    --warm-soft: #fbeee5;
+    --ok: #2e7d4f;
+    --ok-soft: #e5f3ea;
+    --wait: #8a6d0f;
+    --wait-soft: #f8f1dc;
+    --track: #e3e8ec;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #20262d; font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); padding: 44px 64px 56px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 18px; }
+  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 18px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  p, li { font-size: 19px; line-height: 1.45; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 15px; }
+  .claim { background: var(--warm-soft); border-left: 6px solid var(--warm); padding: 12px 18px; font-size: 20px; line-height: 1.4; border-radius: 4px; margin-top: auto; }
+  .claim b { color: var(--warm); }
+  .row { display: flex; gap: 20px; }
+  .col { flex: 1; min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { color: var(--accent); }
+  .footer { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  /* flowchart */
+  .flow { display: flex; align-items: stretch; }
+  .node { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; flex: 1; font-size: 16px; line-height: 1.35; }
+  .node b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .node.warm { border-color: var(--warm); }
+  .node.grey { border-color: var(--line); }
+  .arrow { display: flex; align-items: center; justify-content: center; width: 34px; flex: 0 0 34px; color: var(--accent); font-size: 26px; font-weight: 700; }
+  .down { text-align: center; color: var(--accent); font-size: 26px; line-height: 1; margin: 6px 0; font-weight: 700; }
+  .step { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; font-size: 15px; line-height: 1.35; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .done { background: var(--ok-soft); color: var(--ok); }
+  .doing { background: var(--wait-soft); color: var(--wait); }
+  .todo { background: #eceff2; color: var(--muted); }
+  img.fig { max-width: 100%; max-height: 330px; display: block; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  /* rings */
+  .ring { width: 190px; height: 190px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .ring .hole { width: 140px; height: 140px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; }
+  /* horizontal bars */
+  .hbar { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  .hbar .lbl { width: 230px; font-size: 16px; text-align: right; }
+  .hbar .track { flex: 1; height: 34px; background: var(--track); border-radius: 6px; position: relative; overflow: hidden; }
+  .hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 6px; }
+  .hbar .val { width: 150px; font-size: 16px; font-weight: 700; }
+  /* vertical bars */
+  .bar-wrap { display: flex; align-items: flex-end; gap: 26px; height: 230px; padding: 0 10px; border-bottom: 2px solid var(--ink); }
+  .bar { width: 90px; background: var(--accent); border-radius: 6px 6px 0 0; position: relative; }
+  .bar span { position: absolute; top: -28px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 18px; }
+  .bar.tail { background: repeating-linear-gradient(45deg, var(--warm), var(--warm) 8px, #e08a57 8px, #e08a57 16px); }
+  .bar-labels { display: flex; gap: 26px; padding: 6px 10px 0; }
+  .bar-labels div { width: 90px; text-align: center; font-size: 15px; color: var(--muted); }
+  /* diverging bars */
+  .div-row { display: flex; align-items: center; margin: 12px 0; }
+  .div-row .lbl { width: 130px; font-size: 16px; }
+  .div-half { flex: 1; height: 34px; position: relative; }
+  .div-half.left { border-right: 2px solid var(--ink); }
+  .div-half .fill { position: absolute; top: 0; bottom: 0; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .div-half.left .fill { right: 0; background: var(--warm); justify-content: flex-start; }
+  .div-half.right .fill { left: 0; background: var(--accent); }
+  .eq { font-family: Georgia, "Times New Roman", serif; font-size: 30px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .eq small { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; color: var(--muted); margin-top: 8px; }
+  /* timeline */
+  .timeline { position: relative; height: 120px; margin: 10px 10px 0; }
+  .timeline .axis { position: absolute; left: 0; right: 0; top: 56px; height: 4px; background: var(--ink); }
+  .tick { position: absolute; top: 46px; width: 2px; height: 24px; background: var(--ink); }
+  .tick span { position: absolute; top: 28px; left: -20px; width: 44px; text-align: center; font-size: 14px; }
+  .gap { position: absolute; top: 40px; height: 36px; border-radius: 6px; opacity: .9; background: var(--warm); }
+  .gap-label { position: absolute; top: 0; font-size: 14px; font-weight: 700; color: var(--warm); white-space: nowrap; }
+  /* margin cards */
+  .margin-card { border-top: 6px solid var(--accent); }
+  .margin-card .big { font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1.05; margin: 6px 0; }
+  .icon { width: 54px; height: 54px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  /* policy chart */
+  .pol { display: flex; align-items: flex-end; gap: 46px; height: 210px; padding-left: 10px; border-bottom: 2px solid var(--ink); }
+  .pol .grp { display: flex; align-items: flex-end; gap: 8px; }
+  .pol .b { width: 56px; border-radius: 6px 6px 0 0; position: relative; }
+  .pol .b span { position: absolute; top: -24px; left: -10px; right: -10px; text-align: center; font-size: 15px; font-weight: 700; }
+  .pol-labels { display: flex; gap: 46px; padding: 6px 0 0 10px; }
+  .pol-labels div { width: 120px; text-align: center; font-size: 15px; }
+  .legend { display: flex; gap: 18px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  .progressbar { height: 18px; background: var(--track); border-radius: 9px; overflow: hidden; display: flex; margin: 4px 0 14px; }
+  .progressbar div { height: 100%; }
+  #nav { position: fixed; bottom: 10px; right: 14px; color: #cfd6dd; font: 13px "Helvetica Neue", Arial, sans-serif; opacity: .7; }
+  #progress { position: absolute; left: 0; top: 0; height: 5px; background: var(--accent); transition: width .2s; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Title -->
+<section class="slide">
+  <div style="margin-top:84px">
+    <div class="kicker">Graduation thesis · progress report</div>
+    <h1 style="font-size:52px">Three Margins of Electricity Recovery</h1>
+    <p style="font-size:24px;margin:0 0 36px" class="muted">Coverage, reported entry, and generator sizing in Japan's municipal incinerator fleet, FY2005–FY2024</p>
+    <p style="font-size:21px;margin:0">Pann Phetra · Student ID 13223029</p>
+    <p style="font-size:21px;margin:0">Supervisor: Prof. Han Ji · Ritsumeikan Asia Pacific University</p>
+    <p style="font-size:19px;margin-top:18px" class="muted">Status as of 23 October 2026</p>
+  </div>
+  <div class="flow" style="margin-top:auto;opacity:.9">
+    <div class="node grey"><b style="color:var(--accent)">Coverage</b>Who has generators?</div><div class="arrow">→</div>
+    <div class="node grey"><b style="color:var(--accent)">Entry</b>Who adds one?</div><div class="arrow">→</div>
+    <div class="node grey"><b style="color:var(--accent)">Components</b>Why do newer plants make more?</div>
+  </div>
+</section>
+
+<!-- 2 At a glance -->
+<section class="slide">
+  <div class="kicker">The thesis at a glance</div>
+  <h2>One dataset, three questions, three findings</h2>
+  <div class="row">
+    <div class="col card margin-card">
+      <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="3" y="15" width="6" height="12" fill="#0f7b8a"/><rect x="12" y="8" width="6" height="19" fill="#0f7b8a"/><rect x="21" y="3" width="6" height="24" fill="#0f7b8a"/></svg></div>
+      <h3>1 · Coverage</h3>
+      <div class="big">41% → 80%</div>
+      <p class="small">Plants with generators are 41% of records but burn 80% of the waste.</p>
+    </div>
+    <div class="col card margin-card">
+      <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#0f7b8a" stroke-width="3"/><path d="M15 8v8l5 3" stroke="#0f7b8a" stroke-width="3" fill="none"/></svg></div>
+      <h3>2 · Entry</h3>
+      <div class="big">0.7 → 3.3</div>
+      <p class="small">First entries per 1,000 plant-years rise from 24 to 120 t/day plants. Rare, and size matters.</p>
+    </div>
+    <div class="col card margin-card">
+      <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M17 2 6 17h8l-2 11 12-16h-8z" fill="#0f7b8a"/></svg></div>
+      <h3>3 · Components</h3>
+      <div class="big">−79% kW</div>
+      <p class="small">Pre-1990 plants have far smaller generators but are not run worse.</p>
+    </div>
+  </div>
+  <div class="claim"><b>Big picture:</b> Japan's electricity recovery grew mainly by <b>replacing</b> small old plants with large new ones, not by upgrading the old ones.</div>
+</section>
+
+<!-- 3 Puzzle with rings -->
+<section class="slide">
+  <div class="kicker">The puzzle</div>
+  <h2>"Only about 4 in 10 incinerators generate electricity." Is that low?</h2>
+  <div class="row" style="margin-top:8px">
+    <div class="col card" style="text-align:center">
+      <div class="ring" style="background:conic-gradient(var(--muted) 0 41.1%, var(--track) 0)"><div class="hole" style="color:var(--muted)">41.1%</div></div>
+      <p style="margin-top:12px"><b>Facilities</b><br><span class="small muted">share of records with generators</span></p>
+    </div>
+    <div class="col card" style="text-align:center">
+      <div class="ring" style="background:conic-gradient(var(--accent) 0 80.1%, var(--track) 0)"><div class="hole" style="color:var(--accent)">80.1%</div></div>
+      <p style="margin-top:12px"><b>Waste tonnes</b><br><span class="small muted">burned at plants that generate</span></p>
+    </div>
+    <div class="col card" style="text-align:center">
+      <div class="ring" style="background:conic-gradient(var(--accent) 0 70.5%, var(--track) 0)"><div class="hole" style="color:var(--accent)">70.5%</div></div>
+      <p style="margin-top:12px"><b>Capacity</b><br><span class="small muted">at plants with generators</span></p>
+    </div>
+  </div>
+  <div class="claim"><b>Claim:</b> the answer depends on the denominator. Counting facilities understates coverage because generation is concentrated in the large plants. (FY2024)</div>
+</section>
+
+<!-- 4 RQs with funnel -->
+<section class="slide">
+  <div class="kicker">Three questions, three populations</div>
+  <h2>Each question uses its own group of plants</h2>
+  <div class="row">
+    <div class="col card"><h3>RQ1 · Coverage</h3><p class="small">How has the share of plants with generators changed, and how does it compare with the share of <b>waste</b> and <b>capacity</b> they cover?</p></div>
+    <div class="col card"><h3>RQ2 · Entry</h3><p class="small">Among plants <b>without</b> a generator, which first report one? Does age or size matter?</p></div>
+    <div class="col card"><h3>RQ3 · Components</h3><p class="small">Among plants that generate, is the gap between old and new plants <b>generator size</b> or <b>operation</b>?</p></div>
+  </div>
+  <div style="margin-top:18px">
+    <div class="hbar"><div class="lbl">RQ1 · all records</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">23,593 rows</div></div>
+    <div class="hbar"><div class="lbl">RQ2 · plants at risk of entry</div><div class="track"><div class="fill" style="width:64.2%"></div></div><div class="val">15,154 rows · 35 events</div></div>
+    <div class="hbar"><div class="lbl">RQ3 · plants that generate</div><div class="track"><div class="fill" style="width:27.6%"></div></div><div class="val">6,511 rows</div></div>
+  </div>
+  <p class="small muted" style="margin-top:6px">Mixing these groups would turn a fleet share into a performance claim, or a generator comparison into an explanation of adoption.</p>
+</section>
+
+<!-- 5 Pipeline -->
+<section class="slide">
+  <div class="kicker">Data and pipeline</div>
+  <h2>From 20 government spreadsheets to three analysis samples</h2>
+  <div class="flow">
+    <div class="node"><span class="step">1</span><b>20 MOE workbooks</b>General Waste Treatment Survey, FY2005–FY2024, public (e-Stat)</div>
+    <div class="arrow">→</div>
+    <div class="node"><span class="step">2</span><b>23,599 rows parsed</b>headers mapped; 6 exact duplicates removed → 23,593</div>
+    <div class="arrow">→</div>
+    <div class="node warm"><span class="step" style="background:var(--warm)">3</span><b>Link facilities over time</b>rebuild each plant's history across code breaks</div>
+    <div class="arrow">→</div>
+    <div class="node"><span class="step">4</span><b>1,690 facility lineages</b>1,767 asset episodes (rebuilds split out)</div>
+  </div>
+  <div class="down">↓</div>
+  <div class="flow">
+    <div class="node"><b>RQ1 sample</b>all 23,593 records · coverage ratios by year</div>
+    <div class="arrow"> </div>
+    <div class="node"><b>RQ2 sample</b>15,154 at-risk rows · 1,137 lineages · 35 first entries</div>
+    <div class="arrow"> </div>
+    <div class="node"><b>RQ3 sample</b>6,511 engineering-valid generator-years · 493 lineages</div>
+  </div>
+  <div class="claim" style="background:var(--accent-soft);border-color:var(--accent)"><b style="color:var(--accent)">Reproducible:</b> every number in the thesis is produced by code from the raw files and checked automatically against the text.</div>
+</section>
+
+<!-- 6 Linkage -->
+<section class="slide">
+  <div class="kicker">Why the linking step matters</div>
+  <h2>The official facility ID breaks twice</h2>
+  <div class="timeline">
+    <div class="axis"></div>
+    <div class="gap" style="left:26.3%;width:10.5%"></div>
+    <div class="gap-label" style="left:24%">FY2010–12: no codes at all</div>
+    <div class="gap" style="left:73.7%;width:5.2%"></div>
+    <div class="gap-label" style="left:66%">FY2019→20: every code changed</div>
+    <div class="tick" style="left:0%"><span>2005</span></div>
+    <div class="tick" style="left:26.3%"><span>2010</span></div>
+    <div class="tick" style="left:52.6%"><span>2015</span></div>
+    <div class="tick" style="left:78.9%"><span>2020</span></div>
+    <div class="tick" style="left:100%"><span>2024</span></div>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <div class="col card"><h3>Without linking</h3><p>Every plant would look new in 2020: fake closures and fake first-time generators.</p></div>
+    <div class="col card"><h3>What the resolver does</h3><p>Matches records within prefecture on name, municipality, start year, capacity, furnaces, type and code; one-to-one; deterministic.</p></div>
+    <div class="col card"><h3>Result</h3><p><b>1,064</b> plants re-linked across the 2019→20 recode (97.3%). 16 uncertain links flagged and tested by excluding them.</p></div>
+  </div>
+</section>
+
+<!-- 7 Prior studies as arrow cards -->
+<section class="slide">
+  <div class="kicker">Adjacent studies · what they did → how this thesis uses them</div>
+  <h2>Building on five close comparators</h2>
+  <div style="display:grid;grid-template-columns:190px 1fr 34px 1fr;gap:8px 0;align-items:stretch">
+    <div class="node grey" style="border-right:none;border-radius:10px 0 0 10px"><b>Sasao (2018)</b><span class="small muted">Japan, Detritus</span></div>
+    <div class="node grey" style="border-radius:0 10px 10px 0;font-size:15px">Regression on repeated Japanese incinerators: capacity and 24-hour operation raise heat and electricity.</div>
+    <div class="arrow">→</div>
+    <div class="node" style="font-size:15px">Same data type. Adds <b style="display:inline;font-size:15px">linked histories</b> and an explicit at-risk group for first entry.</div>
+
+    <div class="node grey" style="border-right:none;border-radius:10px 0 0 10px"><b>Shino (2019)</b><span class="small muted">Tokyo, J. JSMCWM</span></div>
+    <div class="node grey" style="border-radius:0 10px 10px 0;font-size:15px">22 Tokyo plants, FY2012–17: generation per tonne is precise; plant replacements raised efficiency 0.145→0.155.</div>
+    <div class="arrow">→</div>
+    <div class="node" style="font-size:15px">Keeps MWh per tonne as the measure, but <b style="display:inline;font-size:15px">splits it into parts</b>.</div>
+
+    <div class="node grey" style="border-right:none;border-radius:10px 0 0 10px"><b>Cui et al. (2026)</b><span class="small muted">China, Nature Comms</span></div>
+    <div class="node grey" style="border-radius:0 10px 10px 0;font-size:15px">975 plants: three-tier efficiency hierarchy; very large incinerators ~36% more efficient than small.</div>
+    <div class="arrow">→</div>
+    <div class="node" style="font-size:15px">Borrows the <b style="display:inline;font-size:15px">hierarchy idea</b>; finds it in Japan's coverage. No optimization model.</div>
+
+    <div class="node grey" style="border-right:none;border-radius:10px 0 0 10px"><b>Liu et al. (2025)</b><span class="small muted">China, Nature Energy</span></div>
+    <div class="node grey" style="border-radius:0 10px 10px 0;font-size:15px">Facility database 2000–2020: capacity expanded, but efficiency gains stayed limited.</div>
+    <div class="arrow">→</div>
+    <div class="node" style="font-size:15px">Separates <b style="display:inline;font-size:15px">new plants</b> from <b style="display:inline;font-size:15px">upgrades</b> with the endpoint check.</div>
+
+    <div class="node grey" style="border-right:none;border-radius:10px 0 0 10px"><b>Chen; Yeh</b><span class="small muted">Taiwan, DEA</span></div>
+    <div class="node grey" style="border-radius:0 10px 10px 0;font-size:15px">Data envelopment analysis ranks plants against a best-practice frontier using costs.</div>
+    <div class="arrow">→</div>
+    <div class="node" style="font-size:15px">Same idea of separating activities, using <b style="display:inline;font-size:15px">observable parts</b> because cost data are missing.</div>
+  </div>
+</section>
+
+<!-- 8 Methods: problem -> tool -->
+<section class="slide">
+  <div class="kicker">Methods borrowed · problem → tool → what it fixes</div>
+  <h2>Standard tools, each chosen for a problem in this data</h2>
+  <div style="display:grid;grid-template-columns:1fr 34px 1.1fr 34px 1.2fr;gap:12px 0;align-items:stretch">
+    <div class="node warm"><b>Annual data, plants observed for different lengths</b></div><div class="arrow">→</div>
+    <div class="node"><b>Discrete-time event history</b><span class="small muted">Allison (1982); Beck et al. (1998)</span></div><div class="arrow">→</div>
+    <div class="node grey">One row per plant-year until a generator first appears</div>
+
+    <div class="node warm"><b>Only 35 entry events</b></div><div class="arrow">→</div>
+    <div class="node"><b>Firth logistic regression</b><span class="small muted">Firth (1993); Heinze &amp; Schemper (2002)</span></div><div class="arrow">→</div>
+    <div class="node grey">Reduces small-sample bias; stable even when events are sparse</div>
+
+    <div class="node warm"><b>The same plant appears many years</b></div><div class="arrow">→</div>
+    <div class="node"><b>Whole-facility bootstrap</b><span class="small muted">1,999 resamples</span></div><div class="arrow">→</div>
+    <div class="node grey">Repeated years are not counted as independent evidence</div>
+
+    <div class="node warm"><b>Linking could be wrong</b></div><div class="arrow">→</div>
+    <div class="node"><b>Blind link review</b><span class="small muted">Harron et al. (2020)</span></div><div class="arrow">→</div>
+    <div class="node grey">Second reviewer checks the 51 riskiest links (in progress)</div>
+  </div>
+</section>
+
+<!-- 9 Method flow per RQ -->
+<section class="slide">
+  <div class="kicker">Method flowchart</div>
+  <h2>What happens to the data for each question</h2>
+  <div class="flow"><div class="node grey" style="flex:0 0 130px"><b>RQ1</b>Coverage</div><div class="arrow">→</div><div class="node"><b>3 ratios per year</b>facilities · tonnes · capacity</div><div class="arrow">→</div><div class="node"><b>Endpoint check</b>same plants in FY2005 and FY2024 only</div><div class="arrow">→</div><div class="node warm"><b>Separates</b>new plants vs upgrades</div></div>
+  <div style="height:14px"></div>
+  <div class="flow"><div class="node grey" style="flex:0 0 130px"><b>RQ2</b>Entry</div><div class="arrow">→</div><div class="node"><b>At-risk rows</b>plants never yet with a generator</div><div class="arrow">→</div><div class="node"><b>Firth model</b>last year's age, capacity, time</div><div class="arrow">→</div><div class="node"><b>Bootstrap + checks</b>70 event checks, 21 prefecture drops</div><div class="arrow">→</div><div class="node warm"><b>Annual risk</b>per 1,000 plant-years</div></div>
+  <div style="height:14px"></div>
+  <div class="flow"><div class="node grey" style="flex:0 0 130px"><b>RQ3</b>Components</div><div class="arrow">→</div><div class="node"><b>Split MWh/t</b>into 3 measurable parts</div><div class="arrow">→</div><div class="node"><b>Regressions</b>generator size, capacity factor by cohort</div><div class="arrow">→</div><div class="node warm"><b>Decomposition</b>which part explains each cohort gap</div></div>
+</section>
+
+<!-- 10 RQ1 result -->
+<section class="slide">
+  <div class="kicker">Result · RQ1 coverage</div>
+  <h2>Generators reach most waste; growth came from new plants</h2>
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:1.1"><img class="fig" src="../../figures/figure1_two_part_framework.png" alt="Coverage by facilities, throughput and capacity, FY2005-FY2024"></div>
+    <div class="col">
+      <p class="small muted" style="margin-bottom:4px">Share of each group with generating capacity</p>
+      <div class="hbar"><div class="lbl" style="width:150px">Left after FY2005<br><span class="small muted">586 plants</span></div><div class="track"><div class="fill" style="width:11.3%;background:var(--muted)"></div></div><div class="val" style="width:60px">11%</div></div>
+      <div class="hbar"><div class="lbl" style="width:150px">Stayed, FY2005<br><span class="small muted">732 plants</span></div><div class="track"><div class="fill" style="width:29.9%"></div></div><div class="val" style="width:60px">30%</div></div>
+      <div class="hbar"><div class="lbl" style="width:150px">Stayed, FY2024<br><span class="small muted">same 732</span></div><div class="track"><div class="fill" style="width:32.1%"></div></div><div class="val" style="width:60px">32%</div></div>
+      <div class="hbar"><div class="lbl" style="width:150px">Arrived by FY2024<br><span class="small muted">282 plants</span></div><div class="track"><div class="fill" style="width:64.5%;background:var(--warm)"></div></div><div class="val" style="width:60px">65%</div></div>
+    </div>
+  </div>
+  <div class="claim"><b>Claim:</b> the overall rise of 19.5 points shrinks to 2.2 among plants present in both years. Small non-generating plants left; large generating plants arrived. The rise is mostly <b>fleet turnover</b>.</div>
+</section>
+
+<!-- 11 RQ2 result -->
+<section class="slide">
+  <div class="kicker">Result · RQ2 entry</div>
+  <h2>Adding a generator is rare, and much likelier for big plants</h2>
+  <div class="row">
+    <div class="col">
+      <div class="bar-wrap">
+        <div class="bar" style="height:8px"><span>0.68</span></div>
+        <div class="bar" style="height:16px"><span>1.37</span></div>
+        <div class="bar" style="height:30px"><span>2.53</span></div>
+        <div class="bar" style="height:40px"><span>3.29</span></div>
+        <div class="bar tail" style="height:200px"><span>16.66</span></div>
+      </div>
+      <div class="bar-labels"><div>24 t/day</div><div>60 t/day</div><div>100 t/day</div><div>120 t/day</div><div>300 t/day*</div></div>
+      <p class="small muted" style="margin-top:8px">Predicted first entries per 1,000 plant-years. *300 t/day is a thin tail: 315 rows and 4 events at or above it.</p>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Headline estimate</h3><p>300 vs 100 t/day: odds ratio <b>6.72</b><br><span class="small muted">95% bootstrap interval 4.31–12.46</span></p></div>
+      <div class="card" style="margin-top:12px"><h3>Survives every check</h3><p class="small">Odds ratio stays between <b>6.12 and 7.30</b> after removing any single event; <b>6.14–7.18</b> after dropping any prefecture; positive under other capacity forms and stricter definitions.</p></div>
+      <div class="card" style="margin-top:12px"><h3>Age</h3><p class="small">No stable age effect: it depends on how continuity is defined.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 RQ3 identity -->
+<section class="slide">
+  <div class="kicker">Result · RQ3 components</div>
+  <h2>Electricity per tonne is built from three parts</h2>
+  <div class="eq">MWh per tonne = 0.024 × <span style="color:var(--accent)">Generator size</span> × <span style="color:var(--warm)">Capacity factor</span> ÷ <span style="color:var(--muted)">Waste loading</span>
+    <small>Generator size = kW installed per t/day of capacity · Capacity factor = share of that kW used over the year · Waste loading = tonnes burned ÷ design capacity</small></div>
+  <div class="row" style="margin-top:20px">
+    <div class="col card" style="border-top:5px solid var(--accent)"><h3>Generator size</h3><p class="small">Chosen when the plant is <b>built</b>. Barely changes afterwards.</p></div>
+    <div class="col card" style="border-top:5px solid var(--warm)"><h3 style="color:var(--warm)">Capacity factor</h3><p class="small">Set by <b>operation</b>: hours running, outages, maintenance.</p></div>
+    <div class="col card" style="border-top:5px solid var(--muted)"><h3 style="color:var(--muted)">Waste loading</h3><p class="small">Set by <b>waste supply</b>: how full the plant runs.</p></div>
+  </div>
+  <div class="flow" style="margin-top:18px">
+    <div class="node"><b>Newer plants</b>0.475 MWh/t median (2010 or later)</div>
+    <div class="arrow">vs</div>
+    <div class="node grey"><b>Older plants</b>0.145 MWh/t median (before 1990)</div>
+    <div class="arrow">→</div>
+    <div class="node warm"><b>Question</b>size or operation?</div>
+  </div>
+</section>
+
+<!-- 13 RQ3 result: diverging bars -->
+<section class="slide">
+  <div class="kicker">Result · RQ3 components</div>
+  <h2>Older plants have smaller generators, not worse operation</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="col" style="flex:1.3">
+      <div style="display:flex;font-size:15px;font-weight:700;margin-left:130px"><div style="flex:1;text-align:right;padding-right:10px;color:var(--warm)">Installed kW lower ←</div><div style="flex:1;padding-left:10px;color:var(--accent)">→ Capacity factor higher</div></div>
+      <div class="div-row"><div class="lbl">Before 1990</div><div class="div-half left"><div class="fill" style="width:79.1%">−79%</div></div><div class="div-half right"><div class="fill" style="width:35.3%">+35%</div></div></div>
+      <div class="div-row"><div class="lbl">1990–1999</div><div class="div-half left"><div class="fill" style="width:58.6%">−59%</div></div><div class="div-half right"><div class="fill" style="width:22%">+22%</div></div></div>
+      <div class="div-row"><div class="lbl">2000–2009</div><div class="div-half left"><div class="fill" style="width:23.5%">−24%</div></div><div class="div-half right"><div class="fill" style="width:1.5%;padding:0"></div><span style="position:absolute;left:12px;top:7px;font-size:15px;font-weight:700">+2% (not significant)</span></div></div>
+      <p class="small muted">Compared with plants started in 2010 or later, at the same capacity, technology, furnace count and year.</p>
+      <table style="margin-top:6px">
+        <tr><th>Log gap in MWh/t</th><th class="num">Size</th><th class="num">Use</th><th class="num">Loading</th><th class="num">Total</th></tr>
+        <tr><td>Before 1990</td><td class="num"><b>−1.565</b></td><td class="num">+0.016</td><td class="num">+0.299</td><td class="num">−1.250</td></tr>
+        <tr><td>1990–1999</td><td class="num"><b>−0.883</b></td><td class="num">+0.020</td><td class="num">+0.172</td><td class="num">−0.690</td></tr>
+        <tr><td>2000–2009</td><td class="num"><b>−0.267</b></td><td class="num">−0.094</td><td class="num">+0.089</td><td class="num">−0.272</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Persistence</h3><p class="small">Generator size barely moves within a plant: rank persistence <b>0.995</b>. It is fixed when the plant is built.</p></div>
+      <div class="claim" style="margin-top:14px"><b>Claim:</b> generator <b>sizing</b> is the largest part of every older cohort's gap, so gains come mainly with <b>new or rebuilt</b> plants.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Policy timeline -->
+<section class="slide">
+  <div class="kicker">New for the Discussion · policy context</div>
+  <h2>The findings line up with Japan's consolidation policy</h2>
+  <div class="row">
+    <div class="col" style="flex:1.1">
+      <div class="pol">
+        <div class="grp"><div class="b" style="height:180px;background:var(--muted)"><span>1,769</span></div><div class="b" style="height:44px;background:var(--accent)"><span>109</span></div></div>
+        <div class="grp"><div class="b" style="height:114px;background:var(--muted)"><span>1,120</span></div><div class="b" style="height:65px;background:var(--accent)"><span>161</span></div></div>
+        <div class="grp"><div class="b" style="height:103px;background:var(--muted)"><span>1,016</span></div><div class="b" style="height:70px;background:var(--accent)"><span>172</span></div></div>
+      </div>
+      <div class="pol-labels"><div>FY1998</div><div>FY2016</div><div>FY2022</div></div>
+      <div class="legend"><span><i style="background:var(--muted)"></i>Number of incinerators</span><span><i style="background:var(--accent)"></i>Average size (t/day)</span></div>
+      <p class="small muted" style="margin-top:6px">Source: Ministry notices of 2019 and 2024.</p>
+    </div>
+    <div class="col">
+      <div class="card"><h3>1997 notice</h3><p class="small">Group towns so each block runs a continuous incinerator of <strong>300 t/day or more (minimum 100)</strong>; explicitly linked to power generation.</p></div>
+      <div class="card" style="margin-top:10px"><h3>2019 and 2024 notices</h3><p class="small">Keep consolidating; aim for 300 t/day or more where feasible; plan to 2050.</p></div>
+      <div class="card" style="margin-top:10px"><h3>Fits all three results</h3><p class="small">RQ1 turnover · RQ2's 100 vs 300 t/day contrast = the policy thresholds · RQ3 sizing set at construction.</p></div>
+    </div>
+  </div>
+  <div class="claim" style="margin-top:14px"><b>Careful wording:</b> "consistent with" consolidation. The data do not record which plants were merged.</div>
+</section>
+
+<!-- 15 Boundaries -->
+<section class="slide">
+  <div class="kicker">What the thesis does not claim</div>
+  <h2>Clear limits keep the claims defensible</h2>
+  <div class="row">
+    <div class="col card"><ul>
+      <li><b>No causal effects.</b> Size is associated with entry; enlarging a plant would not necessarily cause it.</li>
+      <li><b>Gross output only.</b> Not net export, useful heat, or lifecycle emissions.</li>
+      <li><b>Administrative histories.</b> A "lineage" is a linked record history, not a verified physical site.</li>
+    </ul></div>
+    <div class="col card"><ul>
+      <li><b>Rare events.</b> 35 entries; Firth and bootstrap help but cannot add information.</li>
+      <li><b>Start year ≠ equipment date.</b> Cohorts are reported start years.</li>
+      <li><b>Closures not modelled.</b> Disappearing records may be recoding, mergers, or closure.</li>
+    </ul></div>
+  </div>
+  <div class="claim" style="background:var(--accent-soft);border-color:var(--accent)"><b style="color:var(--accent)">Next evidence:</b> commissioning records for the 35 events · net export and heat data · policy exposure for causal work.</div>
+</section>
+
+<!-- 16 Progress -->
+<section class="slide">
+  <div class="kicker">Progress</div>
+  <h2>Where the thesis stands</h2>
+  <div class="progressbar"><div style="width:62.5%;background:var(--ok)"></div><div style="width:25%;background:#d9b84a"></div></div>
+  <div class="legend" style="margin:-6px 0 12px"><span><i style="background:var(--ok)"></i>Done 5 of 8</span><span><i style="background:#d9b84a"></i>In progress 2</span><span><i style="background:var(--track)"></i>Next 1</span></div>
+  <table>
+    <tr><th style="width:46%">Item</th><th style="width:14%">Status</th><th>Detail</th></tr>
+    <tr><td>Analysis pipeline, all three RQs</td><td><span class="pill done">Done</span></td><td>Numbers reproduce from raw data</td></tr>
+    <tr><td>APU criteria and Moodle template</td><td><span class="pill done">Done</span></td><td>Abstract 219 words; keywords; structure paragraph</td></tr>
+    <tr><td>Main text tightened</td><td><span class="pill done">Done</span></td><td>11,757 → 9,564 words; detail moved to Appendix C</td></tr>
+    <tr><td>References and sources checked</td><td><span class="pill done">Done</span></td><td>All 28 DOIs resolve; policy notices verified</td></tr>
+    <tr><td>Generative-AI use declared</td><td><span class="pill done">Done</span></td><td>Statement before References</td></tr>
+    <tr><td>5.2 Relation to prior research</td><td><span class="pill doing">Writing</span></td><td>~800 words; sources prepared</td></tr>
+    <tr><td>Independent check of riskiest links</td><td><span class="pill doing">Ready</span></td><td>51-link worksheet for two reviewers</td></tr>
+    <tr><td>Final proofread, then submit on Moodle</td><td><span class="pill todo">Next</span></td><td>Deadline per Academic Information</td></tr>
+  </table>
+</section>
+
+<!-- 17 Questions -->
+<section class="slide">
+  <div class="kicker">Decisions I would like your view on</div>
+  <h2>Questions for supervision</h2>
+  <div class="row">
+    <div class="col card"><h3>1 · AI declaration</h3><p>Is the wording and placement (before References) acceptable?</p></div>
+    <div class="col card"><h3>2 · Policy framing</h3><p>Should 5.2 use the 1997 / 2019 / 2024 consolidation notices as the main context?</p></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="col card"><h3>3 · Link validation</h3><p>Is a second-reviewer check of the 51 riskiest links enough for the thesis?</p></div>
+    <div class="col card"><h3>4 · Appendix A</h3><p>Keep the exploratory post-entry comparison, or drop it?</p></div>
+  </div>
+  <p class="muted" style="margin-top:auto;text-align:center;font-size:22px">Thank you</p>
+</section>
+
+<div id="progress"></div>
+<div class="footer"><span>Three Margins of Electricity Recovery · Pann Phetra</span><span id="count"></span></div>
+</div></div>
+<div id="nav">← → or click · F for fullscreen</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let i = 0;
+  try { i = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) - 1 || 0)); } catch (e) {}
+  let shown = 0;
+  // Keeps script.html, open in another window, on the current slide.
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('progress-report') : null;
+  if (channel) channel.onmessage = e => { if (e.data && e.data.hello) channel.postMessage({ slide: i + 1 }); };
+  function show(n) {
+    if (shown++ > 0) document.getElementById('nav').style.display = 'none';
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((i + 1) / slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
+    if (channel) channel.postMessage({ slide: i + 1 });
+  }
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener('click', e => { show(e.clientX > window.innerWidth / 3 ? i + 1 : i - 1); });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const n = parseInt(location.hash.slice(1), 10);
+    if (n && n - 1 !== i) show(n - 1);
+  });
+  fit(); show(i);
+</script>
+</body>
+</html>
