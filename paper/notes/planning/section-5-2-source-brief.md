@@ -1,0 +1,163 @@
+# Section 5.2 Source Brief: Relation to Prior Research
+
+Prepared 23 October 2026. This brief gives verified facts and reference
+entries only. The prose is the author's to write.
+
+## Where to write
+
+Write in both professor sources under the existing heading
+"Relation to prior research":
+
+- `paper/manuscript/professor/paper.md`: under `### 5.3 Relation to prior research`
+- `paper/manuscript/professor/paper.tex`: under `\subsection{Relation to prior research}`
+
+Delete the comment block under each heading when you start. In the submitted
+thesis this section becomes 5.2. Until it has at least 100 words, the build
+shows a placeholder and prints a warning.
+
+Then rebuild: `npm run thesis:build:assignment`.
+
+Target: about 800 words in five paragraphs. Each paragraph should say what the
+earlier study found, what this thesis found, and whether the two agree, extend,
+or qualify each other.
+
+## Verified facts by paragraph
+
+Facts below were checked against the original documents on 23 October 2026.
+They are paraphrased, so write them in your own words and cite them.
+
+### ¶A. Coverage and the national hierarchy (RQ1)
+
+- **Cui et al. (2026)**, already cited. 975 Chinese plants with 2,151
+  incinerators in 2023. They sort plants into three efficiency tiers and find
+  38% work only as disposal facilities. Mean energy efficiency is highest in
+  super-large incinerators (over 750 t/day), about 36% above small ones (under
+  300 t/day).
+  - Link: China shows a size hierarchy in efficiency. Your RQ1 shows Japan has
+    a size hierarchy in *coverage*: 41.1% of records, but 80.1% of throughput
+    and 70.5% of design capacity.
+- **Liu et al. (2025)**, already cited. Chinese facility database 2000-2020.
+  Expanding capacity cut emissions compared with landfill, but plants stay
+  carbon-intensive because efficiency gains have been limited and plastic
+  content keeps rising. Better sorting and equipment upgrades could halve
+  carbon intensity by 2060.
+  - Link: Japan's participation rose 19.50 points overall but only 2.19 among
+    continuing lineages. Japan's gains came mostly from fleet turnover, not from
+    upgrading existing plants. That is the effectiveness problem Liu et al.
+    describe, seen from Japan's side.
+
+### ¶B. Consolidation policy (RQ1 composition, RQ2 scale)
+
+These are new sources, so add them to the reference list.
+
+- **1997 notice** (Ministry of Health and Welfare, Eikan No. 173, 28 May 1997).
+  It was issued mainly to cut dioxin emissions. It asked every prefecture to
+  group municipalities into blocks able to run continuous incinerators of
+  **300 t/day or more, with 100 t/day as the minimum**. It says continuous
+  operation lets plants use waste heat for power generation efficiently, and
+  that 300 t/day or more is desirable for that purpose.
+- **2019 notice** (MOE, Kanjun-Tekihatsu No. 1903293, 29 March 2019). After
+  1997, incinerators fell from 1,769 (FY1998) to 1,120 (FY2016). The share at
+  100 t/day or more rose from about 30% to about 50%, and the average size from
+  109 to 161 t/day. Consolidation and larger plants are expected to raise power
+  efficiency and heat use. Regions should be able to run continuous plants of
+  100 t/day or more, and those already at 100-300 t/day should consider 300 or
+  more.
+- **2024 notice** (MOE, Kanjun-Tekihatsu No. 24032923, 29 March 2024).
+  Incinerators were down to 1,016 by FY2022, with about 60% at 100 t/day or
+  more and an average of 172 t/day. It now recommends 300 t/day or more where
+  feasible, and asks prefectures to plan to FY2050, with plans due by the end
+  of FY2027. It notes that some prefectures have not made new plans because of
+  coordination and resident difficulties.
+- Link: your FY2005-only lineages (11.26% with installed capacity) look like the
+  small plants that consolidation removed. Your FY2024-only lineages (64.54%)
+  look like the large replacements. The 300 and 100 t/day values in your
+  odds-ratio contrast are exactly the policy's thresholds.
+- Caution: say "consistent with". Your panel does not record which plants were
+  consolidated (see Section 5.4).
+
+### ¶C. Entry and scale (RQ2)
+
+- **Sasao (2018)**, already cited. Japanese incinerators. Incineration capacity
+  and 24-hour operation raise both heat and electricity output. Some sorted
+  collections and unit-based pricing also matter. Operating years lower
+  electricity but raise heat.
+  - Link: supports your scale gradient. Your contribution is that scale predicts
+    *entry*, not only output among plants that already generate.
+- **Yoshida et al. (2018)**, already cited. A case study of a small incinerator
+  in Shirahama, Wakayama, testing technologies that need no waste-heat boiler.
+  Even small plants can generate some electricity, and methane fermentation is
+  a useful alternative. Costs and benefits are evaluated.
+  - Link: scale is a screening marker, not a rule. The 2019 and 2024 notices
+    also point small regions to methane fermentation.
+- **ANRE (2017); MOE (2014); Uno (2015)**, already cited: the FIT scheme,
+  capital subsidies, and high-efficiency technologies. Your model includes only
+  a smooth time trend and does not estimate their effects (Section 2.2).
+
+### ¶D. Gross MWh/t and generator sizing (RQ3)
+
+- **Shino (2019)**, already cited. 22 incinerators in Tokyo's special wards,
+  FY2012-2017. Generation per tonne can be measured precisely, but gross
+  thermal efficiency depends on uncertain calorific values. **Three incinerator
+  replacements raised overall gross thermal efficiency from 0.145 to 0.155**
+  (+6.9%).
+  - Link: improvement came through replacement, which matches your finding
+    that cohort gaps are mostly installed sizing rather than lower annual use.
+- **Grosso et al. (2010); Lombardi et al. (2015); Chen et al. (2012); Yeh
+  (2020)**, already cited: efficiency definitions and DEA benchmarking. Your
+  decomposition separates design from operation using only administrative
+  fields.
+
+### ¶E. Persistence and lock-in (RQ3)
+
+- **Unruh (2000); Seto et al. (2016); Geels (2004)**, already cited.
+- Your evidence: design-intensity rank persistence 0.995 and a
+  within-to-total variance ratio of 0.016. Sizing is set at construction.
+- **2024 notice**: plants built now may run until about 2050, so new plants
+  should allow for future technology such as carbon capture (CCUS).
+- **Yamada et al. (2023)**, already cited. Net zero for the waste sector needs
+  plastics converted to biomass, recycling to raw materials, and CCUS at
+  incinerators. Extending past plans is not enough.
+  - Correction to the earlier plan: Yamada is about CCUS and plastics, not
+    generator efficiency. The link is that both generator sizing and CCUS
+    readiness are mostly decided when a plant is rebuilt.
+
+## Reference entries to add
+
+Use the existing style. Add each entry to both reference lists (Markdown and
+LaTeX), in alphabetical order.
+
+Ministry of Health and Welfare Japan. (1997). *Gomi shori no kōikika keikaku ni
+tsuite* [On wide-area planning for municipal waste processing] (Eikan No. 173,
+28 May 1997). https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf
+(accessed 23 October 2026).
+
+Ministry of the Environment Japan. (2019). *Jizoku kanō na tekisei shori no
+kakuho ni muketa gomi shori no kōikika oyobi gomi shori shisetsu no shūyakuka
+ni tsuite* [On wide-area processing and the consolidation of waste treatment
+facilities for sustainable proper treatment] (Kanjun-Tekihatsu No. 1903293, 29
+March 2019). https://www.env.go.jp/hourei/11/000652.html (accessed 23 October
+2026).
+
+Ministry of the Environment Japan. (2024). *Chūchōki ni okeru jizoku kanō na
+tekisei shori no kakuho ni muketa gomi shori no kōikika oyobi gomi shori
+shisetsu no shūyakuka ni tsuite* [On wide-area processing and the consolidation
+of waste treatment facilities for sustainable proper treatment in the medium
+and long term] (Kanjun-Tekihatsu No. 24032923, 29 March 2024).
+https://www.env.go.jp/content/000228517.pdf (accessed 23 October 2026).
+
+The thesis already has two "Ministry of the Environment Japan" entries for 2014
+and 2026, so in-text citations stay unambiguous: (Ministry of Health and
+Welfare Japan, 1997), (Ministry of the Environment Japan, 2019), (Ministry of
+the Environment Japan, 2024).
+
+## Before you rebuild
+
+- [ ] Every claim about another study has a citation.
+- [ ] All three new references are in both reference lists.
+- [ ] Numbers from your own results match Sections 4.1-4.3.
+- [ ] In `STRUCTURE_MD` in the build script, change "Section 5 interprets the
+      findings" to "Section 5 interprets the findings in relation to prior
+      research".
+- [ ] Run `npm run thesis:build:assignment` and check that the "still empty"
+      warning is gone.

@@ -1021,7 +1021,7 @@ being interpreted causally.
 ## 5.2 Relation to prior research
 
 **[Placeholder: the author is writing this section. See
-paper/notes/planning/graduation-thesis-revision-plan.md.]**
+paper/notes/planning/section-5-2-source-brief.md.]**
 
 ## 5.3 Implications for academia, practice, and society
 

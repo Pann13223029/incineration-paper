@@ -1412,7 +1412,16 @@ question belonging to another frame. That separation is the central thesis
 contribution and the main safeguard against an aggregate or conditional result
 being interpreted causally.
 
-### 5.3 Evidence-bound implications
+### 5.3 Relation to prior research
+
+<!--
+Section 5.2 of the submitted thesis, written by the author: about 800 words in five
+paragraphs. Verified sources and reference entries are in
+paper/notes/planning/section-5-2-source-brief.md. The submission build shows a
+placeholder until this section has at least 100 words of text.
+-->
+
+### 5.4 Evidence-bound implications
 
 Monitoring should report facility, throughput, and design-capacity coverage
 together. Screening can treat processing scale as a marker for further
@@ -1429,7 +1438,7 @@ maintenance history, emissions controls, heat demand, and alternatives higher
 in the waste hierarchy. The thesis's role is to prevent an aggregate statistic
 or misspecified ratio from deciding those questions implicitly.
 
-### 5.4 Limitations and next evidence needed
+### 5.5 Limitations and next evidence needed
 
 The 20 workbooks are hash-identified and parser mappings are documented, but
 their original retrieval timestamps and publisher-side revision history are

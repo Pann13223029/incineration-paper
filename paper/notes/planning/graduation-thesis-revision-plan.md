@@ -21,12 +21,10 @@ prints a warning.
 
 ## Part 1. New Section 5.2: Relation to prior research
 
-Placement: in both professor sources, add a subsection titled exactly
-"Relation to prior research" immediately before the "Evidence-bound
-implications" heading (`### 5.x Relation to prior research` in `paper.md`,
-`\subsection{Relation to prior research}` in `paper.tex`). The build then uses
-it as Section 5.2 in place of the placeholder and renumbers the Markdown
-headings. Section 5.3 (implications for academia, practice, and society) is
+Placement: the heading "Relation to prior research" now exists in both
+professor sources, just before "Evidence-bound implications". Write under it.
+Verified sources, corrections to the table below, and reference entries are in
+[section-5-2-source-brief.md](section-5-2-source-brief.md). Section 5.3 (implications for academia, practice, and society) is
 already written by the build. Target 700-900 words, five paragraphs. Each paragraph should follow the same pattern: what the prior study
 found, what this thesis found, and whether they agree, extend, or qualify each
 other.

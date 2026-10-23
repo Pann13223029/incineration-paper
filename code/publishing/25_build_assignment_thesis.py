@@ -455,9 +455,12 @@ effects of feed-in tariffs, subsidies, and facility consolidation.
 """
 
 RELATED_WORK_TITLE = "Relation to prior research"
+MIN_RELATED_WORK_WORDS = 100
+
+RELATED_WORK_BRIEF = "paper/notes/planning/section-5-2-source-brief.md"
 
 RELATED_WORK_PLACEHOLDER_MD = """**[Placeholder: the author is writing this section. See
-paper/notes/planning/graduation-thesis-revision-plan.md.]**
+{BRIEF}.]**
 
 """
 
@@ -557,12 +560,15 @@ def drop_sentence(text: str, sentence: str) -> tuple[str, bool]:
 
 def to_format(text: str, fmt: str) -> str:
     if fmt == "md":
-        return text.replace("{TABLE4}", "Table 4")
+        return text.replace("{TABLE4}", "Table 4").replace("{BRIEF}", RELATED_WORK_BRIEF)
     text = text.replace("%", r"\%")
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text, flags=re.S)
     text = re.sub(r"(?<!\\)\*(.+?)\*", r"\\emph{\1}", text, flags=re.S)
     text = re.sub(r"(?<=\d)-(?=\d)", "--", text)
-    return text.replace("{TABLE4}", r"Table~\ref{tab:entry-specifications}")
+    # Paths are inserted after the en-dash conversion so "5-2" stays literal.
+    return text.replace("{TABLE4}", r"Table~\ref{tab:entry-specifications}").replace(
+        "{BRIEF}", rf"\texttt{{{RELATED_WORK_BRIEF}}}"
+    )
 
 
 def heading(level: int, number: str, title: str, fmt: str) -> str:
@@ -730,14 +736,20 @@ def apply_word_cuts(text: str, fmt: str) -> str:
     )
     text = re.sub(r"\n{3,}", "\n\n", text)
     implications = pick("Evidence-bound implications", r"\subsection{Evidence-bound implications}")
+    placeholder = to_format(RELATED_WORK_PLACEHOLDER_MD, fmt)
     if RELATED_WORK_TITLE not in text:
         text = insert_before(
-            text,
-            implications,
-            heading(2, "5.2", RELATED_WORK_TITLE, fmt)
-            + to_format(RELATED_WORK_PLACEHOLDER_MD, fmt),
+            text, implications, heading(2, "5.2", RELATED_WORK_TITLE, fmt) + placeholder
         )
         print(f"WARNING ({fmt}): Section 5.2 '{RELATED_WORK_TITLE}' is a placeholder.")
+    else:
+        title = _find(text, RELATED_WORK_TITLE)
+        body_start = text.index("\n", title.end()) + 1
+        body = text[body_start : _find(text, implications, body_start).start()]
+        body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        if len(re.findall(r"[A-Za-z]{2,}", body)) < MIN_RELATED_WORK_WORDS:
+            text = text[:body_start] + "\n" + placeholder + text[body_start:]
+            print(f"WARNING ({fmt}): Section 5.2 '{RELATED_WORK_TITLE}' is still empty.")
     text = cut_between(
         text,
         implications,
@@ -761,6 +773,7 @@ def apply_word_cuts(text: str, fmt: str) -> str:
         text, found = drop_sentence(text, sentence)
         dropped += found
     print(f"{fmt}: dropped {dropped}/{len(REPEATED_CAVEATS)} repeated caveat sentences")
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"[ \t]+\n", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
 
