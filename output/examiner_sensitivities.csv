@@ -1,0 +1,19 @@
+check,rows,lineages,events,odds_ratio_300_vs_100,bootstrap_ci_low,bootstrap_ci_high,bootstrap_repetitions,continuous_operation_odds_ratio,continuous_operation_ci_low,continuous_operation_ci_high,firth_per_1000,flic_per_1000,value
+Primary (reproduction),15154,1137,35,6.72334,4.35931,12.5255,499,,,,,,
+Primary + prior-year continuous operation,15154,1137,35,3.84939,1.89151,8.76138,499,3.94087,1.4323,17.9769,,,
+"All events, missing-age indicator",15255,1161,55,7.64394,5.45516,14.1288,499,,,,,,
+"All events, no age term",15255,1161,55,6.69968,4.87113,11.3831,499,,,,,,
+"All events, missing-age indicator + continuous operation",15255,1161,55,4.2578,2.45698,8.99044,499,5.06811,1.717,22.8336,,,
+Standardized risk at 24 t/day,,,,,,,,,,,0.682403,0.637709,
+Standardized risk at 60 t/day,,,,,,,,,,,1.37372,1.28384,
+Standardized risk at 100 t/day,,,,,,,,,,,2.53242,2.367,
+Standardized risk at 120 t/day,,,,,,,,,,,3.28715,3.07267,
+Standardized risk at 300 t/day,,,,,,,,,,,16.6588,15.592,
+Mean predicted vs observed annual risk,,,,,,,,,,,2.47017,2.30962,
+Composition: total change (points),,,,,,,,,,,,,19.5006
+Composition: continuing lineages (points),,,,,,,,,,,,,2.18579
+Composition: appearing records (points),,,,,,,,,,,,,9.02044
+Composition: disappearing records (points),,,,,,,,,,,,,8.29436
+Composition: continuing lineages,,,,,,,,,,,,,732
+Composition: appearing lineages,,,,,,,,,,,,,282
+Composition: disappearing lineages,,,,,,,,,,,,,586
