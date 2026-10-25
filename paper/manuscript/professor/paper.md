@@ -232,8 +232,7 @@ within longer-run Japanese decarbonization scenarios.
 The institutional setting also changed during the observation window. The
 Ministry maintains a high-efficiency waste-power facility development manual that
 linked facility support requirements to power-generation performance and
-published technical guidance for plant planning (Ministry of the Environment
-Japan, n.d.). The Great East Japan Earthquake and Fukushima Daiichi accident in
+published technical guidance for plant planning (Ministry of the Environment Japan, 2018). The Great East Japan Earthquake and Fukushima Daiichi accident in
 March 2011 then changed the national energy-policy context. Japan's feed-in
 tariff (FIT) system began in July 2012, and waste-derived biomass electricity was
 among the eligible renewable categories (Agency for Natural Resources and
@@ -249,6 +248,18 @@ shock. The entry model therefore includes a smooth calendar term to absorb broad
 time ordering; it does not treat FY2011 or FY2012 as an exogenous breakpoint or
 estimate a Fukushima or FIT effect.
 
+Facility scale has also been an explicit policy target. In 1997 the Ministry of
+Health and Welfare asked every prefecture, mainly to cut dioxin emissions, to
+group municipalities into blocks able to run continuous incinerators of 300
+t/day or more, with 100 t/day as the minimum, and noted that continuous
+operation allows efficient power generation (Ministry of Health and Welfare
+Japan, 1997). The Ministry of the Environment renewed the policy in 2019,
+reporting that incinerators fell from 1,769 in FY1998 to 1,120 in FY2016 while
+average capacity rose from 109 to 161 t/day (Ministry of the Environment Japan,
+2019). Consolidation is therefore a rival explanation for both fleet turnover
+and the association between scale and generator entry. The thesis treats it as
+context, not as an estimated effect.
+
 Scale is important in this literature, but it is not a complete decision rule.
 Large, continuously operated plants can support steam conditions and generating
 equipment that are difficult to reproduce at small sites. Yet a heat-balance case
@@ -257,6 +268,26 @@ for a small Japanese facility and separately examines their costs and benefits.
 The relevant question is therefore not simply whether a small plant lacks a
 generator. Feasibility can also depend on waste supply, technology, capital and
 operating costs, grid connection, heat demand, and regional coordination.
+
+Japanese design guidance makes the role of scale explicit. The Ministry's
+high-efficiency waste-power manual ties grant support to a minimum
+power-generation efficiency that rises with plant size, from 12% at 100 t/day
+or less to 17% at 200-300 t/day, 23% at 1,000-1,400 t/day, and 25% above 1,800
+t/day, because smaller turbine generators are less efficient (Ministry of the
+Environment Japan, 2018). The same manual notes that boilers were almost always
+designed for steam at 3 MPaG and 300 °C or below until around 2000, after which
+improved boiler design and superheater materials made 4 MPaG and 400 °C the
+norm, a change expected to raise generation efficiency by 1.5-2.5 percentage
+points. Uno (2015) reports the fleet-level result: the average generation
+efficiency of all facilities was about 11.9%, whereas facilities due for
+completion in the following five years averaged 20% or more. Scale is
+nevertheless not a fixed threshold. Arai (2015) describes plants of about 100
+t/day or less, once considered too small for high-efficiency generation,
+reaching 10-19% efficiency in projects built or planned between 2013 and 2016,
+which the author attributes to competitive bidding and design-build-operate
+contracts. Together these sources imply that newer plants should carry larger
+generators relative to their processing capacity because design standards rose,
+not because the same equipment is run harder.
 
 The national administrative panel used here does not consistently observe those
 project-level factors. It can show which reported facility profiles are
@@ -339,6 +370,35 @@ are forced into one permanent asset, genuine replacement may be hidden. The
 lineage and episode sensitivity analyses translate the general infrastructure
 literature into a testable question: how much do transition inferences depend on
 the continuity definition?
+
+Record-linkage research treats this risk formally. In the probabilistic
+framework of Fellegi and Sunter (1969), each pair of records is classed as a
+link, a non-link, or a possible link, with the acceptable rates of false links
+and missed links chosen in advance. Whatever the method, linkage errors can
+enter an analysis as missing data, measurement error, or an unrepresentative
+sample, and so bias its results (Doidge & Harron, 2019; Harron et al., 2020).
+Because no labelled training data exist for these workbooks, this thesis uses
+transparent deterministic rules and makes linkage error testable instead: known
+difficult links are checked directly, uncertain links are flagged, and results
+are re-estimated without them (Section 3.2).
+
+Persistence also has a fleet-level counterpart. Existing energy infrastructure
+commits future outcomes for decades because capital is used until it is retired
+(Davis et al., 2010). If a plant's generator size is largely fixed when it is
+built, the fleet's generating capacity changes mainly as plants are replaced
+rather than as existing plants are modified. Research on industry dynamics
+formalises this distinction by splitting an aggregate change into change within
+continuing units and the contributions of entering and exiting units; in US
+manufacturing, entry and exit are a significant source of aggregate change
+(Foster et al., 2001). The Japanese fleet gives reason to expect a similar
+pattern. A 2014 study group of the Japan Environmental Sanitation Center found
+that even plants of 100-300 t/day, the most common size, were only about
+one-third generating, while plants under 100 t/day, about half of all
+incinerators, hardly generated at all (Japan Environmental Sanitation Center,
+2014). Where generation is concentrated in large plants and consolidation
+removes small ones, coverage can rise through turnover with little change
+inside continuing plants. Whether it did is an empirical question that can only
+be answered by following the same facilities across the coding breaks.
 
 ### 2.5 Methodological comparators and adaptation
 
@@ -1414,12 +1474,74 @@ being interpreted causally.
 
 ### 5.3 Relation to prior research
 
-<!--
-Section 5.2 of the submitted thesis, written by the author: about 800 words in five
-paragraphs. Verified sources and reference entries are in
-paper/notes/planning/section-5-2-source-brief.md. The submission build shows a
-placeholder until this section has at least 100 words of text.
--->
+The coverage findings place Japan within a size hierarchy that recent studies
+have documented elsewhere. Cui et al. (2026) sort 975 Chinese plants with 2,151
+incinerators into three efficiency tiers and find that 38% operate only as
+disposal facilities, with mean energy efficiency in super-large incinerators
+(over 750 t/day) about 36% above that of small ones (under 300 t/day). This
+thesis finds the Japanese counterpart in coverage rather than efficiency: in
+FY2024 installed capacity appears in 41.1% of facility records, yet
+positive-output facilities handle 80.1% of recorded throughput and
+installed-capacity facilities hold 70.5% of design capacity. Sasao (2018)
+likewise finds that processing capacity and 24-hour operation raise both heat
+and electricity output at Japanese incinerators. The hierarchy therefore
+reaches from how efficiently large plants recover energy to whether smaller
+plants recover electricity at all. Liu et al. (2025) show for China that
+expanding capacity reduced emissions relative to landfill but left plants
+carbon-intensive, because efficiency gains have been limited, and that better
+sorting and equipment upgrades could halve carbon intensity by 2060. The
+endpoint comparison gives a Japanese view of the same distinction between
+expansion and effectiveness: the all-record share with installed capacity rose
+by 19.50 points between FY2005 and FY2024, but by only 2.19 points among the
+732 lineages observed in both years.
+
+Japanese consolidation policy offers the most direct explanation for that
+turnover. The 1997 and 2019 notices reviewed in Section 2.2 promoted continuous
+plants of 100 t/day or more and recorded a fall from 1,769 incinerators in
+FY1998 to 1,120 in FY2016 (Ministry of Health and Welfare Japan, 1997; Ministry
+of the Environment Japan, 2019). The 2024 notice reports a further fall to
+1,016 by FY2022, with about 60% of plants at 100 t/day or more and an average
+capacity of 172 t/day; it recommends 300 t/day or more where feasible and asks
+prefectures to plan to FY2050, while noting that some have not renewed their
+plans because of coordination and resident difficulties (Ministry of the
+Environment Japan, 2024). The endpoint groups match this direction. Only 11.26%
+of lineages observed in FY2005 but not FY2024 reported installed capacity,
+compared with 64.54% of those observed in FY2024 but not FY2005, which is what
+the replacement of small plants by larger ones would produce. The records do
+not show which facilities were merged or replaced, so the thesis treats
+consolidation as a consistent explanation rather than an estimated effect.
+
+The component findings agree with the closest Japanese evidence on generation
+per tonne and extend it to the whole fleet. Shino (2019) examines 22
+incinerators in Tokyo's special wards over FY2012-FY2017 and shows that
+generation per tonne can be measured precisely while gross thermal efficiency
+depends on uncertain calorific values; there, three incinerator replacements
+raised overall gross thermal efficiency from 0.145 to 0.155, an increase of
+6.9%. This thesis finds the national pattern behind that result. Plants started
+before 1990 have about 79% less installed generating capacity than plants
+started in 2010 or later at the same processing scale, yet their annual
+capacity factors are not lower, and installed sizing is the largest accounting
+component of every older cohort's gap in gross MWh/t. Improvement in this fleet
+therefore comes mainly through replacement, as the changes in design standards
+reviewed in Section 2.2 would predict, rather than through more intensive use
+of existing generators. Because start-year cohort and plant age coincide within
+any year, the comparison cannot separate design vintage from ageing, but its
+direction matches both the Tokyo case and the national design guidance.
+
+The persistence of generator design connects these findings to the lock-in
+literature (Seto et al., 2016; Unruh, 2000). Design intensity is the most
+stable component in the panel, with adjacent-year rank persistence of 0.995, so
+a plant's generator size is effectively set for its working life. The 2024
+notice makes the same point prospectively: plants built now may operate until
+about 2050, so new plants should allow for future technologies such as carbon
+capture, utilisation and storage (Ministry of the Environment Japan, 2024).
+Yamada et al. (2023) find that net-zero emissions in the Japanese waste sector
+would require switching plastics to biomass-based materials, recycling to raw
+materials, and capturing carbon at incinerators, and that extending past plans
+is not enough. Taken together, the earlier studies and this thesis point to the
+same practical conclusion: in an incineration-heavy system, the decisions that
+most shape electricity recovery, and readiness for decarbonisation, are made
+when a plant is built or rebuilt.
 
 ### 5.4 Evidence-bound implications
 
@@ -1583,6 +1705,11 @@ https://www.enecho.meti.go.jp/en/category/whitepaper/pdf/2017_outline.pdf
 Allison, P. D. (1982). Discrete-time methods for the analysis of event histories.
 *Sociological Methodology*, *13*, 61-98. https://doi.org/10.2307/270718
 
+Arai, K. (2015). Shichōson tō no gomi shōkyaku shisetsu no seibi, un'ei no dōkō
+[Trends in the development and operation of municipal waste incineration
+facilities]. *Material Cycles and Waste Management Research*, *26*(2), 136-143.
+https://doi.org/10.3985/mcwmr.26.136
+
 Astrup, T., Møller, J., & Fruergaard, T. (2009). Incineration and
 co-combustion of waste: Accounting of greenhouse gases and global warming
 contributions. *Waste Management & Research*, *27*(8), 789-799.
@@ -1613,6 +1740,14 @@ incineration in China to balance disposal and energy supply. *Nature
 Communications*, *17*(1), Article 3069.
 https://doi.org/10.1038/s41467-026-69897-w
 
+Davis, S. J., Caldeira, K., & Matthews, H. D. (2010). Future CO2 emissions and
+climate change from existing energy infrastructure. *Science*, *329*(5997),
+1330-1333. https://doi.org/10.1126/science.1188566
+
+Doidge, J. C., & Harron, K. L. (2019). Reflections on modern methods: Linkage
+error bias. *International Journal of Epidemiology*, *48*(6), 2050-2060.
+https://doi.org/10.1093/ije/dyz203
+
 e-Stat. (n.d.). *Nation Survey on the State of Discharge and Treatment of
 Municipal Solid Waste* (Statistics code 00650101). Portal Site of Official
 Statistics of Japan. https://www.e-stat.go.jp/en/statistics/00650101 (accessed
@@ -1622,8 +1757,17 @@ European Commission. (2017). *The role of waste-to-energy in the circular
 economy* (COM(2017) 34 final). European Commission.
 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017DC0034
 
+Fellegi, I. P., & Sunter, A. B. (1969). A theory for record linkage. *Journal
+of the American Statistical Association*, *64*(328), 1183-1210.
+https://doi.org/10.1080/01621459.1969.10501049
+
 Firth, D. (1993). Bias reduction of maximum likelihood estimates. *Biometrika*,
 *80*(1), 27-38. https://doi.org/10.1093/biomet/80.1.27
+
+Foster, L., Haltiwanger, J. C., & Krizan, C. J. (2001). Aggregate productivity
+growth: Lessons from microeconomic evidence. In C. R. Hulten, E. R. Dean, & M.
+J. Harper (Eds.), *New developments in productivity analysis* (pp. 303-372).
+University of Chicago Press.
 
 Geels, F. W. (2004). From sectoral systems of innovation to socio-technical
 systems: Insights about dynamics and change from sociology and institutional
@@ -1649,6 +1793,12 @@ Heinze, G., & Schemper, M. (2002). A solution to the problem of separation in
 logistic regression. *Statistics in Medicine*, *21*(16), 2409-2419.
 https://doi.org/10.1002/sim.1047
 
+Japan Environmental Sanitation Center. (2014). *Kongo no gomi hatsuden no
+arikata ni tsuite* [On the future of waste power generation]. Japan
+Environmental Sanitation Center.
+https://www.jesc.or.jp/Portals/0/images/activity/pdf/gomihatsuden_houkokusyo.pdf
+(accessed 25 October 2026).
+
 Liu, B., Wang, P., Zhou, J., Guo, Y., Ma, S., Chen, W.-Q., Li, J., & Chang,
 V. W.-C. (2025). Refocusing on effectiveness over expansion in urban
 waste-energy-carbon development in China. *Nature Energy*, *10*, 215-225.
@@ -1659,14 +1809,32 @@ performances of thermal treatment systems for energy recovery from waste.
 *Waste Management*, *37*, 26-44.
 https://doi.org/10.1016/j.wasman.2014.11.010
 
-Ministry of the Environment Japan. (n.d.). *High-efficiency waste power
-generation facility development manual*. Ministry of the Environment Japan.
-https://www.env.go.jp/recycle/misc/he-wge_facil/ (accessed 17 July 2026).
+Ministry of Health and Welfare Japan. (1997). *Gomi shori no kōikika keikaku ni
+tsuite* [On wide-area planning for municipal waste processing] (Eikan No. 173).
+https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf (accessed 23
+October 2026).
 
 Ministry of the Environment Japan. (2014). *FY2014 waste-energy introduction
 and low-carbon promotion project: Application guidelines*. Ministry of the
 Environment Japan. https://www.env.go.jp/recycle/info/ondanka/kobo.html
 (accessed 17 July 2026).
+
+Ministry of the Environment Japan. (2018). *High-efficiency waste power
+generation facility development manual* (Rev. ed.). Ministry of the Environment
+Japan. https://www.env.go.jp/content/900534340.pdf (accessed 25 October 2026).
+
+Ministry of the Environment Japan. (2019). *Jizoku kanō na tekisei shori no
+kakuho ni muketa gomi shori no kōikika oyobi gomi shori shisetsu no shūyakuka
+ni tsuite* [On wide-area processing and the consolidation of waste treatment
+facilities for sustainable proper treatment] (Kanjun-Tekihatsu No. 1903293).
+https://www.env.go.jp/hourei/11/000652.html (accessed 23 October 2026).
+
+Ministry of the Environment Japan. (2024). *Chūchōki ni okeru jizoku kanō na
+tekisei shori no kakuho ni muketa gomi shori no kōikika oyobi gomi shori
+shisetsu no shūyakuka ni tsuite* [On wide-area processing and the consolidation
+of waste treatment facilities for sustainable proper treatment in the medium
+and long term] (Kanjun-Tekihatsu No. 24032923).
+https://www.env.go.jp/content/000228517.pdf (accessed 23 October 2026).
 
 Ministry of the Environment Japan. (2026). *General Waste Treatment Survey
 results: FY2024 municipal solid waste treatment survey*. Environmental

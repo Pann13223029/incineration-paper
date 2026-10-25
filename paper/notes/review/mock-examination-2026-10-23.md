@@ -39,7 +39,7 @@ bootstrap (`code/analysis/09_examiner_sensitivities.py`, results in
 
 ## Still open
 
-1. Section 5.2 (author).
+1. Section 5.2: drafted by Claude at the author's request on 25 October; author reviewing.
 2. Second-reviewer link check (people).
 3. Word/PDF wording differences. Checked 23 October: the Word file (from
    `paper.md`) and the PDF (from `paper.tex`) share every number and claim and

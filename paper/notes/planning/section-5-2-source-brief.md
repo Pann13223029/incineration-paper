@@ -185,3 +185,7 @@ the Environment Japan, 2024).
 - Word budget: the main text is now about 6,500 words by the strictest count
   (no tables, captions, equations or headings), so 5.2 at about 600 words
   brings it to about 7,100. Do not go shorter than that.
+
+## Status (25 October 2026)
+
+At the author's request, Claude drafted this text into both professor sources from the verified facts above. The author is reviewing and revising it. Check every sentence against the sources before submission, and update the AI-use declaration to say that parts of the text were drafted with AI assistance.

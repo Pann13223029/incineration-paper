@@ -1266,20 +1266,6 @@ def apply_review_fixes(text: str, fmt: str) -> str:
 
 # Responses to the October 2026 examiner review; numbers come from
 # output/examiner_sensitivities.md (code/analysis/09_examiner_sensitivities.py).
-CONSOLIDATION_MD = """Facility scale has also been an explicit policy target. In 1997 the Ministry of
-Health and Welfare asked every prefecture, mainly to cut dioxin emissions, to
-group municipalities into blocks able to run continuous incinerators of 300
-t/day or more, with 100 t/day as the minimum, and noted that continuous
-operation allows efficient power generation (Ministry of Health and Welfare
-Japan, 1997). The Ministry of the Environment renewed the policy in 2019,
-reporting that incinerators fell from 1,769 in FY1998 to 1,120 in FY2016 while
-average capacity rose from 109 to 161 t/day (Ministry of the Environment Japan,
-2019). Consolidation is therefore a rival explanation for both fleet turnover
-and the association between scale and generator entry. The thesis treats it as
-context, not as an estimated effect.
-
-"""
-
 ENTRY_COMPOSITION_MD = """Two further checks test what the scale association contains. First, keeping
 the 20 events with a negative prior-year reported age, through a missing-age
 indicator or by dropping the age term, gives odds ratios of 7.64 (95% CI
@@ -1301,7 +1287,7 @@ entries per 1,000 facility-years at 120 t/day; the mean Firth prediction of
 NEW_REFERENCES = {
     # (insert before this existing entry, markdown entry, LaTeX entry)
     "ang": (
-        "Astrup, T., M",
+        "Arai, K. (2015)",
         "Ang, B. W. (2004). Decomposition analysis for policymaking in energy: Which is\n"
         "the preferred method? *Energy Policy*, *32*(9), 1131-1139.\n"
         "https://doi.org/10.1016/S0301-4215(03)00076-4\n\n",
@@ -1309,33 +1295,14 @@ NEW_REFERENCES = {
         "the preferred method? \\textit{Energy Policy}, \\textit{32}(9), 1131--1139.\n"
         "\\url{https://doi.org/10.1016/S0301-4215(03)00076-4}\n\n",
     ),
-    "melitz_mhw": (
-        "Ministry of the Environment Japan. (n.d.)",
+    "melitz": (
+        "Ministry of Health and Welfare Japan. (1997)",
         "Melitz, M. J., & Polanec, S. (2015). Dynamic Olley-Pakes productivity\n"
         "decomposition with entry and exit. *The RAND Journal of Economics*, *46*(2),\n"
-        "362-375. https://doi.org/10.1111/1756-2171.12088\n\n"
-        "Ministry of Health and Welfare Japan. (1997). *Gomi shori no kōikika keikaku ni\n"
-        "tsuite* [On wide-area planning for municipal waste processing] (Eikan No. 173).\n"
-        "https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf\n\n",
+        "362-375. https://doi.org/10.1111/1756-2171.12088\n\n",
         "Melitz, M. J., \\& Polanec, S. (2015). Dynamic Olley-Pakes productivity\n"
         "decomposition with entry and exit. \\textit{The RAND Journal of Economics},\n"
-        "\\textit{46}(2), 362--375. \\url{https://doi.org/10.1111/1756-2171.12088}\n\n"
-        "Ministry of Health and Welfare Japan. (1997). \\textit{Gomi shori no k\\=oikika\n"
-        "keikaku ni tsuite} [On wide-area planning for municipal waste processing]\n"
-        "(Eikan No. 173). \\url{https://www.env.go.jp/recycle/waste/3r_network/7_misc/koikika.pdf}\n\n",
-    ),
-    "moe2019": (
-        "Ministry of the Environment Japan. (2026)",
-        "Ministry of the Environment Japan. (2019). *Jizoku kanō na tekisei shori no\n"
-        "kakuho ni muketa gomi shori no kōikika oyobi gomi shori shisetsu no shūyakuka\n"
-        "ni tsuite* [On wide-area processing and the consolidation of waste treatment\n"
-        "facilities] (Kanjun-Tekihatsu No. 1903293).\n"
-        "https://www.env.go.jp/hourei/11/000652.html\n\n",
-        "Ministry of the Environment Japan. (2019). \\textit{Jizoku kan\\=o na tekisei shori\n"
-        "no kakuho ni muketa gomi shori no k\\=oikika oyobi gomi shori shisetsu no\n"
-        "sh\\=uyakuka ni tsuite} [On wide-area processing and the consolidation of waste\n"
-        "treatment facilities] (Kanjun-Tekihatsu No. 1903293).\n"
-        "\\url{https://www.env.go.jp/hourei/11/000652.html}\n\n",
+        "\\textit{46}(2), 362--375. \\url{https://doi.org/10.1111/1756-2171.12088}\n\n",
     ),
     "puhr": (
         "Sakai, S., Ikematsu",
@@ -1370,9 +1337,6 @@ def swap_if(text: str, old: str, new: str) -> str:
 
 def apply_examiner_fixes(text: str, fmt: str) -> str:
     md = fmt == "md"
-
-    # Policy context the examiner found missing (Section 2.2).
-    text = insert_before(text, "Scale is important in this literature", to_format(CONSOLIDATION_MD, fmt))
 
     # Disclose where the 20 unmodeled events go (Section 3.3).
     text = swap(
@@ -1756,6 +1720,8 @@ def apply_rq2_cut(text: str, fmt: str) -> str:
         "describe the share of waste processed with electricity output.\n\n")
     cut("lineage, and large configuration changes create separate asset episodes.", "This distinction explains why",
         "lineage, and large configuration changes create separate asset episodes.\n\n")
+    text = text.replace("Infrastructure heterogeneity, transition, and persistence",
+                        "Infrastructure turnover, vintage, and persistence", 1)
     swap("how much do transition inferences depend on the continuity definition?",
          "how much does the endpoint comparison depend on the continuity definition?")
     swap("This study adds an entry risk set and uses component regressions",

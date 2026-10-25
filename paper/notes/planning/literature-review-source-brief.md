@@ -194,3 +194,7 @@ and change the in-text citation "(Ministry of the Environment Japan, n.d.)" to
 - [ ] No "RQ3", "Firth" or "odds ratio" in the new text.
 - [ ] Run `npm run thesis:build:assignment`; if it stops on a Section 2.4
       marker, ask Claude to update the cut.
+
+## Status (25 October 2026)
+
+At the author's request, Claude drafted this text into both professor sources from the verified facts above. The author is reviewing and revising it. Check every sentence against the sources before submission, and update the AI-use declaration to say that parts of the text were drafted with AI assistance.
