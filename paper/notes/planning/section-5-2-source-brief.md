@@ -17,7 +17,7 @@ shows a placeholder and prints a warning.
 
 Then rebuild: `npm run thesis:build:assignment`.
 
-Target: about 800 words in five paragraphs. Each paragraph should say what the
+Target: about 600 words in four paragraphs (A, B, C, D below). Each paragraph should say what the
 earlier study found, what this thesis found, and whether the two agree, extend,
 or qualify each other.
 
@@ -46,7 +46,7 @@ They are paraphrased, so write them in your own words and cite them.
     upgrading existing plants. That is the effectiveness problem Liu et al.
     describe, seen from Japan's side.
 
-### ¶B. Consolidation policy (RQ1 composition, RQ2 scale)
+### ¶B. Consolidation policy (RQ1 composition)
 
 These are new sources, so add them to the reference list.
 
@@ -71,30 +71,26 @@ These are new sources, so add them to the reference list.
   coordination and resident difficulties.
 - Link: your FY2005-only lineages (11.26% with installed capacity) look like the
   small plants that consolidation removed. Your FY2024-only lineages (64.54%)
-  look like the large replacements. The 300 and 100 t/day values in your
-  odds-ratio contrast are exactly the policy's thresholds.
+  look like the large replacements.
 - Caution: say "consistent with". Your panel does not record which plants were
   consolidated (see Section 5.4).
 
-### ¶C. Entry and scale (RQ2)
+### ¶C. Scale and the uncovered fifth (RQ1, optional context)
+
+The entry question (old RQ2) is cut from the thesis, so this paragraph no
+longer discusses who adds a generator. Keep it short or fold it into ¶A/¶B.
 
 - **Sasao (2018)**, already cited. Japanese incinerators. Incineration capacity
-  and 24-hour operation raise both heat and electricity output. Some sorted
-  collections and unit-based pricing also matter. Operating years lower
-  electricity but raise heat.
-  - Link: supports your scale gradient. Your contribution is that scale predicts
-    *entry*, not only output among plants that already generate.
+  and 24-hour operation raise both heat and electricity output.
+  - Link: fits RQ1's hierarchy: generation sits in the large plants, which is
+    why 41.1% of records cover 80.1% of throughput.
 - **Yoshida et al. (2018)**, already cited. A case study of a small incinerator
-  in Shirahama, Wakayama, testing technologies that need no waste-heat boiler.
-  Even small plants can generate some electricity, and methane fermentation is
-  a useful alternative. Costs and benefits are evaluated.
-  - Link: scale is a screening marker, not a rule. The 2019 and 2024 notices
-    also point small regions to methane fermentation.
-- **ANRE (2017); MOE (2014); Uno (2015)**, already cited: the FIT scheme,
-  capital subsidies, and high-efficiency technologies. Your model includes only
-  a smooth time trend and does not estimate their effects (Section 2.2).
+  in Shirahama, Wakayama: even small plants can generate some electricity, and
+  methane fermentation is an alternative.
+  - Link: the 19.9% of throughput at operating non-generators is not
+    automatically a list of projects (Section 5.3).
 
-### ¶D. Gross MWh/t and generator sizing (RQ3)
+### ¶D. Gross MWh/t and generator sizing (RQ2, formerly RQ3)
 
 - **Shino (2019)**, already cited. 22 incinerators in Tokyo's special wards,
   FY2012-2017. Generation per tonne can be measured precisely, but gross
@@ -108,7 +104,7 @@ These are new sources, so add them to the reference list.
   decomposition separates design from operation using only administrative
   fields.
 
-### ¶E. Persistence and lock-in (RQ3)
+### ¶E. Persistence and lock-in (RQ2; merge into ¶D if short of space)
 
 - **Unruh (2000); Seto et al. (2016); Geels (2004)**, already cited.
 - Your evidence: design-intensity rank persistence 0.995 and a
@@ -155,7 +151,10 @@ the Environment Japan, 2024).
 
 - [ ] Every claim about another study has a citation.
 - [ ] All three new references are in both reference lists.
-- [ ] Numbers from your own results match Sections 4.1-4.3.
+- [ ] Numbers from your own results match Sections 4.1-4.2.
+- [ ] Refer to the two questions by topic or as RQ1/RQ2 (sizing is RQ2 in the
+      thesis). Do not mention RQ3, Firth, odds ratios or entry models: the
+      thesis build stops with an error if they appear.
 - [ ] In `STRUCTURE_MD` in the build script, change "Section 5 interprets the
       findings" to "Section 5 interprets the findings in relation to prior
       research".
@@ -176,3 +175,13 @@ the Environment Japan, 2024).
 - New finding for paragraph A: the 19.50-point rise splits into 2.19 points
   from continuing lineages, 9.02 from appearing records, and 8.29 from
   disappearing records (Melitz & Polanec, 2015).
+
+## Update after the RQ2 cut (25 October 2026)
+
+- Prof. Han advised cutting the entry question. The thesis now has two RQs:
+  RQ1 coverage and fleet composition; RQ2 generator sizing (the old RQ3).
+- Ignore the paragraph-C note above about continuous operation and the odds
+  ratio; that analysis is no longer in the thesis.
+- Word budget: the main text is now about 6,500 words by the strictest count
+  (no tables, captions, equations or headings), so 5.2 at about 600 words
+  brings it to about 7,100. Do not go shorter than that.

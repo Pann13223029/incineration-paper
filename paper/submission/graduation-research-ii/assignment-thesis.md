@@ -1,40 +1,35 @@
 ---
-title: "Three Margins of Electricity Recovery"
-subtitle: "Coverage, Reported Entry, and Generator Sizing in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
+title: "Coverage and Generator Sizing"
+subtitle: "Electricity Recovery in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
 author:
   - Pann Phetra
   - "Student ID: 13223029"
   - "Supervisor: Prof. Han Ji"
   - College of Sustainability and Tourism
   - Ritsumeikan Asia Pacific University
-date: "23 October 2026"
+date: "25 October 2026"
 ---
 
 # Abstract
 
 Facility counts can misdiagnose electricity recovery when they collapse fleet
-coverage, entry, and engineering performance into one statistic. This thesis
+coverage and engineering performance into one statistic. This thesis
 deterministically links 23,593 Japanese municipal-incinerator records from
 fiscal year (FY) 2005 to FY2024 into 1,690 stable administrative lineages. In
 FY2024, 41.1% of records reported installed electrical capacity, yet
 positive-output facilities handled 80.1% of recorded waste throughput and
 installed-capacity facilities represented 70.5% of processing design capacity.
 The all-record installed-capacity share rose by 19.5 percentage points from
-FY2005 but by only 2.2 points among 732 lineages observed at both endpoints;
-appearing and disappearing records account for the rest. First reported
-capacity entry was rare: the primary bias-reduced (Firth) discrete-time model
-contained 35 events. Standardized annual entry risk rose from 0.68 to 3.29 per
-1,000 facility-years between 24 and 120 tonnes per day of processing capacity.
-The scale association survived continuity, functional-form, geographic, and
-event-influence checks, but roughly halved when continuous operation was held
-fixed. Among 6,511 engineering-valid generator-years, adjusted installed
-capacity was 79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s
-start-year cohorts than in the 2010-or-later cohort, while annual
-capacity-factor proxies were not uniformly lower; these cohort gaps combine
-design vintage, ageing, and survival. Installed sizing was the largest
-accounting component of each older cohort's gap in gross generation per tonne.
-The contribution is a three-margin national diagnosis; it does not identify
-physical projects or causal effects.
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints; an
+exact decomposition attributes the rest to appearing and disappearing records.
+Among 6,511 engineering-valid generator-years, adjusted installed capacity was
+79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s start-year cohorts
+than in the 2010-or-later cohort, while annual capacity-factor proxies were not
+uniformly lower; these cohort gaps combine design vintage, ageing, and survival.
+Installed sizing was the largest accounting component of each older cohort's
+gap in gross generation per tonne. The contribution is a two-margin national
+diagnosis of coverage and generator sizing; it does not identify physical
+projects or causal effects.
 
 **Keywords:** municipal solid waste, incineration, waste-to-energy, Japan,
 generator sizing, capacity factor
@@ -66,13 +61,11 @@ equipment appears across records, not how much waste passes through generating
 facilities or where processing capacity is located. Those are distinct coverage
 questions.
 
-A second problem arises in facility histories. First reporting of installed
-capacity is uncommon and can occur within an administratively continuous
-facility, with a reported asset reset, or in a forward-dated record. These cases
-do not have one verified physical meaning. The workbooks also lack a reliable
+A second problem arises in facility histories. The workbooks lack a reliable
 identifier over the full period: codes are absent in FY2010-FY2012 and fully
-change between FY2019 and FY2020. Treating them as persistent keys would break
-histories and create false events.
+change between FY2019 and FY2020. Treating them as persistent keys would make
+continuing facilities look new and distort any comparison of the same
+facilities over time.
 
 A third problem concerns gross electricity divided by throughput. This gross
 megawatt-hours-per-tonne (MWh/t) ratio combines generator size relative to
@@ -80,19 +73,18 @@ processing capacity, annual use of
 installed electrical capacity, and waste loading. Treating it as an independent
 operating measure can make a design-cohort difference look operational.
 
-This thesis addresses the three problems in one national facility-level study.
-It reconstructs stable administrative lineages before creating lags, separates
-facility participation from waste-volume and design-capacity coverage, uses a
-bias-reduced event-history model for sparse first-entry events, and decomposes
-gross generation intensity into observable engineering components. The aim is
-descriptive and diagnostic. Its primary contribution is a three-margin
-diagnosis: coverage separates equipment counts from covered activity,
-transition estimates first reported entry among observed non-generators, and
-components separate installed generator design from annual use.
+This thesis addresses these problems in one national facility-level study.
+It reconstructs stable administrative lineages before comparing facilities
+over time, separates facility participation from waste-volume and
+design-capacity coverage, and decomposes gross generation intensity into
+observable engineering components. The aim is descriptive and diagnostic. Its
+primary contribution is a two-margin diagnosis: coverage separates equipment
+counts from covered activity, and components separate installed generator
+design from annual use.
 
 ## 1.1 Research questions
 
-The three research questions (RQs) are:
+The two research questions (RQs) are:
 
 > **RQ1: Coverage and fleet composition.** How did the share of facility
 > records reporting installed electrical-generation capacity evolve from
@@ -102,43 +94,38 @@ The three research questions (RQs) are:
 > facilities? How much of the endpoint change remains among administrative
 > lineages observed in both endpoint years?
 
-> **RQ2: First reported installed-capacity entry.** Among stable administrative
-> lineages first observed without installed electrical-generation capacity,
-> which prior-year age and waste-processing-scale profiles are associated with
-> first reporting positive capacity, and does the evidence change after the
-> risk set is restricted to lineages with positive prior-year waste throughput?
-
-> **RQ3: Installed design and annual use.** Among engineering-valid
+> **RQ2: Installed design and annual use.** Among engineering-valid
 > operating-generator years, how do raw installed electrical capacity and annual
 > electrical capacity factor differ across reported facility start-year cohorts
 > after observed controls? Under a common control design, what are the relative
 > accounting components of cohort differences in gross MWh/t?
 
 The sequence matters. RQ1 establishes the denominator problem at fleet level.
-RQ2 then asks which observed non-generating lineages enter the installed-capacity
-state. RQ3 begins only after positive throughput and gross output are observed,
-and asks what produces differences within the generating segment. Figure 1
+RQ2 begins only after positive throughput and gross output are observed, and
+asks what produces differences within the generating segment. Figure 1
 shows the annual count, throughput, and design-capacity coverage measures that
 anchor this sequence.
+
+First reported generation at an existing facility is not modeled. It occurred
+only 55 times among lineages observed without generation over twenty years,
+and the endpoint comparison in Section 4.1 shows that such within-lineage
+conversion added little to the national rise; it is left for future work.
 
 ![Figure 1. Annual electricity-recovery coverage among retained Japanese municipal-incinerator records, FY2005-FY2024. "Facilities" is the share of records reporting positive installed electrical capacity; "Throughput" is the share of annual waste processed at records reporting positive electricity output; and "Capacity" is the share of total waste-processing design capacity at records reporting positive installed electrical capacity. These three denominators answer different questions and are not interchangeable.](../../figures/figure1_two_part_framework.png)
 
 ## 1.2 Thesis objectives and significance
 
-The thesis has four linked objectives. First, it establishes a reproducible
-longitudinal facility record before calculating transitions. This is necessary
-because the official identifiers do not provide an uninterrupted key over the
-study period. Second, it compares three fleet-coverage denominators rather than
-allowing the facility count to stand for the whole system. Third, it estimates
-first reported installed-capacity entry only within an explicit population at
-risk and uses a sparse-event estimator suited to the small number of observed
-entries. Fourth, it decomposes gross generation per tonne into generator design
-intensity, electrical capacity factor, and waste-processing utilization. The
-objectives therefore progress from data identity, to fleet description, to
-transition, and finally to conditional engineering structure.
+The thesis has three linked objectives. First, it establishes a reproducible
+longitudinal facility record before comparing facilities over time. This is
+necessary because the official identifiers do not provide an uninterrupted key
+over the study period. Second, it compares three fleet-coverage denominators
+rather than allowing the facility count to stand for the whole system. Third,
+it decomposes gross generation per tonne into generator design intensity,
+electrical capacity factor, and waste-processing utilization. The objectives
+therefore progress from data identity, to fleet description, and finally to
+conditional engineering structure.
 
-The significance is threefold. Academically, the thesis shows how coverage,
-entry, and generator performance can be studied together without collapsing
+The significance is threefold. Academically, the thesis shows how coverage and generator performance can be studied together without collapsing
 their different denominators and comparison populations, and why identity
 reconstruction is part of the research design. Practically, it tells national
 and municipal decision-makers whether low participation by count also means low
@@ -151,11 +138,10 @@ research on waste-to-energy within the waste hierarchy, Japan's municipal
 context, the measurement of energy-recovery performance, and infrastructure
 persistence, and identifies the research gap. Section 3 describes the data, the
 reconstruction of facility lineages, and the methods used for each research
-question. Section 4 reports the results for RQ1 to RQ3 in turn. Section 5
+question. Section 4 reports the results for RQ1 and RQ2 in turn. Section 5
 interprets the findings and discusses their implications and limitations.
-Section 6 concludes. Appendix A presents an exploratory post-entry comparison,
-Appendix B gives the formal model definitions and coefficient tables, and
-Appendix C documents the lineage algorithm, engineering bounds, and additional
+Section 6 concludes. Appendix A gives the formal model definitions and coefficient tables, and
+Appendix B documents the lineage algorithm, engineering bounds, and additional
 component diagnostics.
 
 # 2. Literature Review
@@ -225,8 +211,7 @@ These milestones make calendar time substantively relevant, but they do not
 create a causal research design in this thesis. The annual workbooks do not
 identify whether a facility received a subsidy, obtained FIT accreditation,
 changed its electricity contract, or invested because of the post-2011 energy
-shock. The entry model therefore includes a smooth calendar term to absorb broad
-time ordering; it does not treat FY2011 or FY2012 as an exogenous breakpoint or
+shock. The analysis therefore does not treat FY2011 or FY2012 as an exogenous breakpoint or
 estimate a Fukushima or FIT effect.
 
 Facility scale has also been an explicit policy target. In 1997 the Ministry of
@@ -237,8 +222,7 @@ operation allows efficient power generation (Ministry of Health and Welfare
 Japan, 1997). The Ministry of the Environment renewed the policy in 2019,
 reporting that incinerators fell from 1,769 in FY1998 to 1,120 in FY2016 while
 average capacity rose from 109 to 161 t/day (Ministry of the Environment Japan,
-2019). Consolidation is therefore a rival explanation for both fleet turnover
-and the association between scale and generator entry. The thesis treats it as
+2019). Consolidation is therefore a likely contributor to the fleet turnover examined in RQ1. The thesis treats it as
 context, not as an estimated effect.
 
 Scale is important in this literature, but it is not a complete decision rule.
@@ -252,7 +236,8 @@ operating costs, grid connection, heat demand, and regional coordination.
 
 The national administrative panel used here does not consistently observe those
 project-level factors. It can show which reported facility profiles are
-associated with observed entry, but it cannot identify why a municipality made
+covered by generation and how generator design differs across cohorts, but it
+cannot identify why a municipality made
 a particular investment.
 
 ## 2.3 Measuring coverage, performance, and efficiency
@@ -283,14 +268,13 @@ denominator for every purpose. Used together, however, they reveal whether
 generation is diffuse across facilities or concentrated where most waste is
 processed and capacity is installed.
 
-The present design consequently separates three estimands. Fleet coverage is an
+The present design consequently separates two estimands. Fleet coverage is an
 annual ratio whose denominator is facilities, tonnes, or waste-processing design
-capacity. Entry is a discrete-time conditional probability among lineages
-observed at risk. Generator-component estimates are conditional associations
-among positive-throughput, positive-output generator-years that pass stated
-engineering checks. A coefficient from the generator frame cannot explain why a
-non-generator enters, and a facility participation rate cannot describe the
-share of waste processed with electricity output.
+capacity. Generator-component estimates are conditional associations among
+positive-throughput, positive-output generator-years that pass stated
+engineering checks. A coefficient from the generator frame cannot explain why
+a facility lacks a generator, and a facility participation rate cannot
+describe the share of waste processed with electricity output.
 
 This separation permits a low count share and high throughput share to be true
 simultaneously. It also permits newer cohorts to report higher gross MWh/t
@@ -316,18 +300,14 @@ costs, procurement contracts, or political opposition. They also do not show
 whether first reported generation was installed through an in-place retrofit, a
 furnace replacement, a wider site redevelopment, or correction of a previous
 record. Accordingly, the longitudinal unit is called a stable administrative
-lineage, and large configuration changes create separate asset episodes. A
-first-entry event means the first observed transition from no reported
-generation to reported generation under a stated continuity rule; it is not
-automatically labeled a retrofit.
+lineage, and large configuration changes create separate asset episodes.
 
 This distinction explains why identity reconstruction is substantive. If a
 national recoding is mistaken for facility replacement, apparent entry and exit
 events will be manufactured by the database. If all records sharing a site name
 are forced into one permanent asset, genuine replacement may be hidden. The
 lineage and episode sensitivity analyses translate the general infrastructure
-literature into a testable question: how much do transition inferences depend on
-the continuity definition?
+literature into a testable question: how much does the endpoint comparison depend on the continuity definition?
 
 ## 2.5 Methodological comparators and adaptation
 
@@ -343,18 +323,17 @@ important observable. This thesis retains that observable but treats it as an
 accounting intensity requiring decomposition.
 
 Chen et al. (2012) and Yeh (2020) motivate separating activities within
-operating plants. This study adds an entry risk set and uses component
-regressions because the available fields do not support a comparable network or
+operating plants. This study uses component regressions because the available fields do not support a comparable network or
 revenue frontier across all years. Table 1 summarizes how each comparator is adapted.
 
 **Table 1. Comparator gap matrix and transparent method adaptation**
 
 | Comparator | Unit and time structure | Primary outcome | Longitudinal identity treatment | Gap retained for this thesis |
 |:--|:--|:--|:--|:--|
-| Cui et al. (2026) | 975 Chinese plants and 2,151 incinerators, centered on 2023 operations with scenarios to 2035 | Energy-efficiency hierarchy and optimization | Plant/line operational database; first-entry histories are not the target | Test where hierarchy appears in Japan without importing an optimization frontier |
+| Cui et al. (2026) | 975 Chinese plants and 2,151 incinerators, centered on 2023 operations with scenarios to 2035 | Energy-efficiency hierarchy and optimization | Plant/line operational database; facility histories are not the target | Test where hierarchy appears in Japan without importing an optimization frontier |
 | Liu et al. (2025) | Chinese urban waste-energy-carbon systems | Effectiveness relative to continued capacity expansion | City-system development, not administrative facility linkage | Distinguish equipment diffusion from covered waste activity |
 | Han et al. (2025) | Chinese incineration configurations and recovery outcomes | Pollutant control and resource recovery | Configuration comparison, not national lineage reconstruction | Keep electricity results separate from unobserved pollutant and lifecycle outcomes |
-| Sasao (2018) | Repeated Japanese incinerator observations | Policy, technology, heat, and electricity associations | Facility repetition is used, but coding-regime breaks and first entry are not the estimand | Reconstruct transparent administrative lineages and define an explicit non-generator risk set |
+| Sasao (2018) | Repeated Japanese incinerator observations | Policy, technology, heat, and electricity associations | Facility repetition is used, but coding-regime breaks are not addressed | Reconstruct transparent administrative lineages and follow them across coding breaks |
 | Shino (2019) | 22 Tokyo incinerators, FY2012-FY2017 | Generation relative to waste input and combustion conditions | Operating-plant comparison rather than national transitions | Decompose gross MWh/t instead of treating it as one independent score |
 | Chen et al. (2012); Yeh (2020) | Operating incineration plants | Multi-activity technical or revenue performance | Persistent plant heterogeneity is modeled within performance samples | Use observable components because consistent cost and frontier inputs are unavailable |
 
@@ -383,20 +362,17 @@ participation rate remains below one half even though positive-output facilities
 process most recorded waste. The much smaller increase among endpoint-common
 lineages is consistent with a substantial contribution from changing observed
 fleet composition rather than widespread within-lineage conversion.
-Second, first reported entry is not evenly spread
-across non-generators; it is scale-associated even after sparse-event,
-continuity, functional-form, reporting-state, geographic, and event-influence
-checks. Third, the apparent start-cohort hierarchy in gross MWh/t is expressed
+Second, the apparent start-cohort hierarchy in gross MWh/t is expressed
 in a pattern consistent with a substantial installed-sizing contribution rather
-than uniformly better annual use. These three reinterpretations change what the
+than uniformly better annual use. These two reinterpretations change what the
 familiar national statistics mean.
 
 Within the literature reviewed for this thesis, the integration claim is
 that these reinterpretations have not been connected for Japan over
 FY2005-FY2024 using deterministically reconstructed lineages across coding breaks, denominator-matched
-coverage, an explicit first-entry risk set, and an exact engineering identity.
+coverage, and an exact engineering identity.
 This is not a systematic-review claim and does not assert that record linkage,
-coverage ratios, Firth regression, or component identities are individually new.
+coverage ratios, or component identities are individually new.
 Sasao (2018), Shino (2019), and the recent methodological comparators establish
 the foundations; the contribution is the resulting diagnosis under one traceable set
 of estimands.
@@ -415,7 +391,7 @@ facility and municipality information, reported start year, waste-processing
 design capacity, annual throughput, furnace and facility attributes, installed
 electrical capacity, and gross electricity generated.
 
-Appendix C.4 records each workbook's hash, header row, and field mapping. Sold-electricity and sales-revenue fields are missing for FY2005-FY2017, one reason the outcome is gross generation rather than net export or revenue.
+Appendix B.4 records each workbook's hash, header row, and field mapping. Sold-electricity and sales-revenue fields are missing for FY2005-FY2017, one reason the outcome is gross generation rather than net export or revenue.
 
 Parsing yields 23,599 raw rows. Six rows are exact duplicates of another source
 record and are collapsed before identity resolution, leaving 23,593 unique
@@ -446,48 +422,23 @@ code, resolves adjacent years before short gaps, and assigns links one-to-one.
 Large reported configuration changes within a lineage start a new asset
 episode. The result contains 1,690 stable administrative lineages and 1,767
 asset episodes. Sixteen accepted links, spanning 14 lineages, have a low
-matching margin but strong evidence; the entry and component analyses
-therefore include identity-certain sensitivities that exclude all 14 lineages.
-Appendix C gives the full algorithm, match-audit counts, executable tests, and
+matching margin but strong evidence; the component analyses therefore include identity-certain sensitivities that exclude all 14 lineages.
+Appendix B gives the full algorithm, match-audit counts, executable tests, and
 the blinded clerical-review packet, whose independent completion remains
 outstanding.
 
 ## 3.3 Analytical frames and estimands
 
-The three RQs use related but non-identical samples. Table 2 prevents their
-denominators from being blended. Figure 2 shows how the entry-model sample is built.
+The two RQs use related but non-identical samples. Table 2 prevents their
+denominators from being blended.
 
 **Table 2. Analytical frames after identity and data-quality checks**
 
-| Frame | Facility-year rows | Stable lineages | Events | Estimand |
-|:--|--:|--:|--:|:--|
-| Full administrative panel | 23,593 | 1,690 | Not applicable | Annual facility, throughput, and design-capacity coverage |
-| Descriptive non-generator risk set | 16,519 | 1,223 | 55 | Observed first installed-capacity entries during follow-up |
-| Broad exact-year complete-covariate entry model | 15,154 | 1,137 | 35 | Conditional annual administrative-lineage entry odds using prior-year covariates |
-| Exact-year model after prior operation | 13,072 | 1,019 | 33 | Nested sensitivity requiring positive prior-year throughput |
-| Same-asset-episode continuity sensitivity | 15,095 | 1,135 | 24 | Entry odds after excluding transitions that cross an inferred asset-episode boundary |
-| Identity-certain-lineage sensitivity | 15,107 | 1,130 | 35 | Broad model after excluding every lineage containing an accepted uncertain identity link |
-| Two-prior-year reporting-state sensitivity | 14,000 | 1,110 | 30 | Entry odds after requiring two observed prior years with neither positive reported capacity nor positive output |
-| Positive-throughput, positive-output generators | 6,660 | 504 | Not applicable | Descriptive operating-generator frame |
-| Engineering-valid component model | 6,511 | 493 | Not applicable | Conditional generator-component associations |
-
-![Figure 2. Entry-model sample construction. The reconstructed panel contains 23,593 facility-years from 1,690 administrative lineages. Restricting attention to lineages first observed without positive installed capacity produces 16,519 risk rows and 55 observed entries; exact annual lags and complete prior covariates define the 15,154-row, 35-event primary model. The prior-operation sensitivity further requires positive prior-year throughput. The 467 lineages already installed at first observation are left-censored, not non-adopters.](../../figures/figure_entry_sample_flow.png)
-
-The entry sample excludes 467 lineages already reporting positive installed
-capacity in their first observed year because their entry time is left-censored.
-A remaining lineage contributes annual risk rows until its first positive
-capacity observation or its last observed non-generating year. The first
-observed risk row is dropped from modeling because a lagged predictor is not
-available. The complete-covariate frame further drops 120 rows with missing
-lagged age or processing capacity, and 22 non-adjacent rows are excluded from
-the exact-year model; none of those 22 rows contains an event. The 120 dropped rows hold 20 of the 55 descriptive events, all with a negative prior-year reported age, so the primary model describes entry among lineages with a valid prior-year age; Section 4.2 reports models that keep these events.
-
-The 55 descriptive events, the 35 complete-covariate events, and the pathway
-categories answer different bookkeeping questions. Coincidentally, the pathway
-audit also identifies 35 continuity-lineage events. That count should not be
-conflated with the 35 events in the exact-year regression sample. The former is
-a pathway classification among observed entries; the latter is a covariate
-completeness restriction.
+| Frame | Facility-year rows | Stable lineages | Estimand |
+|:--|--:|--:|:--|
+| Full administrative panel | 23,593 | 1,690 | Annual facility, throughput, and design-capacity coverage |
+| Positive-throughput, positive-output generators | 6,660 | 504 | Descriptive operating-generator frame |
+| Engineering-valid component model | 6,511 | 493 | Conditional generator-component associations |
 
 ## 3.4 RQ1: coverage definitions and fleet composition
 
@@ -514,115 +465,11 @@ describe changes in observed fleet composition, but administrative appearance
 or disappearance is not treated as verified physical opening or closure. An
 exact decomposition (Melitz & Polanec, 2015) splits the all-record change into
 continuing, appearing, and disappearing records. The
-formal definitions and accounting expressions are consolidated in Appendix B.
+formal definitions and accounting expressions are consolidated in Appendix A.
 
-## 3.5 RQ2: sparse first-entry model
+## 3.5 RQ2: engineering decomposition and component models
 
-### 3.5.1 Event and population at risk
-
-In plain terms, each eligible non-generator lineage contributes one row for
-each year in which it remains observed and has not previously reported positive
-installed capacity. The outcome records whether that lineage first reports
-positive capacity in the current year. This structure compares entry profiles
-among lineages that could still experience a first observed entry; it does not
-compare all facilities indiscriminately.
-
-The event is the first observed year with positive installed electrical capacity
-after a lineage has been observed without it. It is an administrative state
-transition. It does not uniquely identify first physical operation, equipment
-installation, or a particular construction history.
-
-Operationally, positive installed capacity means that the workbook reports a
-non-missing value greater than zero. A blank or zero field is therefore coded as
-*no reported positive capacity*, not as verified physical absence. This
-distinction matters because 49 panel rows across six administrative lineages
-report positive gross output while installed capacity is blank or zero. None of
-the 35 exact modeled events reports positive output in its immediately prior
-year, and 32 report positive output in the event year. A stricter reporting-state
-sensitivity requires two consecutive observed prior years with neither positive
-reported capacity nor positive output; it retains 14,000 risk rows, 1,110
-lineages, and 30 events.
-
-### 3.5.2 Primary model, estimator, and uncertainty
-
-The model asks a narrow question: among lineages still at risk, how do the odds
-of first reported entry vary with prior-year age and processing scale after
-accounting for calendar time and elapsed observed time at risk?
-
-Discrete-time event-history analysis represents each at-risk lineage-year as a
-binary outcome (Allison, 1982; Beck et al., 1998). For lineage $i$ in year
-$t$, let $H_{it}=1$ indicate that the lineage remains in the first-entry risk
-set at the start of the year because no earlier observed year reported positive
-installed capacity. The primary model is
-
-\[
-\begin{aligned}
-\operatorname{logit}\{\Pr(Y_{it}=1\mid H_{it}=1)\}
-&=\alpha + \beta_A\frac{A_{i,t-1}}{10}
-+\beta_C\log\left(1+\frac{C_{i,t-1}}{100}\right) \\
-&\quad+\beta_T\frac{t-2014.5}{5}
-+\beta_R\log(1+R_{it}),
-\end{aligned}
-\]
-
-where $Y_{it}=1$ denotes first reported positive installed capacity, $A$ is
-prior-year reported facility age, $C$ is prior-year processing design capacity,
-and $R$ is elapsed observed time at risk. Processing capacity is measured in
-tonnes per day (t/day). Age is
-scaled per ten years and calendar time per five years. Including the intercept,
-the specification has five parameters for 35 broad-frame events. The five-parameter specification was selected to remain proportionate to the 35 available events. An expanded 11-parameter model is retained as a sensitivity rather than treated as the primary model. Technology and geography are not added because 35 events cannot
-support a larger adjustment set reliably. Their omission is a limitation:
-processing scale can absorb unobserved technology, regional, financial, or
-municipal differences. Leave-one-prefecture fits below assess concentration and
-influence only; they are not geographic-confounding control.
-
-With only 35 modeled events, ordinary maximum-likelihood logistic regression can be biased or produce unstable estimates when predictors nearly separate events from non-events. Firth logistic regression is therefore used because it reduces small-sample bias and retains finite estimates under separation (Firth, 1993; Heinze & Schemper, 2002). Uncertainty is evaluated with 1,999 cluster-bootstrap replications that resample complete administrative lineages, preserving repeated observations from the same lineage. The penalized likelihood is shown in Appendix B.
-
-Four frames are fitted. The broad exact-year frame includes every complete
-at-risk row whose lag belongs to the same stable administrative lineage; it can
-cross an inferred asset-episode boundary because its estimand is first
-administrative-lineage entry. The prior-operation frame is a nested sensitivity
-that additionally requires positive prior-year throughput. It is not an
-independent comparison group, so differences between it and the broad frame are
-not treated as an equality or equivalence test. A same-asset-episode continuity
-sensitivity excludes the 59 exact-year rows that cross an inferred episode
-boundary, including 11 events. An identity-certain sensitivity excludes every
-lineage containing any of the 16 accepted uncertain links. These two additional
-frames show whether inference depends on the continuity and linkage rules.
-
-### 3.5.3 Translating the scale association
-
-Odds ratios show relative differences but can obscure how rare entry remains.
-The thesis therefore reports both the predefined 300-versus-100 t/day
-odds ratio and standardized annual risks at scale values with substantially
-greater empirical support.
-
-The 300-versus-100 t/day odds ratio is calculated from the fitted processing-scale coefficient. To show that entry remains uncommon in absolute terms, fitted annual probabilities are also averaged over the observed distributions of age, calendar year, and elapsed risk. This standardization changes only the capacity value while retaining the other observed predictors. Appendix B gives the formulas.
-
-The 300-versus-100 contrast is retained as an upper-tail sensitivity comparison, and its limited empirical support is made explicit. In the broad risk
-frame, 24, 60, and 120 t/day are the 25th percentile, median, and 75th
-percentile; 300 t/day is approximately the 99th empirical percentile. Only 315
-of 15,154 risk rows and four of 35 events occur at or above 300 t/day. The
-analysis therefore also standardizes annual risk at 24, 60, and 120 t/day so
-that readers can see the fitted gradient in denser regions of the data.
-
-### 3.5.4 Sensitivity and design diagnostics
-
-The broad exact-year frame is primary. The prior-operation,
-same-asset-episode, and identity-certain frames, the expanded 11-parameter Firth
-model, and conventional logit and complementary log-log fits are sensitivities.
-Three further diagnostics keep the five-parameter structure: the capacity term
-is replaced by $\log(1+C)$ or linear $C/100$; the model is refitted after
-omitting each of the 21 prefectures containing an event; and it is fitted to
-the two-prior-year reporting-state frame. These use model-based intervals and
-do not replace the bootstrap interval for the primary model. A design audit
-also reports predictor correlations and variance inflation factors (VIFs),
-because calendar time and elapsed risk tend to rise together. Table 4 lists
-every check and its purpose.
-
-## 3.6 RQ3: engineering decomposition and component models
-
-### 3.6.1 Quantities and analysis sample
+### 3.5.1 Quantities and analysis sample
 
 This section proceeds in two steps. First, it models installed generator size
 and annual use as separate outcomes. Second, it uses an exact accounting
@@ -686,9 +533,9 @@ Heating value between 3 and 25 megajoules per kilogram (MJ/kg) is audited as a
 plausibility field but is not an inclusion condition for the primary component
 models; 102 otherwise valid rows lack it.
 
-Appendix C explains these plausibility bounds and their conservative and broad alternatives.
+Appendix B explains these plausibility bounds and their conservative and broad alternatives.
 
-### 3.6.2 Primary component models
+### 3.5.2 Primary component models
 
 The first pair of models asks whether reported start-year cohorts differ in raw
 installed generator size and annual electrical-capacity use after comparing
@@ -696,16 +543,16 @@ records with the same observed scale, technology, furnace count, and fiscal
 year. Keeping these outcomes separate prevents gross MWh/t from acting as an
 ambiguous stand-alone performance score.
 
-Two pooled ordinary-least-squares models are estimated with standard errors clustered by administrative lineage (Wooldridge, 2010). The first models reported installed electrical capacity after adjustment for processing scale, start-year cohort, furnace count, technology groups, and fiscal year. The second models annual electrical capacity factor with the same adjustment set plus waste-processing utilization. The 2010-or-later start-year cohort is the reference group. Reported facility start year is an administrative cohort marker, not a verified generator-installation date. A separate gross-output model relates reported generation to annual throughput and installed capacity under the same cohort, technology, furnace-count, and year adjustments. Appendix B gives the full specifications.
+Two pooled ordinary-least-squares models are estimated with standard errors clustered by administrative lineage (Wooldridge, 2010). The first models reported installed electrical capacity after adjustment for processing scale, start-year cohort, furnace count, technology groups, and fiscal year. The second models annual electrical capacity factor with the same adjustment set plus waste-processing utilization. The 2010-or-later start-year cohort is the reference group. Reported facility start year is an administrative cohort marker, not a verified generator-installation date. A separate gross-output model relates reported generation to annual throughput and installed capacity under the same cohort, technology, furnace-count, and year adjustments. Appendix A gives the full specifications.
 
-### 3.6.3 Common-control accounting decomposition
+### 3.5.3 Common-control accounting decomposition
 
 This second step is an accounting reconciliation rather than another
 performance test. By applying exactly the same rows and controls to every
 component, it allocates each adjusted gross-intensity contrast among installed
 sizing, annual electrical-capacity use, and waste loading.
 
-Four additional regressions use exactly the same rows and control variables for generator design intensity, capacity factor, waste utilization, and gross generation intensity. Because the four outcomes are algebraically connected, each adjusted gross-intensity cohort gap equals the generator-design component plus the capacity-factor component minus the waste-utilization component. Appendix B reports the formal regression system.
+Four additional regressions use exactly the same rows and control variables for generator design intensity, capacity factor, waste utilization, and gross generation intensity. Because the four outcomes are algebraically connected, each adjusted gross-intensity cohort gap equals the generator-design component plus the capacity-factor component minus the waste-utilization component. Appendix A reports the formal regression system.
 
 This common-control identity decomposition is an accounting reconciliation of
 the relative log-scale components of generator sizing, annual electrical-capacity use, and waste loading. Because the equality is guaranteed by the
@@ -718,20 +565,14 @@ into the component sum. A sensitivity excludes the 14 lineages whose reported
 facility start-year cohort changes during follow-up, leaving 6,291 rows across 479
 lineages.
 
-### 3.6.4 Diagnostics, robustness, and exploratory extension
+### 3.5.4 Diagnostics and robustness
 
-Appendix C reports checks of whether the component interpretation survives alternative
-samples, bounds, time periods, and within-episode comparisons. The final
-pathway comparison remains exploratory because observed administrative labels
-cannot identify physical project mechanisms.
-
-Appendix A describes an exploratory comparison of entry pathways.
+Appendix B reports checks of whether the component interpretation survives alternative
+samples, bounds, time periods, and within-episode comparisons. 
 
 # 4. Results
 
-The results follow the three analytical populations defined in Table 2. In this
-section, *entry* always means first reported positive installed capacity within
-an observed administrative lineage, and gross MWh/t remains a composite gross-output ratio rather than an independent efficiency measure.
+The results follow the analytical frames defined in Table 2. Gross MWh/t remains a composite gross-output ratio rather than an independent efficiency measure.
 
 ## 4.1 RQ1: facility counts understate waste-volume coverage
 
@@ -800,100 +641,7 @@ or should all be equipped, and it does not measure internal electricity use, net
 export, heat recovery, or project cost. Matching the facility denominator to
 observed activity narrows the count-volume contrast but does not remove it.
 
-## 4.2 RQ2: entry is rare and associated with processing scale
-
-The descriptive risk set contains 55 first reported installed-capacity entries.
-The pathway audit classifies 35 as continuity-lineage entries, 11 as
-rebuild/replacement-like, and nine as forward-dated or placeholder entries. The
-35 exact-year modeled events have a different composition: 24 are
-continuity-lineage entries and 11 are rebuild/replacement-like; none is
-forward-dated. In the bridge to reported output, 47 of the 55 descriptive events
-show positive gross generation in the event year and 51 do so by the following
-observed fiscal year. Installed capacity and positive annual output are closely
-related but not identical states.
-
-Only 35 events remain after requiring an exact one-year lag and complete prior
-age and capacity; 33 remain after requiring positive prior-year throughput.
-
-Observed rates already show strong scale ordering. Entry occurs in 1 of 3,854
-risk rows in the smallest processing-capacity quartile (0.026%), 2 of 4,175 in
-the second quartile (0.048%), 9 of 3,702 in the third (0.243%), and 23 of 3,423
-in the largest (0.672%). Because risk duration, calendar period, and age differ
-across these groups, the adjusted model is needed before interpreting the
-gradient.
-
-The most defensible translation begins where observations are dense. At the
-risk-frame 25th percentile, median, and 75th percentile of 24, 60, and 120
-t/day, standardized annual predictions are 0.68 (95% confidence interval [CI]
-0.35-1.08), 1.37
-(0.84-1.97), and 3.29 (2.28-4.57) entries per 1,000 facility-years. The 100
-t/day comparison level gives 2.53 (1.73-3.52). Entry is uncommon
-throughout this well-supported range, but the fitted absolute risk rises with
-processing scale.
-
-The primary five-parameter broad Firth model gives a coefficient of 2.749 on
-$\log(1+C/100)$. Its retained 300-versus-100 t/day contrast has an odds ratio of
-6.72 with a 1,999-lineage-bootstrap 95% confidence interval (CI) of 4.31 to
-12.46. The standardized predictions are 2.53 and 16.66 entries per 1,000
-facility-years, a difference of 14.13 (7.38-26.77). The 300 t/day value is an
-upper-tail prediction at the 98.98th empirical percentile: only 315 rows (2.08%)
-and 4 modeled events occur at or above it. It is therefore retained as a
-predefined upper-tail sensitivity contrast, not treated as the only or most
-representative translation of the model. Figure 3 makes that support difference
-visible.
-
-The broad continuous-age coefficient is -0.327 per ten years (bootstrap CI
--0.774 to 0.070); the prior-operation and identity-certain intervals also span
-zero. The same-episode estimate is more negative (-0.751; CI -1.364 to -0.206)
-but relies on only 24 events. This contrast makes age a continuity-sensitive
-association, not a general equipment-age response. The expanded 11-parameter
-model reaches the same caution: its broad, prior-operation, and
-identity-certain joint age tests are not significant, while the same-episode
-result changes with covariance choice.
-
-Table 4 shows that no single check reverses the scale ordering. Deleting or
-reclassifying each event or event lineage leaves the odds ratio between 6.12 and
-7.30; alternative capacity forms give 4.22-5.01; leave-one-prefecture fits give
-6.14-7.18; and the stricter reporting-state frame gives 6.21. Calendar time and
-logged elapsed risk are correlated at 0.909 (VIFs 5.76 and 6.15), so those
-temporal terms are not interpreted separately, but the processing-scale VIF is
-only 1.10 and its correlations with the time terms are 0.013 and 0.039.
-
-Two further checks test what the scale association contains. First, keeping
-the 20 events with a negative prior-year reported age, through a missing-age
-indicator or by dropping the age term, gives odds ratios of 7.64 (95% CI
-5.46-14.13) and 6.70 (4.87-11.38) across all 55 events. Second, prior-year
-continuous operation precedes 31 of the 35 modeled events; adding it lowers
-the scale odds ratio to 3.85 (1.89-8.76), while continuously operated plants
-have about four times the entry odds (3.94; 1.43-17.98). Processing scale and
-continuous operation are therefore bundled, as the 1997 consolidation policy
-intended: the scale association remains positive but roughly halves once
-operating mode is held fixed. These checks use 499 whole-lineage bootstrap
-replications. Across all specifications the 300-versus-100 t/day odds ratio
-ranges from 3.85 to 7.64. Intercept-corrected Firth predictions (Puhr et al.,
-2017) lower the standardized risks by 6-7%, for example from 3.29 to 3.07
-entries per 1,000 facility-years at 120 t/day; the mean Firth prediction of
-2.47 per 1,000 compares with an observed 2.31.
-
-**Table 4. Consolidated entry specification audit**
-
-| Specification | Events or fits | 300-versus-100 t/day odds ratio (95% CI or range) | What the check addresses |
-|:--|--:|:--|:--|
-| Primary five-parameter broad frame | 35 events | 6.72 (4.31-12.46) | Primary; 1,999-lineage bootstrap |
-| Prior-operation frame | 33 events | 7.09 (4.08-13.76) | Positive prior-year throughput |
-| Same-episode frame | 24 events | 7.15 (4.44-14.05) | Episode-boundary continuity |
-| Identity-certain frame | 35 events | 6.76 (4.23-12.30) | Uncertain-link exclusion |
-| Flexible era/duration Firth model | 35 events | 6.13 (3.92-11.21) | 11-parameter temporal-form sensitivity; 499 whole-lineage bootstrap replications |
-| Alternative capacity forms | 2 fits | 4.22-5.01 (lower CI bounds 2.69-2.85) | Functional form; model-based intervals |
-| Two-prior-year reporting state | 30 events | 6.21 (3.26-11.81) | Stricter prior-state evidence |
-| Leave-one-event-prefecture fits | 21 fits | 6.14-7.18 | Geographic concentration and influence, not confounding control |
-| All 55 events (age indicator; no age term) | 55 events | 7.64; 6.70 | Keeps negative-age events; 499 bootstraps |
-| Plus prior-year continuous operation | 35 events | 3.85 (1.89-8.76) | Operating-mode confounding; 499 bootstraps |
-| Event or event-lineage deletions | 70 fits | 6.12-7.30 | Single-event influence |
-
-![Figure 3. Standardized annual first-entry risk from the five-parameter Firth logistic model, expressed as entries per 1,000 facility-years at specified prior-year processing capacities. Points are model-standardized predictions; vertical bars are 95% intervals from 1,999 whole-lineage bootstrap replications. Panel A shows the well-supported 24-120 t/day range. Panel B uses a different vertical scale to isolate the 300 t/day prediction; 300 t/day is the 98.98th percentile, with only 315 risk rows and four events at or above that level.](../../figures/thesis_entry_support.png)
-
-## 4.3 RQ3: cohort differences show a substantial installed-sizing component
+## 4.2 RQ2: cohort differences show a substantial installed-sizing component
 
 The engineering-valid generator frame has 6,511 observations from 493 stable
 lineages. Median gross intensity is 0.327 MWh/t, median generator design
@@ -902,7 +650,7 @@ median waste-processing utilization is 0.609. These summaries describe
 generator-years that pass stated bounds, not the full fleet.
 
 Reported facility start-year cohorts differ much more in installed generator
-size than in annual capacity factor. Figure 4 summarizes this cohort evidence. Within a fiscal year, start-year cohort and plant age coincide, so these gaps combine design vintage, ageing, and survival. Median design intensity rises from 5.33 kW per t/day
+size than in annual capacity factor. Figure 2 summarizes this cohort evidence. Within a fiscal year, start-year cohort and plant age coincide, so these gaps combine design vintage, ageing, and survival. Median design intensity rises from 5.33 kW per t/day
 before 1990 to 10.83 in the 1990s, 15.83 in the 2000s, and 20.59 in 2010 or
 later. Median gross intensity rises in parallel from 0.145 to 0.283, 0.348, and
 0.475 MWh/t. Median electrical capacity factors are 0.619, 0.625, 0.561, and
@@ -929,11 +677,11 @@ utilization is positively associated with log electrical capacity factor
 associated (-0.116, 95% CI -0.162 to -0.070). This model explains 33.9% of log capacity-factor variation. Capacity factor and generator size are mechanically linked: for a given heat input, a smaller generator runs closer to its rating, so the higher equal-utilization capacity factors of older cohorts partly mirror their smaller generators rather than showing better operation.
 
 The common-control decomposition then provides a narrower accounting
-reconciliation. Each row of Table 5 uses the same 6,511 observations and the same cohort,
+reconciliation. Each row of Table 4 uses the same 6,511 observations and the same cohort,
 processing-scale, technology, furnace-count, and year controls. The three
 component columns are log differences from the 2010-or-later cohort and sum exactly to the directly fitted log gross-intensity difference, a log-additive index decomposition of the kind used in energy analysis (Ang, 2004).
 
-**Table 5. Common-control cohort decomposition of log gross MWh/t**
+**Table 4. Common-control cohort decomposition of log gross MWh/t**
 
 | Cohort | Generator design $\gamma_D$ | Capacity factor $\gamma_F$ | Waste-loading contribution $-\gamma_U$ | Sum/direct $\gamma_Y$ |
 |:--|--:|--:|--:|--:|
@@ -951,7 +699,7 @@ and a lower common-control capacity factor contribute. Excluding all 14
 cohort-switching lineages leaves 6,291 rows across 479 lineages and produces
 the same ordering, with direct log gaps of -1.306, -0.702, and -0.280.
 
-![Figure 4. Reported facility start-year cohort evidence for 6,511 engineering-valid facility-years from 493 administrative lineages. Panels A and B show adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity and annual electrical capacity factor; bars are lineage-clustered 95% confidence intervals. Panel C uses the same sample and common controls to reconcile the direct log gross-MWh/t gap into generator design, capacity-factor, and waste-loading components, each with a lineage-clustered 95% confidence interval. Those components sum by an exact accounting identity and do not estimate causal mediation. Reported facility start year is not a verified generator-installation date.](../../figures/thesis_cohort_components.png)
+![Figure 2. Reported facility start-year cohort evidence for 6,511 engineering-valid facility-years from 493 administrative lineages. Panels A and B show adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity and annual electrical capacity factor; bars are lineage-clustered 95% confidence intervals. Panel C uses the same sample and common controls to reconcile the direct log gross-MWh/t gap into generator design, capacity-factor, and waste-loading components, each with a lineage-clustered 95% confidence interval. Those components sum by an exact accounting identity and do not estimate causal mediation. Reported facility start year is not a verified generator-installation date.](../../figures/thesis_cohort_components.png)
 
 The direct gross-output model is consistent with the component structure. The
 elasticity of annual gross MWh with respect to throughput is 0.638 (95% CI 0.536
@@ -961,7 +709,7 @@ furnace count, and year. The model $R^2$ is 0.914. It shows that both waste
 loading and installed kW are associated with annual output, but it is not a production
 function with exogenous inputs.
 
-Appendix C reports a specification diagnostic, rank persistence, and
+Appendix B reports a specification diagnostic, rank persistence, and
 robustness checks across periods, weights, bounds, and identity-uncertain
 lineages; the component conclusions are stable across them. Generator design
 intensity is the most persistent component, with adjacent-year rank persistence
@@ -974,15 +722,15 @@ attribute, while annual capacity factor varies much more within assets.
 ## 5.1 Answers to the research questions
 
 Each analytical margin corrects a different intuitive but incomplete reading of
-the fleet. Table 6 separates the tempting interpretation from the
+the fleet. Table 5 separates the tempting interpretation from the
 strongest statement supported by the evidence.
 
-**Table 6. Interpretive corrections produced by the three-margin design**
+**Table 5. Interpretive corrections produced by the two-margin design**
 
 | Common reading | Evidence-based correction | Defensible interpretation |
 |:--|:--|:--|
 | “Only about 41% generate, so electricity recovery reaches little waste.” | Positive-output facilities handle 80.1% of recorded throughput, while installed-capacity facilities represent 70.5% of design capacity. | Record prevalence is incomplete, but generation is concentrated in larger or more active parts of the observed fleet. |
-| “The 19.50-point rise means widespread retrofit of incumbent facilities.” | The rise is 2.19 points among 732 lineages observed at both endpoints. | Changing observed fleet composition is substantial, but appearing and disappearing records supply 17.3 of the 19.5 points, but they are not verified openings or closures. |
+| “The 19.50-point rise means widespread retrofit of incumbent facilities.” | The rise is 2.19 points among 732 lineages observed at both endpoints. | Changing observed fleet composition is substantial: appearing and disappearing records supply 17.3 of the 19.5 points, but they are not verified openings or closures. |
 | “Newer cohorts are simply more efficient.” | Older cohorts have much smaller adjusted installed kW, but not uniformly lower capacity factors; sizing is the largest absolute point-estimate accounting component of each log intensity gap. | Gross MWh/t combines installed sizing, annual capacity use, and waste loading; the component identity is descriptive, not causal. |
 
 **RQ1 is answered by matched state and denominator contrasts, not by one
@@ -996,18 +744,7 @@ It also separates prevalence from incumbent diffusion: the all-record endpoint
 increase is 19.50 percentage points, compared with 2.19 points among 732
 lineages observed in both endpoint years.
 
-**RQ2 is answered by a scale association stable across the reported sensitivity
-analyses and a continuity-sensitive age association.** In the well-supported
-24-120 t/day range, standardized annual predictions rise from 0.68 to 3.29
-entries per 1,000 facility-years. The primary 300-versus-100 t/day odds
-ratio is 6.72, and the consolidated specification audit shows that the positive
-scale gradient survives the continuity, functional-form, reporting-state,
-geographic, and event-influence checks. The 300-t/day prediction is nevertheless
-a tail contrast, supported by 315 risk rows and four events at or above that
-level. Age is less stable across
-continuity definitions and should not support an age-only screening rule.
-
-**RQ3 is answered by separating installed design from annual use.** Older
+**RQ2 is answered by separating installed design from annual use.** Older
 reported start-year cohorts have much smaller adjusted installed electrical
 capacity, but not uniformly lower administrative capacity-factor proxies. Gross
 MWh/t therefore combines generator sizing, annual capacity use, and waste
@@ -1016,9 +753,8 @@ shared controls, sizing is the largest absolute point-estimate accounting
 component of every older-cohort gap.
 
 Together, the answers provide one ordered diagnosis. RQ1 locates electricity
-recovery within the fleet; RQ2 describes which observed non-generator lineages
-first enter the installed-capacity state; and RQ3 explains the observable
-structure inside the generating segment. No result is asked to answer a
+recovery within the fleet, and RQ2 explains the observable structure inside the
+generating segment. No result is asked to answer a
 question belonging to another frame. That separation is the central thesis
 contribution and the main safeguard against an aggregate or conditional result
 being interpreted causally.
@@ -1033,11 +769,8 @@ paper/notes/planning/section-5-2-source-brief.md.]**
 **Academic implications.** Existing studies analyze system outcomes, facility
 performance, and Japanese waste-to-energy policy, but those questions do not
 share one denominator or comparison population. Treating them as if they did can
-turn a descriptive fleet share into a performance statement, or a conditional
-generator comparison into an explanation of adoption. The thesis shows that the
-three questions can be studied together without collapsing their estimands, and
-that identity reconstruction is part of the research design: transition
-estimates depend on which annual records are considered continuous.
+turn a descriptive fleet share into a performance statement, or a conditional generator comparison into an explanation of why some facilities lack generators. The thesis shows that the two questions can be studied together without collapsing their estimands, and
+that identity reconstruction is part of the research design: endpoint comparisons depend on which annual records are considered continuous.
 
 **Implications for practice.** Monitoring should report facility, throughput,
 and design-capacity coverage together. The Ministry's headline count, 41.9% of
@@ -1046,8 +779,7 @@ coverage: in FY2024 the 469 operating non-generators processed 6.14 million
 tonnes, 19.9% of recorded waste, which is the volume any further expansion of
 generation would address. Prefectural consolidation plans, which target
 continuous plants of 300 t/day or more, could be monitored with the same three
-measures. Screening can treat processing scale as
-a marker for further feasibility work, but should not use an age-only rule.
+measures. 
 Generator-years should be compared conditional on sizing and start-year cohort
 before gross MWh/t is read as an operating gap. These are diagnostic
 implications, not a ranked list of projects: whether a municipality should
@@ -1078,22 +810,6 @@ why the thesis describes deterministic linkage and sensitivity checks rather
 than independently audited identity. Administrative absence is therefore not
 modeled as a physical outcome.
 
-Entry is rare and partially left-censored. Firth estimation and lineage
-bootstrapping cannot overcome only 35 broad-frame, 33 prior-operation, and 24
-same-episode events. Although all 1,999 requested bootstrap replications per
-frame converge, resampling cannot create missing project information. The
-parsimonious models omit financing, prices, contracts, catchments, maintenance,
-and detailed technology. Scale may
-proxy for these, so odds ratios are associations rather than effects of changing
-t/day.
-
-Installed-capacity state is also a reporting construct. Forty-nine panel rows
-across six lineages report positive gross output despite a blank or zero
-installed-capacity field. None is the immediately prior row of a modeled event,
-and the two-prior-year state sensitivity remains positive, but these checks do
-not prove that workbook blanks represent physical absence. External equipment
-or commissioning records are needed to verify event meaning.
-
 Generator fields also have strict boundaries. Gross generation is not net
 export; on-site use and useful heat are incomplete; reported capacity may differ
 from availability; and MWh/t is not the European Union R1 energy-efficiency
@@ -1116,39 +832,32 @@ adjusted contrasts are conditional administrative differences, not physical
 depreciation or technology effects.
 
 The next evidence program has three priorities. First, commissioning,
-procurement, or equipment records should verify the 35 modeled events and the
-administrative lineages around them. Second, net-export, internal-use, useful-heat, outage, cost, and waste-composition records should characterize project
+procurement, or equipment records should verify the administrative lineages and distinguish physical openings and closures from record changes. Second, net-export, internal-use, useful-heat, outage, cost, and waste-composition records should characterize project
 and operating performance. Third, only after policy exposure and credible
 comparison units are observed should a later study attempt causal evaluation of
 FIT, subsidy, retrofit, or replacement effects.
 
-Finally, the exploratory pathway contrast in Appendix A is small and selected, and reported resets do not
-verify physical replacement. It remains a hypothesis-generating pointer toward
-the first and second evidence priorities, not a project-effect estimate.
-
 # 6. Conclusion
 
-Japan's municipal-incineration fleet looks different at three margins. At the
+Japan's municipal-incineration fleet looks different at two margins. At the
 coverage margin, installed capacity appears in 41.1% of FY2024 records, yet
 positive-output facilities handle 80.1% of throughput and installed-capacity
 facilities hold 70.5% of processing design capacity; the 19.50-point all-record
 rise since FY2005 is only 2.19 points among endpoint-common lineages, consistent
-with a substantial fleet-composition contribution. At the transition margin,
-first reported entry is rare and rises with processing scale, from 0.68 to 3.29
-entries per 1,000 facility-years across the well-supported 24-120 t/day range;
-the scale association roughly halves, but remains, once continuous operation is
-held fixed, and age is continuity-sensitive. At the component margin, older start-year
-cohorts have much smaller installed generators but not uniformly lower annual
-capacity factors, so sizing is the largest accounting component of their
-gross-intensity gaps.
+with a substantial fleet-composition contribution. At the component margin,
+older start-year cohorts have much smaller installed generators but not
+uniformly lower annual capacity factors, so sizing is the largest accounting
+component of their gross-intensity gaps.
 
-The contribution is a three-margin diagnostic: reconstruct lineages before
-transitions, separate counts from covered activity, and separate installed
-design from annual use. None of these associations is causal. Future research
-should verify the 35 modeled entry events with commissioning or procurement
-records, add net-export, useful-heat, cost, and waste-composition data to
-characterize performance, and, once policy exposure is observed, evaluate the
-effects of feed-in tariffs, subsidies, and facility consolidation.
+The contribution is a two-margin diagnostic: reconstruct lineages before
+comparing facilities over time, separate counts from covered activity, and
+separate installed design from annual use. None of these associations is
+causal. Future research should verify appearing and disappearing records with
+commissioning and closure records, examine first generator installation at
+existing facilities once such records are available, add net-export,
+useful-heat, cost, and waste-composition data to characterize performance, and,
+once policy exposure is observed, evaluate the effects of feed-in tariffs,
+subsidies, and facility consolidation.
 
 # Acknowledgements
 
@@ -1189,9 +898,6 @@ Agency for Natural Resources and Energy. (2017). *FY2016 annual report on
 energy: Outline*. Ministry of Economy, Trade and Industry.
 https://www.enecho.meti.go.jp/en/category/whitepaper/pdf/2017_outline.pdf
 
-Allison, P. D. (1982). Discrete-time methods for the analysis of event histories.
-*Sociological Methodology*, *13*, 61-98. https://doi.org/10.2307/270718
-
 Ang, B. W. (2004). Decomposition analysis for policymaking in energy: Which is
 the preferred method? *Energy Policy*, *32*(9), 1131-1139.
 https://doi.org/10.1016/S0301-4215(03)00076-4
@@ -1205,11 +911,6 @@ Astrup, T. F., Tonini, D., Turconi, R., & Boldrin, A. (2015). Life cycle
 assessment of thermal waste-to-energy technologies: Review and recommendations.
 *Waste Management*, *37*, 104-115.
 https://doi.org/10.1016/j.wasman.2014.06.011
-
-Beck, N., Katz, J. N., & Tucker, R. (1998). Taking time seriously:
-Time-series-cross-section analysis with a binary dependent variable. *American
-Journal of Political Science*, *42*(4), 1260-1288.
-https://doi.org/10.2307/2991857
 
 Brunner, P. H., & Rechberger, H. (2015). Waste to energy - key element for
 sustainable waste management. *Waste Management*, *37*, 3-12.
@@ -1234,9 +935,6 @@ European Commission. (2017). *The role of waste-to-energy in the circular
 economy* (COM(2017) 34 final). European Commission.
 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017DC0034
 
-Firth, D. (1993). Bias reduction of maximum likelihood estimates. *Biometrika*,
-*80*(1), 27-38. https://doi.org/10.1093/biomet/80.1.27
-
 Geels, F. W. (2004). From sectoral systems of innovation to socio-technical
 systems: Insights about dynamics and change from sociology and institutional
 theory. *Research Policy*, *33*(6-7), 897-920.
@@ -1256,10 +954,6 @@ https://doi.org/10.1038/s43247-025-02859-0
 Harron, K., Doidge, J. C., & Goldstein, H. (2020). Assessing data linkage
 quality in cohort studies. *Annals of Human Biology*, *47*(2), 218-226.
 https://doi.org/10.1080/03014460.2020.1742379
-
-Heinze, G., & Schemper, M. (2002). A solution to the problem of separation in
-logistic regression. *Statistics in Medicine*, *21*(16), 2409-2419.
-https://doi.org/10.1002/sim.1047
 
 Liu, B., Wang, P., Zhou, J., Guo, Y., Ma, S., Chen, W.-Q., Li, J., & Chang,
 V. W.-C. (2025). Refocusing on effectiveness over expansion in urban
@@ -1302,11 +996,6 @@ Münster, M., & Meibom, P. (2010). Long-term affected energy production of waste
 to energy technologies identified by use of energy system analysis.
 *Waste Management*, *30*(12), 2510-2519.
 https://doi.org/10.1016/j.wasman.2010.04.015
-
-Puhr, R., Heinze, G., Nold, M., Lusa, L., & Geroldinger, A. (2017). Firth's
-logistic regression with rare events: Accurate effect estimates and
-predictions? *Statistics in Medicine*, *36*(14), 2302-2317.
-https://doi.org/10.1002/sim.7273
 
 Sakai, S., Ikematsu, T., Hirai, Y., & Yoshida, H. (2008). Unit-charging
 programs for municipal solid waste in Japan. *Waste Management*, *28*(12),
@@ -1369,51 +1058,11 @@ facility: Estimation of power generation using heat balance analysis. *Journal
 of Japan Society of Civil Engineers, Ser. G (Environmental Research)*, *74*(6),
 II_287-II_298. https://doi.org/10.2208/jscejer.74.II_287
 
-# Appendix A. Exploratory post-entry pathway comparison
+# Appendix A. Model coding and focal estimates
 
-Event pathways are classified from observed administrative continuity.
-A continuity-lineage entry remains in the same lineage and asset episode across
-adjacent years without a reported reset. A rebuild/replacement-like entry has an
-asset-episode, reported-start-year, or mature-to-new age reset. A
-forward-dated/placeholder entry has a future start year or new-build placeholder
-name. These labels are descriptive evidence rules. They do not verify the
-physical project mechanism. First-complete-year outcomes are compared as
-within-fiscal-year percentile ranks among engineering-valid generators, which
-reduces confounding by fleet-wide time trends but does not remove selection into
-each pathway.
+## A.1 Coverage and component formulas
 
-
-This secondary analysis is outside the three research questions because the
-pathway labels do not verify physical project types and the followed groups are
-small. It is retained for hypothesis generation and future investigation, not
-as a main thesis finding. The first-complete-year comparison asks where entrants
-sit in the same-year generator distribution, not what entry causes. Across the
-44 exact-year entrants with an engineering-valid outcome one year after entry,
-mean within-year ranks are 51.6% for gross intensity, 48.1% for generator design
-intensity, and 56.3% for capacity factor. The pooled entrant therefore lies near
-the middle of the contemporaneous generator distribution.
-
-The administrative pathways are heterogeneous. One year after entry, 27
-continuity-lineage entrants average 0.260 MWh/t and rank at 40.2% for gross
-intensity, 36.8% for generator design intensity, and 53.8% for capacity factor.
-Eleven rebuild/replacement-like entrants average 0.442 MWh/t and rank at 72.5%,
-66.1%, and 65.5%, respectively. Six forward-dated or placeholder observations
-are omitted from Figure A.1 because that category is too sparse and its timing is
-difficult to interpret.
-
-![Figure A.1. Mean within-fiscal-year percentile ranks in the first complete year after reported entry for continuity-lineage entrants (n=27) and rebuild/replacement-like entrants (n=11). Metrics are gross MWh/t, generator design intensity (installed kW per t/day of processing capacity), and annual electrical capacity factor among engineering-valid generator-years; the dashed line marks the 50th percentile. The forward-dated/placeholder category (n=6) is omitted because support is sparse. All contrasts are descriptive.](../../figures/figure4_post_entry_trajectories.png)
-
-The larger descriptive pathway difference aligns more closely with generator
-sizing than with capacity factor. This is not an estimated pathway effect:
-assignment relies on reported resets, follow-up is selective, and there is no
-counterfactual comparison between otherwise equivalent projects.
-
-# Appendix B. Model coding and focal estimates
-
-## B.1 Coverage and component formulas
-
-This appendix gives the formal definitions behind the coverage, entry, and
-component analyses.
+This appendix gives the formal definitions behind the coverage and component analyses.
 
 For installed-capacity and positive-output participation:
 
@@ -1440,21 +1089,6 @@ The valid-generator fleet identity is
 \frac{\sum_i G_{it}^{valid}}{\sum_i W_{it}}
 =\left(\frac{\sum_i W_{it}^{valid}}{\sum_i W_{it}}\right)
 \left(\frac{\sum_i G_{it}^{valid}}{\sum_i W_{it}^{valid}}\right).
-\]
-
-Firth estimation maximizes
-
-\[
-\ell_F(\boldsymbol{\theta})=\ell(\boldsymbol{\theta})+
-\frac{1}{2}\log\left|\mathcal{I}(\boldsymbol{\theta})\right|.
-\]
-
-The predefined processing-scale contrast and standardized annual risk are
-
-\[
-OR_{300:100}=\exp(\beta_C\log 2),\qquad
-\bar p(c)=\frac{1}{n}\sum_{i,t}
-\operatorname{logit}^{-1}\{\mathbf{x}_{it}(c)'\hat{\boldsymbol\theta}\}.
 \]
 
 The installed-capacity and capacity-factor models are
@@ -1486,72 +1120,7 @@ With a common design matrix, the component regressions satisfy
 and therefore \(\gamma_Y=\gamma_D+\gamma_F-\gamma_U\) for each cohort
 contrast. This is an accounting identity, not a causal mediation result.
 
-## B.2 First-entry model
-
-The first-entry likelihood includes only rows with $H_{it}=1$: at the start of
-year $t$, lineage $i$ has no earlier observed positive installed-capacity
-record. The four reported covariates are age per ten years,
-$\log(1+C/100)$ for prior-year processing capacity $C$ in t/day, calendar time
-per five years centred at FY2014.5, and $\log(1+R)$ for elapsed observed years
-at risk. Table B.1 reports every non-intercept coefficient from the primary
-five-parameter Firth model and its three sensitivity frames. Standard errors
-are fitted-model estimates; confidence intervals are percentiles from 1,999
-whole-lineage bootstrap replications.
-
-The coefficient scale matters. The age estimate is a change in log odds for a
-ten-year increase in prior reported age. Its broad-frame point estimate of
--0.327 corresponds to roughly 28% lower odds, but the bootstrap interval
-includes no association; it should not be converted into an age rule. The
-processing-capacity coefficient applies to the transformed variable
-$\log(1+C/100)$, not to a simple 100-tonne-per-day increment. The
-300-versus-100 t/day odds ratio is therefore calculated as
-$\exp(2.749\log 2)=6.72$. Standardized risks are easier to interpret because
-they translate the same fit back to annual entries per 1,000 facility-years.
-
-The two uncertainty summaries answer related but different questions.
-Model-based standard errors describe the curvature of the fitted penalized
-likelihood. The bootstrap intervals repeat the complete estimation after
-resampling whole lineages, preserving within-lineage dependence and showing how
-the estimate varies when the observed lineage composition changes. The thesis
-uses the 1,999-lineage bootstrap for headline inference and retains model-based
-quantities for transparent comparison and diagnostics.
-
-Calendar time and elapsed observed risk remain in the model to prevent the
-capacity coefficient from absorbing a simple panel-time pattern. They are not
-interpreted separately because their strong correlation makes that separation
-unstable. Technology and geography are omitted from the primary model because
-35 events cannot support a large adjustment set; the leave-one-prefecture and
-other sensitivity fits assess concentration but do not repair unmeasured
-confounding.
-
-**Table B.1. Firth first-entry model focal coefficients**
-
-| Frame | Term | Coefficient | Model-based SE | Bootstrap 95% CI | Events |
-|:--|:--|--:|--:|:--|--:|
-| Broad exact-year (primary; 15,154 rows, 1,137 lineages) | Age per 10 years | -0.327 | 0.214 | -0.774 to 0.070 | 35 |
-| Broad exact-year | Log processing capacity | 2.749 | 0.429 | 2.108 to 3.639 | 35 |
-| Broad exact-year | Calendar time per 5 years | 0.696 | 0.277 | -0.012 to 1.149 | 35 |
-| Broad exact-year | Log elapsed risk | -0.638 | 0.579 | -1.610 to 1.116 | 35 |
-| Prior operation (13,072 rows, 1,019 lineages) | Age per 10 years | -0.323 | 0.231 | -0.793 to 0.147 | 33 |
-| Prior operation | Log processing capacity | 2.825 | 0.487 | 2.030 to 3.783 | 33 |
-| Prior operation | Calendar time per 5 years | 0.652 | 0.318 | -0.097 to 1.055 | 33 |
-| Prior operation | Log elapsed risk | -0.497 | 0.643 | -1.469 to 1.347 | 33 |
-| Same asset episode (15,095 rows, 1,135 lineages) | Age per 10 years | -0.751 | 0.271 | -1.364 to -0.206 | 24 |
-| Same asset episode | Log processing capacity | 2.838 | 0.538 | 2.150 to 3.813 | 24 |
-| Same asset episode | Calendar time per 5 years | 0.463 | 0.346 | -0.544 to 0.916 | 24 |
-| Same asset episode | Log elapsed risk | 0.047 | 0.740 | -1.190 to 2.663 | 24 |
-| Identity certain (15,107 rows, 1,130 lineages) | Age per 10 years | -0.328 | 0.214 | -0.791 to 0.065 | 35 |
-| Identity certain | Log processing capacity | 2.758 | 0.429 | 2.081 to 3.620 | 35 |
-| Identity certain | Calendar time per 5 years | 0.694 | 0.277 | -0.017 to 1.146 | 35 |
-| Identity certain | Log elapsed risk | -0.639 | 0.580 | -1.552 to 1.067 | 35 |
-
-The intercept is included in every fit but is not substantively interpreted.
-Calendar time and elapsed risk are retained as nuisance controls and are not
-interpreted separately because they are strongly correlated. Table B.1 makes the
-primary/sensitivity hierarchy explicit: only the broad exact-year frame is the
-primary model.
-
-## B.3 Engineering outcome models
+## A.2 Engineering outcome models
 
 The engineering models use 6,511 generator-years from 493 lineages and
 lineage-clustered standard errors. Cohort contrasts use 2010 or later as the
@@ -1563,7 +1132,7 @@ capacity-factor model additionally includes waste-processing utilization. The
 gross-output model replaces log processing capacity with log annual throughput
 and log installed capacity.
 
-**Table B.2. Engineering model focal coefficients**
+**Table A.1. Engineering model focal coefficients**
 
 | Outcome | Term | Coefficient | Lineage-clustered SE | 95% CI | $R^2$ |
 |:--|:--|--:|--:|:--|--:|
@@ -1579,14 +1148,14 @@ and log installed capacity.
 | Log gross generation (MWh) | Log annual throughput | 0.638 | 0.052 | 0.536 to 0.740 | 0.914 |
 | Log gross generation (MWh) | Log installed capacity | 0.576 | 0.038 | 0.502 to 0.650 | 0.914 |
 
-Table B.2 reports every focal coefficient used for the RQ3 interpretation.
+Table A.1 reports every focal coefficient used for the RQ2 interpretation.
 Furnace-group, facility-group, furnace-count, fiscal-year, and intercept
-coefficients are nuisance adjustments rather than thesis estimands. Sections 3.5-3.6 define the models and variables; Tables 4-5 and Appendix Tables B.1-B.2 report the estimates needed to evaluate the three principal research
+coefficients are nuisance adjustments rather than thesis estimands. Section 3.5 defines the models and variables; Table 4 and Appendix Table A.1 report the estimates needed to evaluate the
 questions within this document.
 
-# Appendix C. Additional methods and diagnostics
+# Appendix B. Additional methods and diagnostics
 
-## C.1 Lineage reconstruction details
+## B.1 Lineage reconstruction details
 
 This appendix documents the lineage resolver summarized in Section 3.2. The algorithm is deterministic and proceeds
 as follows.
@@ -1623,7 +1192,7 @@ ambiguous links lacking an exact-name or official-code signal. This removes
 3,092 sub-threshold and 15,308 weak ambiguous candidate edges. Sixteen accepted
 links, spanning 14 lineages, still have a low current-record or prior-record
 margin but retain strong evidence; every one is exposed in the identity audit.
-The entry and component analyses therefore include whole-lineage
+The component analyses therefore include whole-lineage
 identity-certain sensitivities that exclude all 14 affected lineages rather
 than selectively removing individual years.
 
@@ -1641,7 +1210,7 @@ implicit.
 
 A blinded clerical-review packet provides a further validation gate consistent
 with guidance for linked administrative cohorts (Harron et al., 2020). It
-contains all 35 modeled event links, all 16 accepted uncertain links, all 31
+contains 35 links around reported first generation, all 16 accepted uncertain links, all 31
 gap links, 50 deterministic FY2019-FY2020 bridge links, and a stratified sample
 of other accepted pairs. Match scores, algorithmic decisions, and final lineage
 IDs are withheld from the reviewer-facing packet. A second reviewer records
@@ -1653,7 +1222,7 @@ Completion and adjudication remain the principal outstanding
 linkage-validation step before the reconstructed lineages are described as
 independently reviewed.
 
-## C.2 Engineering plausibility bounds
+## B.2 Engineering plausibility bounds
 
 These thresholds are broad plausibility screens, not engineering-performance
 standards and not cut points selected to optimize the reported estimates. The
@@ -1669,7 +1238,7 @@ broad predefined-bound sensitivities test whether the conclusions depend on
 these choices; unusual valid observations may nevertheless be excluded, and
 plausible-looking errors may remain.
 
-## C.3 Additional engineering diagnostics
+## B.3 Additional engineering diagnostics
 
 A specification diagnostic compares a baseline regression of $\log Y$ on
 reported age, processing scale, waste utilization, heating value, technology,
@@ -1715,7 +1284,7 @@ positive association between utilization and electrical capacity factor. Those
 checks strengthen the component description but do not resolve simultaneous
 changes in throughput, maintenance, installed capacity, and output.
 
-## C.4 Source workbook provenance
+## B.4 Source workbook provenance
 
 The provenance audit records all 20 workbooks, their filenames, byte sizes,
 256-bit Secure Hash Algorithm (SHA-256) hashes, parsed sheet names, detected

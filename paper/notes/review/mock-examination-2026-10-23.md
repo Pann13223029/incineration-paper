@@ -52,3 +52,16 @@ bootstrap (`code/analysis/09_examiner_sensitivities.py`, results in
 4. The new sensitivity numbers live in `output/examiner_sensitivities.*`. The
    assignment build now fails if the thesis text drifts from that file, but the
    numbers are not registered in `code/analysis/08_verify_claims.py`.
+
+## Supervisor decision, 25 October 2026: RQ2 cut
+
+Prof. Han Ji advised dropping the first-entry question: modeling 35 events out
+of 23,593 records costs a lot of work and adds little to RQ1 and RQ3. The
+submitted thesis now asks two questions, RQ1 coverage and fleet composition
+and RQ2 generator sizing (formerly RQ3), under the title "Coverage and
+Generator Sizing". The cut is applied in the assignment build
+(`apply_rq2_cut` in `code/publishing/25_build_assignment_thesis.py`); the
+professor manuscript sources, the entry-model code and its outputs are kept
+but not reported. Rows 4, 5, 11 and 12 above, and the continuous-operation
+finding, no longer apply to the submitted thesis. Main text after the cut:
+about 6,500 words by the strictest count, before Section 5.2.

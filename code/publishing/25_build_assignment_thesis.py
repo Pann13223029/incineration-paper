@@ -40,13 +40,10 @@ EXAMINER_CSV = ROOT / "output" / "examiner_sensitivities.csv"
 # Title-page date: the build date unless THESIS_DATE is set, e.g. "15 January 2027".
 THESIS_DATE = os.environ.get("THESIS_DATE") or f"{date.today().day} {date.today():%B %Y}"
 
+# Only the figures the two-question thesis shows; the entry figures (sample flow,
+# entry support, post-entry pathways) belong to the cut RQ2 and are not rebuilt here.
 FIGURE_SCRIPTS = [
     ROOT / "paper" / "figures" / "build_figure1_two_part_framework.py",
-    ROOT / "paper" / "figures" / "build_figure2_selective_transition.py",
-    ROOT / "paper" / "figures" / "build_figure3_efficiency_structure.py",
-    ROOT / "paper" / "figures" / "build_figure4_post_entry_trajectories.py",
-    ROOT / "paper" / "figures" / "build_figure_entry_sample_flow.py",
-    ROOT / "paper" / "figures" / "build_thesis_entry_support.py",
     ROOT / "paper" / "figures" / "build_thesis_cohort_components.py",
 ]
 
@@ -1522,6 +1519,401 @@ def apply_examiner_fixes(text: str, fmt: str) -> str:
     return head + tail
 
 
+# ---------------------------------------------------------------------------
+# RQ2 cut (October 2026). Prof. Han Ji advised dropping the first-entry
+# question: 35 modeled events do not repay the work, and RQ1 and RQ3 carry the
+# thesis. The professor manuscript keeps the entry analysis; the assignment
+# thesis asks two questions (coverage; generator sizing). Code and outputs for
+# the entry model stay in the repository but are not reported here.
+
+TITLE = "Coverage and Generator Sizing"
+SUBTITLE_MD = "Electricity Recovery in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
+
+TWO_RQ_ABSTRACT = """Facility counts can misdiagnose electricity recovery when they collapse fleet
+coverage and engineering performance into one statistic. This thesis
+deterministically links 23,593 Japanese municipal-incinerator records from
+fiscal year (FY) 2005 to FY2024 into 1,690 stable administrative lineages. In
+FY2024, 41.1% of records reported installed electrical capacity, yet
+positive-output facilities handled 80.1% of recorded waste throughput and
+installed-capacity facilities represented 70.5% of processing design capacity.
+The all-record installed-capacity share rose by 19.5 percentage points from
+FY2005 but by only 2.2 points among 732 lineages observed at both endpoints; an
+exact decomposition attributes the rest to appearing and disappearing records.
+Among 6,511 engineering-valid generator-years, adjusted installed capacity was
+79.1%, 58.6%, and 23.5% lower in pre-1990, 1990s, and 2000s start-year cohorts
+than in the 2010-or-later cohort, while annual capacity-factor proxies were not
+uniformly lower; these cohort gaps combine design vintage, ageing, and survival.
+Installed sizing was the largest accounting component of each older cohort's
+gap in gross generation per tonne. The contribution is a two-margin national
+diagnosis of coverage and generator sizing; it does not identify physical
+projects or causal effects."""
+
+TWO_RQ_CONCLUSION = """Japan's municipal-incineration fleet looks different at two margins. At the
+coverage margin, installed capacity appears in 41.1% of FY2024 records, yet
+positive-output facilities handle 80.1% of throughput and installed-capacity
+facilities hold 70.5% of processing design capacity; the 19.50-point all-record
+rise since FY2005 is only 2.19 points among endpoint-common lineages, consistent
+with a substantial fleet-composition contribution. At the component margin,
+older start-year cohorts have much smaller installed generators but not
+uniformly lower annual capacity factors, so sizing is the largest accounting
+component of their gross-intensity gaps.
+
+The contribution is a two-margin diagnostic: reconstruct lineages before
+comparing facilities over time, separate counts from covered activity, and
+separate installed design from annual use. None of these associations is
+causal. Future research should verify appearing and disappearing records with
+commissioning and closure records, examine first generator installation at
+existing facilities once such records are available, add net-export,
+useful-heat, cost, and waste-composition data to characterize performance, and,
+once policy exposure is observed, evaluate the effects of feed-in tariffs,
+subsidies, and facility consolidation.
+
+"""
+
+SCOPE_NOTE = """First reported generation at an existing facility is not modeled. It occurred
+only 55 times among lineages observed without generation over twenty years,
+and the endpoint comparison in Section 4.1 shows that such within-lineage
+conversion added little to the national rise; it is left for future work.
+
+"""
+
+
+def _flex_any(phrase: str) -> str:
+    """Like _flex, but also tolerates LaTeX's escaped & and doubled range dashes."""
+    pattern = _flex(phrase)
+    return pattern.replace(r"\&", r"\\?&").replace(r"\-", "-{1,2}")
+
+
+def _span(text: str, phrase: str, pos: int = 0) -> re.Match[str]:
+    match = re.compile(_flex_any(phrase)).search(text, pos)
+    if match is None:
+        raise ValueError(f"RQ2 cut marker not found: {phrase[:90]}")
+    return match
+
+
+def rq2_swap(text: str, old: str, new: str, fmt: str) -> str:
+    """Replace one phrase (whitespace- and escape-tolerant) with new Markdown text."""
+    matches = list(re.compile(_flex_any(old)).finditer(text))
+    if len(matches) != 1:
+        raise ValueError(f"RQ2 cut expected one match ({len(matches)} found): {old[:90]}")
+    match = matches[0]
+    return text[: match.start()] + to_format(new, fmt) + text[match.end() :]
+
+
+def rq2_cut(text: str, start: str, end: str, new: str, fmt: str, *, whole_lines: bool = False,
+            include_end: bool = False) -> str:
+    """Replace from start up to end (the end marker is kept unless include_end)."""
+    begin = _span(text, start)
+    stop = _span(text, end, begin.end())
+    a, b = begin.start(), (stop.end() if include_end else stop.start())
+    if whole_lines:
+        a, b = _line_start(text, a), _line_start(text, b)
+    return text[:a] + to_format(new, fmt) + text[b:]
+
+
+def apply_rq2_cut(text: str, fmt: str) -> str:
+    md = fmt == "md"
+
+    def swap(old: str, new: str, tex_old: str | None = None, tex_new: str | None = None) -> None:
+        nonlocal text
+        if not md and tex_old == "SKIP":
+            return
+        if md or tex_new is None:
+            text = rq2_swap(text, old if md or tex_old is None else tex_old, new, fmt)
+        else:
+            text = rq2_swap(text, tex_old or old, "@RAW@", fmt).replace("@RAW@", tex_new, 1)
+
+    def cut(start: str, end: str, new: str = "", *, whole_lines: bool = False,
+            tex_start: str | None = None, tex_end: str | None = None,
+            include_end: bool = False) -> None:
+        nonlocal text
+        text = rq2_cut(
+            text,
+            start if md or tex_start is None else tex_start,
+            end if md or tex_end is None else tex_end,
+            new,
+            fmt,
+            whole_lines=whole_lines,
+            include_end=include_end,
+        )
+
+    # Title page.
+    if md:
+        text = text.replace('title: "Three Margins of Electricity Recovery"', f'title: "{TITLE}"', 1)
+        text = re.sub(r'(?m)^subtitle: ".*"$', f'subtitle: "{SUBTITLE_MD}"', text, count=1)
+    else:
+        text = text.replace(r"{\LARGE\bfseries Three Margins of Electricity Recovery\par}",
+                            rf"{{\LARGE\bfseries {TITLE}\par}}", 1)
+        text = text.replace(
+            "{\\Large Coverage, Reported Entry, and Generator Sizing in Japan's\\par}\n"
+            "\\vspace{0.15cm}\n{\\Large Municipal Incinerator Fleet, FY2005--FY2024\\par}",
+            "{\\Large Electricity Recovery in Japan's Municipal\\par}\n"
+            "\\vspace{0.15cm}\n{\\Large Incinerator Fleet, FY2005--FY2024\\par}",
+            1,
+        )
+        text = text.replace("pdftitle={Three Margins of Electricity Recovery}", f"pdftitle={{{TITLE}}}")
+    if "Three Margins" in text:
+        raise ValueError("RQ2 cut: old title survived")
+
+    # Abstract.
+    cut("Facility counts can misdiagnose electricity recovery",
+        "physical projects or causal effects.", TWO_RQ_ABSTRACT, include_end=True)
+
+    # Introduction.
+    cut("A second problem arises in facility histories.", "A third problem concerns",
+        "A second problem arises in facility histories. The workbooks lack a reliable\n"
+        "identifier over the full period: codes are absent in FY2010-FY2012 and fully\n"
+        "change between FY2019 and FY2020. Treating them as persistent keys would make\n"
+        "continuing facilities look new and distort any comparison of the same\n"
+        "facilities over time.\n\n")
+    if md:
+        cut("This thesis addresses the three problems", "## 1.1 Research questions",
+            "This thesis addresses these problems in one national facility-level study.\n"
+            "It reconstructs stable administrative lineages before comparing facilities\n"
+            "over time, separates facility participation from waste-volume and\n"
+            "design-capacity coverage, and decomposes gross generation intensity into\n"
+            "observable engineering components. The aim is descriptive and diagnostic. Its\n"
+            "primary contribution is a two-margin diagnosis: coverage separates equipment\n"
+            "counts from covered activity, and components separate installed generator\n"
+            "design from annual use.\n\n")
+    else:
+        cut("This thesis addresses the three problems", "\\subsection{Research questions}",
+            "This thesis addresses these problems in one national facility-level study.\n"
+            "It reconstructs stable administrative lineages before comparing facilities\n"
+            "over time, separates facility participation from waste-volume and\n"
+            "design-capacity coverage, and decomposes gross generation intensity into\n"
+            "observable engineering components. The aim is descriptive and diagnostic.\n\n")
+    swap("The three research questions (RQs) are:", "The two research questions (RQs) are:")
+    if md:
+        cut("> **RQ2: First reported installed-capacity entry.**", "> **RQ3: Installed design",
+            "", whole_lines=True)
+        swap("> **RQ3: Installed design and annual use.**", "> **RQ2: Installed design and annual use.**")
+    else:
+        cut("\\textbf{RQ2: First reported installed-capacity entry.}", "\\textbf{RQ3: Installed design",
+            "", whole_lines=True)
+        # The cut leaves the RQ3 quote's opening line; drop the now-empty RQ2 quote shell.
+        text = text.replace("\\begin{quote}\n\\begin{quote}\n", "\\begin{quote}\n", 1)
+        text = text.replace("\\textbf{RQ3: Installed design and annual use.}",
+                            "\\textbf{RQ2: Installed design and annual use.}", 1)
+    cut("The sequence matters.", "shows the annual count",
+        "The sequence matters. RQ1 establishes the denominator problem at fleet level.\n"
+        "RQ2 begins only after positive throughput and gross output are observed, and\n"
+        "asks what produces differences within the generating segment. "
+        + ("Figure 1\n" if md else "Figure~\\ref{fig:coverage}\n"))
+    if md:
+        insert_at = _line_start(text, _span(text, "![Figure 1. Annual electricity-recovery").start())
+    else:
+        insert_at = _line_start(text, _span(text, "\\begin{figure}[!htbp]").start())
+    text = text[:insert_at] + to_format(SCOPE_NOTE, fmt) + text[insert_at:]
+
+    cut("The thesis has four linked objectives.", "The significance is threefold.",
+        "The thesis has three linked objectives. First, it establishes a reproducible\n"
+        "longitudinal facility record before comparing facilities over time. This is\n"
+        "necessary because the official identifiers do not provide an uninterrupted key\n"
+        "over the study period. Second, it compares three fleet-coverage denominators\n"
+        "rather than allowing the facility count to stand for the whole system. Third,\n"
+        "it decomposes gross generation per tonne into generator design intensity,\n"
+        "electrical capacity factor, and waste-processing utilization. The objectives\n"
+        "therefore progress from data identity, to fleet description, and finally to\n"
+        "conditional engineering structure.\n\n")
+    swap("the thesis shows how coverage, entry, and generator performance",
+         "the thesis shows how coverage and generator performance")
+    swap("Section 4 reports the results for RQ1 to RQ3 in turn.",
+         "Section 4 reports the results for RQ1 and RQ2 in turn.")
+    cut("Appendix A presents an exploratory post-entry comparison,", "documents the lineage algorithm",
+        "Appendix A gives the formal model definitions and coefficient tables, and\n"
+        "Appendix B ")
+    # Protect the rewritten structure sentence from the later appendix renumbering.
+    text = text.replace("Appendix A gives the formal model definitions", "Appendix @A@ gives the formal model definitions", 1)
+    text = text.replace("Appendix B documents the lineage algorithm", "Appendix @B@ documents the lineage algorithm", 1)
+
+    # Literature review.
+    swap("The entry model therefore includes a smooth calendar term to absorb broad time ordering; it does not treat",
+         "The analysis therefore does not treat",
+         "The entry model therefore includes a smooth calendar term; it does not treat")
+    swap("Consolidation is therefore a rival explanation for both fleet turnover and the association between scale and generator entry.",
+         "Consolidation is therefore a likely contributor to the fleet turnover examined in RQ1.")
+    swap("associated with observed entry, but it cannot identify why",
+         "covered by generation and how generator design differs across cohorts, but it\ncannot identify why")
+    cut("The present design consequently separates three estimands.", "This separation permits",
+        "The present design consequently separates two estimands. Fleet coverage is an\n"
+        "annual ratio whose denominator is facilities, tonnes, or waste-processing design\n"
+        "capacity. Generator-component estimates are conditional associations among\n"
+        "positive-throughput, positive-output generator-years that pass stated\n"
+        "engineering checks. A coefficient from the generator frame cannot explain why\n"
+        "a facility lacks a generator, and a facility participation rate cannot\n"
+        "describe the share of waste processed with electricity output.\n\n")
+    cut("lineage, and large configuration changes create separate asset episodes.", "This distinction explains why",
+        "lineage, and large configuration changes create separate asset episodes.\n\n")
+    swap("how much do transition inferences depend on the continuity definition?",
+         "how much does the endpoint comparison depend on the continuity definition?")
+    swap("This study adds an entry risk set and uses component regressions",
+         "This study uses component regressions")
+    swap("first-entry histories are not the target", "facility histories are not the target",
+         "entry histories not targeted", "facility histories not targeted")
+    swap("coding-regime breaks and first entry are not the estimand", "coding-regime breaks are not addressed",
+         "Repeated facilities; first entry not targeted", "Repeated facilities; coding breaks not addressed")
+    swap("define an explicit non-generator risk set", "follow them across coding breaks",
+         "Reconstruct lineages and an explicit non-generator risk set", "Reconstruct lineages across coding breaks")
+    cut("Second, first reported entry is not evenly spread", "the apparent start-cohort hierarchy",
+        "Second, ", tex_start="Second, first reported entry is scale-associated")
+    swap("These three reinterpretations change what", "These two reinterpretations change what", "SKIP")
+    swap("coverage, an explicit first-entry risk set, and an exact engineering identity.",
+         "coverage, and an exact engineering identity.")
+    swap("coverage ratios, Firth regression, or component identities are individually new.",
+         "coverage ratios, or component identities are individually new.", "SKIP")
+
+    # Methodology.
+    swap("the entry and component analyses therefore include identity-certain sensitivities",
+         "the component analyses therefore include identity-certain sensitivities")
+    swap("The three RQs use related but non-identical samples.", "The two RQs use related but non-identical samples.")
+    if md:
+        swap("denominators from being blended. Figure 2 shows how the entry-model sample is built.",
+             "denominators from being blended.")
+        for row in ("| Descriptive non-generator risk set |", "| Broad exact-year complete-covariate entry model |",
+                    "| Exact-year model after prior operation |", "| Same-asset-episode continuity sensitivity |",
+                    "| Identity-certain-lineage sensitivity |", "| Two-prior-year reporting-state sensitivity |"):
+            text = re.sub(r"(?m)^" + re.escape(row) + r".*\n", "", text, count=1)
+        cut("![Figure 2. Entry-model sample construction.", "## 3.4 RQ1: coverage definitions", "",
+            whole_lines=True)
+        cut("## 3.5 RQ2: sparse first-entry model", "## 3.6 RQ3: engineering decomposition", "",
+            whole_lines=True)
+        text = text.replace("## 3.6 RQ3: engineering decomposition", "## 3.5 RQ2: engineering decomposition", 1)
+        text = re.sub(r"(?m)^### 3\.6\.", "### 3.5.", text)
+        text = text.replace("### 3.5.4 Diagnostics, robustness, and exploratory extension",
+                            "### 3.5.4 Diagnostics and robustness", 1)
+        # Table 2 no longer has event counts: drop the Events column.
+        text = text.replace("| Frame | Facility-year rows | Stable lineages | Events | Estimand |\n|:--|--:|--:|--:|:--|",
+                            "| Frame | Facility-year rows | Stable lineages | Estimand |\n|:--|--:|--:|:--|", 1)
+        text = re.sub(r"(?m)^(\| (?:Full administrative panel|Positive-throughput, positive-output generators|"
+                      r"Engineering-valid component model) \| [\d,]+ \| [\d,]+ \|) Not applicable \|", r"\1", text)
+    else:
+        swap("Figure~\\ref{fig:entry-flow} shows how the entry-model sample is built.", "",
+             "Figure~\\ref{fig:entry-flow} shows how the entry-model sample is built.")
+        for row in ("Descriptive non-generator risk set", "Broad exact-year complete-covariate entry model",
+                    "Exact-year model after prior operation", "Same-asset-episode continuity sensitivity",
+                    "Identity-certain-lineage sensitivity", "Two-prior-year reporting-state sensitivity"):
+            text = re.sub(r"(?m)^" + re.escape(row) + r"\b.*?\\\\\n", "", text, count=1, flags=re.S)
+        cut("\\begin{figure}[H]", "\\subsection{RQ1: coverage definitions", "", whole_lines=True,
+            tex_start="\\begin{figure}[H]")
+        cut("\\subsection{RQ2: sparse first-entry model}", "\\subsection{RQ3: engineering decomposition", "",
+            whole_lines=True)
+        text = text.replace("\\subsection{RQ3: engineering decomposition", "\\subsection{RQ2: engineering decomposition", 1)
+        text = text.replace("\\subsubsection{Diagnostics, robustness, and exploratory extension}",
+                            "\\subsubsection{Diagnostics and robustness}", 1)
+        text = text.replace("{L{2.45cm}R{1.25cm}R{1.15cm}R{1.05cm}Y}", "{L{3.2cm}R{1.5cm}R{1.4cm}Y}", 1)
+        text = text.replace("Frame & Facility-year rows & Stable lineages & Events & Estimand \\\\",
+                            "Frame & Facility-year rows & Stable lineages & Estimand \\\\", 1)
+        text = re.sub(r"(& [\d,]+ & [\d,]+) & -- &", r"\1 &", text)
+    cut("The final pathway comparison remains exploratory", "# 4. Results" if md else "\\section{Results}", "\n\n",
+        whole_lines=False)
+
+    # Results. In the LaTeX build the entry-composition paragraph was placed in
+    # the RQ1 results (before the first results table), so remove it there too.
+    if not md and "Two further checks test what the scale association contains." in text:
+        cut("Two further checks test what the scale association contains.",
+            "compares with an observed 2.31.", "", include_end=True)
+        text = text.replace("every endpoint group.\n\n\n\n", "every endpoint group.\n\n", 1)
+    swap("The results follow the three analytical populations defined in",
+         "The results follow the analytical frames defined in")
+    cut("In this section, *entry* always means" if md else "In this section, \\emph{entry} always means",
+        "MWh/t remains a composite", "Gross ")
+    if md:
+        cut("## 4.2 RQ2: entry is rare and associated with processing scale", "## 4.3 RQ3: cohort differences", "",
+            whole_lines=True)
+        text = text.replace("## 4.3 RQ3: cohort differences", "## 4.2 RQ2: cohort differences", 1)
+    else:
+        cut("\\subsection{RQ2: entry is rare and associated with processing scale}", "\\subsection{RQ3: cohort differences", "",
+            whole_lines=True)
+        text = text.replace("\\subsection{RQ3: cohort differences", "\\subsection{RQ2: cohort differences", 1)
+
+    # Discussion and conclusion.
+    swap("three-margin design", "two-margin design")
+    if md:
+        swap("Changing observed fleet composition is substantial, but appearing and disappearing records supply 17.3 of the 19.5 points, but they",
+             "Changing observed fleet composition is substantial: appearing and disappearing records supply 17.3 of the 19.5 points, but they")
+    cut("**RQ2 is answered by a scale association" if md else "\\textbf{RQ2 is answered by a scale association",
+        "**RQ3 is answered by separating" if md else "\\textbf{RQ3 is answered by separating", "")
+    swap("RQ3 is answered by separating installed design from annual use.",
+         "RQ2 is answered by separating installed design from annual use.")
+    cut("Together, the answers provide one ordered diagnosis.", "No result is asked to answer",
+        "Together, the answers provide one ordered diagnosis. RQ1 locates electricity\n"
+        "recovery within the fleet, and RQ2 explains the observable structure inside the\n"
+        "generating segment. ")
+    swap("or a conditional generator comparison into an explanation of adoption. The thesis shows that the three questions",
+         "or a conditional generator comparison into an explanation of why some facilities lack generators. The thesis shows that the two questions")
+    swap("transition estimates depend on which annual records", "endpoint comparisons depend on which annual records")
+    swap("Screening can treat processing scale as a marker for further feasibility work, but should not use an age-only rule. ", "")
+    cut("Entry is rare and partially left-censored.", "Generator fields also have strict boundaries.", "")
+    swap("should verify the 35 modeled events and the administrative lineages around them.",
+         "should verify the administrative lineages and distinguish physical openings and closures from record changes.")
+    cut("Finally, the exploratory pathway contrast in Appendix A", "Conclusion", "", whole_lines=True)
+    if md:
+        text = text.replace("\n\n\n# 6. Conclusion", "\n\n# 6. Conclusion")
+        cut("Japan's municipal-incineration fleet looks different at", "# Acknowledgements", TWO_RQ_CONCLUSION,
+            whole_lines=True)
+    else:
+        text = re.sub(r"\n{3,}\\section\{Conclusion\}", "\n\n\\\\section{Conclusion}", text, count=1)
+        cut("Japan's municipal-incineration fleet looks different at", "\\section*{Acknowledgements}",
+            TWO_RQ_CONCLUSION, whole_lines=True)
+
+    # Appendices: drop Appendix A (entry pathways), the entry formulas and B.2.
+    if md:
+        cut("# Appendix A. Exploratory post-entry pathway comparison", "# Appendix B. Model coding", "",
+            whole_lines=True)
+        cut("## B.2 First-entry model", "## B.3 Engineering outcome models", "", whole_lines=True)
+    else:
+        cut("\\section{Exploratory post-entry pathway comparison}", "\\section{Model coding and focal estimates}", "",
+            whole_lines=True)
+        cut("\\subsection{First-entry model}", "\\subsection{Engineering outcome models}", "", whole_lines=True)
+    swap("formal definitions behind the coverage, entry, and component analyses.",
+         "formal definitions behind the coverage and component analyses.")
+    cut("Firth estimation maximizes", "The installed-capacity and capacity-factor models are", "")
+    swap("Table B.2 reports every focal coefficient used for the RQ3 interpretation.",
+         "Table B.2 reports every focal coefficient used for the RQ2 interpretation.",
+         "Table~\\ref{tab:appendix-engineering} reports every focal coefficient used for\nthe RQ3 interpretation.",
+         "Table~\\ref{tab:appendix-engineering} reports every focal coefficient used for\nthe RQ2 interpretation.")
+    cut("Sections 3.5-3.6 define the models and variables;", "questions within this document.",
+        "Section 3.5 defines the models and variables; Table 4 and Appendix Table B.2 report the estimates needed to evaluate the\n")
+    swap("The entry and component analyses therefore include whole-lineage",
+         "The component analyses therefore include whole-lineage")
+    swap("contains all 35 modeled event links,", "contains 35 links around reported first generation,")
+
+    # Renumber: Appendix B -> A, C -> B; main tables 5-6 -> 4-5; Figure 4 -> 2.
+    if md:
+        text = re.sub(r"\bTable B\.2\b", "Table A.1", text)
+        text = re.sub(r"\bB\.3\b", "A.2", text)
+        text = re.sub(r"\bB\.1\b", "A.1", text)
+        text = re.sub(r"\bAppendix B\b", "Appendix A", text)
+        text = re.sub(r"\bC\.([1-4])\b", r"B.\1", text)
+        text = re.sub(r"\bAppendix C\b", "Appendix B", text)
+        text = re.sub(r"\bTable 5\b", "Table 4", text)
+        text = re.sub(r"\bTable 6\b", "Table 5", text)
+        text = re.sub(r"\bFigure 4\b", "Figure 2", text)
+        text = text.replace("Appendix Table A.1 report", "Appendix Table A.1 report")
+    else:
+        text = re.sub(r"\bAppendix B\b", "Appendix A", text)
+        text = re.sub(r"\bAppendix C\.4\b", "Appendix B.4", text)
+        text = re.sub(r"\bAppendix C\b", "Appendix B", text)
+        text = text.replace("Table 4 and Appendix Table B.2 report", "Table~\\ref{tab:common-control} and Appendix Table~\\ref{tab:appendix-engineering} report")
+    text = text.replace("Appendix @A@", "Appendix A").replace("Appendix @B@", "Appendix B")
+
+    # References cited only by the entry analysis.
+    for author in ("Allison, P. D. (1982)", "Beck, N., Katz, J. N.", "Firth, D. (1993)",
+                   "Heinze, G.", "Puhr, R., Heinze, G."):
+        text, count = re.subn(r"(?ms)^" + _flex_any(author) + r".*?\n\s*\n", "", text, count=1)
+        if count != 1:
+            raise ValueError(f"RQ2 cut ({fmt}): reference not found: {author}")
+
+    leftovers = [w for w in ("Firth", "RQ3", "odds ratio", "first-entry", "Figure 3", "Table B.1",
+                             "entry-specifications", "fig:entry", "fig:pathways", "tab:appendix-entry")
+                 if w in text]
+    if leftovers:
+        where = [text[max(0, text.index(w) - 120): text.index(w) + 60].replace("\n", " ") for w in leftovers]
+        raise ValueError(f"RQ2 cut ({fmt}): leftover entry material: {leftovers}\n" + "\n---\n".join(where))
+    return text
+
+
 def ref_fmt(fmt: str, md_text: str, tex_text: str) -> str:
     return md_text if fmt == "md" else tex_text
 
@@ -1686,67 +2078,32 @@ def build_pdf() -> None:
 
 
 def validate_examiner_numbers(label: str, text: str) -> None:
-    """Fail when examiner-review numbers in the text drift from output/examiner_sensitivities.csv."""
+    """Fail when the fleet-composition split in the text drifts from output/examiner_sensitivities.csv.
+
+    The entry-model rows of that file belong to the cut RQ2 and are not reported here.
+    """
     import csv
 
     with open(EXAMINER_CSV, encoding="utf-8") as handle:
         rows = {row["check"]: row for row in csv.DictReader(handle)}
-    flat = re.sub(r"\s+", " ", text.replace("--", "-").replace("–", "-"))
-
-    def num(value: str) -> str:
-        return f"{float(value):.2f}"
-
-    def interval(low: str, high: str) -> str:
-        return f"{num(low)}-{num(high)}"
-
-    models = [row for name, row in rows.items() if row["odds_ratio_300_vs_100"]]
-    continuous = rows["Primary + prior-year continuous operation"]
+    flat = re.sub(r"\s+", " ", text)
     expected = [
-        num(rows["All events, missing-age indicator"]["odds_ratio_300_vs_100"]),
-        interval(rows["All events, missing-age indicator"]["bootstrap_ci_low"],
-                 rows["All events, missing-age indicator"]["bootstrap_ci_high"]),
-        num(rows["All events, no age term"]["odds_ratio_300_vs_100"]),
-        interval(rows["All events, no age term"]["bootstrap_ci_low"],
-                 rows["All events, no age term"]["bootstrap_ci_high"]),
-        f"{num(continuous['odds_ratio_300_vs_100'])} "
-        f"({interval(continuous['bootstrap_ci_low'], continuous['bootstrap_ci_high'])})",
-        f"{num(continuous['continuous_operation_odds_ratio'])}; "
-        f"{interval(continuous['continuous_operation_ci_low'], continuous['continuous_operation_ci_high'])}",
-        f"ranges from {min(float(r['odds_ratio_300_vs_100']) for r in models):.2f} "
-        f"to {max(float(r['odds_ratio_300_vs_100']) for r in models):.2f}",
-        f"from {num(rows['Standardized risk at 120 t/day']['firth_per_1000'])} "
-        f"to {num(rows['Standardized risk at 120 t/day']['flic_per_1000'])}",
-        num(rows["Mean predicted vs observed annual risk"]["firth_per_1000"]),
-        num(rows["Mean predicted vs observed annual risk"]["flic_per_1000"]),
-    ]
-    expected += [
-        num(rows[f"Composition: {part} (points)"]["value"])
+        f"{float(rows[f'Composition: {part} (points)']['value']):.2f}"
         for part in ("total change", "continuing lineages", "appearing records", "disappearing records")
     ]
     missing = [value for value in expected if value not in flat]
-
-    stated = re.search(r"lower the standardized risks by (\d+)-(\d+)\\?%", flat)
-    reductions = [
-        100 * (1 - float(row["flic_per_1000"]) / float(row["firth_per_1000"]))
-        for name, row in rows.items()
-        if name.startswith("Standardized risk")
-    ]
-    if not stated:
-        missing.append("FLIC reduction range")
-    elif not all(int(stated[1]) <= r <= int(stated[2]) for r in reductions):
-        missing.append(f"FLIC reductions {min(reductions):.1f}-{max(reductions):.1f}%")
     if missing:
-        raise SystemExit(f"{label}: examiner numbers do not match {EXAMINER_CSV.name}: {missing}")
+        raise SystemExit(f"{label}: composition numbers do not match {EXAMINER_CSV.name}: {missing}")
 
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    markdown = apply_examiner_fixes(apply_review_fixes(
+    markdown = apply_rq2_cut(apply_examiner_fixes(apply_review_fixes(
         apply_word_cuts(transform_markdown(SOURCE_MD.read_text(encoding="utf-8")), "md"), "md"
-    ), "md")
-    latex = apply_examiner_fixes(apply_review_fixes(
+    ), "md"), "md")
+    latex = apply_rq2_cut(apply_examiner_fixes(apply_review_fixes(
         apply_word_cuts(transform_tex(SOURCE_TEX.read_text(encoding="utf-8")), "tex"), "tex"
-    ), "tex")
+    ), "tex"), "tex")
     validate_visible_language("assignment Markdown", markdown)
     validate_visible_language("assignment LaTeX", latex)
     validate_examiner_numbers("assignment Markdown", markdown)
