@@ -1,6 +1,6 @@
 # Progress Report: How to Present
 
-The deck is `index.html` (31 slides: about 21 minutes of talk, then 2 FAQ slides and 8 resource slides with the thesis figures and tables). The full
+The deck is `index.html` (27 slides: about 20 minutes of talk, then 2 FAQ slides and 5 resource slides with the thesis figures and tables). The full
 spoken script, with timings, cues, and likely questions, is `script.html`.
 
 ## Start
