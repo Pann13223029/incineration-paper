@@ -49,9 +49,11 @@ bootstrap (`code/analysis/09_examiner_sensitivities.py`, results in
    (47 and 51 of 55) and the full clerical-review paragraph. Submit the Word
    file (the Moodle template); if a PDF is needed, export it from Word rather
    than sending the LaTeX PDF.
-4. The new sensitivity numbers live in `output/examiner_sensitivities.*`. The
-   assignment build now fails if the thesis text drifts from that file, but the
-   numbers are not registered in `code/analysis/08_verify_claims.py`.
+4. Done 25 October: `08_verify_claims.py` recomputes the entry/exit split from
+   the endpoint groups and requires the submitted thesis to report it. The
+   entry-model numbers no longer appear in the thesis. Locally the check still
+   fails only on the pre-existing `canonical_stage_hashes` item, so rerun it in
+   the canonical environment before relying on the report.
 
 ## Supervisor decision, 25 October 2026: RQ2 cut
 

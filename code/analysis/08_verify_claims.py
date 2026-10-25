@@ -49,6 +49,11 @@ DOCUMENTS = {
         REPO_ROOT / "paper" / "manuscript" / "professor" / "paper.tex"
     ),
     "supplement": REPO_ROOT / "paper" / "supplement" / "supplement.md",
+    # The submitted thesis is built from the professor sources; it alone
+    # reports the entry/exit split of the endpoint change.
+    "assignment_thesis_md": (
+        REPO_ROOT / "paper" / "submission" / "graduation-research-ii" / "assignment-thesis.md"
+    ),
     "professor_lineage": (
         REPO_ROOT
         / "paper"
@@ -559,6 +564,27 @@ def build_metrics() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "points; endpoint-common/same-episode changes are "
             f"{common_2024['installed_capacity_share_pct'] - common_2005['installed_capacity_share_pct']:.4f}/"
             f"{episode_2024['installed_capacity_share_pct'] - episode_2005['installed_capacity_share_pct']:.4f} points."
+        ),
+    )
+    # Exact entry/exit split of the all-record change (Melitz and Polanec, 2015),
+    # recomputed here from the endpoint groups rather than read from stage 09.
+    share = "installed_capacity_share_pct"
+    composition_within = common_2024[share] - common_2005[share]
+    composition_entry = (
+        only_2024["lineages"] / all_2024["lineages"] * (only_2024[share] - common_2024[share])
+    )
+    composition_exit = (
+        only_2005["lineages"] / all_2005["lineages"] * (common_2005[share] - only_2005[share])
+    )
+    composition_total = all_2024[share] - all_2005[share]
+    assert_evidence(
+        "fleet_composition_decomposition",
+        close(composition_within + composition_entry + composition_exit, composition_total, 1e-9)
+        and int(common_2005["lineages"]) + int(only_2005["lineages"]) == int(all_2005["lineages"])
+        and int(common_2024["lineages"]) + int(only_2024["lineages"]) == int(all_2024["lineages"]),
+        (
+            f"Continuing {composition_within:.2f} + appearing {composition_entry:.2f} + "
+            f"disappearing {composition_exit:.2f} = {composition_total:.2f} points."
         ),
     )
     assert_evidence(
@@ -1340,6 +1366,9 @@ def build_metrics() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "fy2024_only_share_pct": float(
                 only_2024["installed_capacity_share_pct"]
             ),
+            "composition_within_pct_points": float(composition_within),
+            "composition_entry_pct_points": float(composition_entry),
+            "composition_exit_pct_points": float(composition_exit),
         },
         "adoption": {
             "bias_reduction": adoption_meta["bias_reduction"],
@@ -1636,6 +1665,25 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
     adoption = metrics["adoption"]
     components = metrics["components"]
     revision = metrics["revision"]
+
+    if "assignment_thesis_md" in texts:
+        text = texts["assignment_thesis_md"]
+        add_requirement(
+            checks,
+            "assignment_fleet_composition_split",
+            "assignment_thesis_md",
+            re.search(r"Melitz", text) is not None
+            and contains_number(text, fleet["all_record_endpoint_change_pct_points"], (2,))
+            and contains_number(text, fleet["composition_within_pct_points"], (2,))
+            and contains_number(text, fleet["composition_entry_pct_points"], (2,))
+            and contains_number(text, fleet["composition_exit_pct_points"], (2,)),
+            (
+                "Report the exact split of the all-record change: "
+                f"{fleet['composition_within_pct_points']:.2f} continuing, "
+                f"{fleet['composition_entry_pct_points']:.2f} appearing and "
+                f"{fleet['composition_exit_pct_points']:.2f} disappearing points (Melitz and Polanec, 2015)."
+            ),
+        )
 
     manuscript_keys = [
         key

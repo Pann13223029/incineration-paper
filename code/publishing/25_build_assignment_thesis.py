@@ -1613,20 +1613,30 @@ def rq2_cut(text: str, start: str, end: str, new: str, fmt: str, *, whole_lines:
 
 def apply_rq2_cut(text: str, fmt: str) -> str:
     md = fmt == "md"
+    # Section 2 is still being revised by the author; there a missing marker
+    # means the sentence was rewritten, so it is skipped, and the leftover
+    # check at the end catches any entry wording that survives.
+    lenient = False
 
     def swap(old: str, new: str, tex_old: str | None = None, tex_new: str | None = None) -> None:
         nonlocal text
         if not md and tex_old == "SKIP":
             return
+        marker = old if md or tex_old is None else tex_old
+        if lenient and not re.search(_flex_any(marker), text):
+            return
         if md or tex_new is None:
-            text = rq2_swap(text, old if md or tex_old is None else tex_old, new, fmt)
+            text = rq2_swap(text, marker, new, fmt)
         else:
-            text = rq2_swap(text, tex_old or old, "@RAW@", fmt).replace("@RAW@", tex_new, 1)
+            text = rq2_swap(text, marker, "@RAW@", fmt).replace("@RAW@", tex_new, 1)
 
     def cut(start: str, end: str, new: str = "", *, whole_lines: bool = False,
             tex_start: str | None = None, tex_end: str | None = None,
             include_end: bool = False) -> None:
         nonlocal text
+        first = start if md or tex_start is None else tex_start
+        if lenient and not re.search(_flex_any(first), text):
+            return
         text = rq2_cut(
             text,
             start if md or tex_start is None else tex_start,
@@ -1728,6 +1738,7 @@ def apply_rq2_cut(text: str, fmt: str) -> str:
     text = text.replace("Appendix B documents the lineage algorithm", "Appendix @B@ documents the lineage algorithm", 1)
 
     # Literature review.
+    lenient = True
     swap("The entry model therefore includes a smooth calendar term to absorb broad time ordering; it does not treat",
          "The analysis therefore does not treat",
          "The entry model therefore includes a smooth calendar term; it does not treat")
@@ -1762,6 +1773,7 @@ def apply_rq2_cut(text: str, fmt: str) -> str:
          "coverage, and an exact engineering identity.")
     swap("coverage ratios, Firth regression, or component identities are individually new.",
          "coverage ratios, or component identities are individually new.", "SKIP")
+    lenient = False
 
     # Methodology.
     swap("the entry and component analyses therefore include identity-certain sensitivities",
@@ -1906,10 +1918,14 @@ def apply_rq2_cut(text: str, fmt: str) -> str:
             raise ValueError(f"RQ2 cut ({fmt}): reference not found: {author}")
 
     leftovers = [w for w in ("Firth", "RQ3", "odds ratio", "first-entry", "Figure 3", "Table B.1",
-                             "entry-specifications", "fig:entry", "fig:pathways", "tab:appendix-entry")
-                 if w in text]
+                             "entry-specifications", "fig:entry", "fig:pathways", "tab:appendix-entry",
+                             "risk set", "entry model", "transition inferences", "first entry",
+                             "first reported entry")
+                 if w.lower() in re.sub(r"\s+", " ", text).lower()]
     if leftovers:
-        where = [text[max(0, text.index(w) - 120): text.index(w) + 60].replace("\n", " ") for w in leftovers]
+        flat = re.sub(r"\s+", " ", text)
+        where = [flat[max(0, flat.lower().index(w.lower()) - 120): flat.lower().index(w.lower()) + 60]
+                 for w in leftovers]
         raise ValueError(f"RQ2 cut ({fmt}): leftover entry material: {leftovers}\n" + "\n---\n".join(where))
     return text
 
