@@ -559,8 +559,9 @@ Y_{it}=\frac{8.76}{365}\frac{D_{it}F_{it}}{U_{it}}
 \]
 
 Gross MWh/t therefore rises with generator size and capacity factor and falls
-with utilization. The identity is arithmetic. It shows how the parts combine,
-but it does not show what causes what: throughput, capacity factor,
+with utilization. It is a combined ratio of gross output, not a measure of
+efficiency or of net export. The identity is arithmetic. It shows how the parts
+combine, but it does not show what causes what: throughput, capacity factor,
 maintenance, and waste composition may all be determined together within a
 year.
 
@@ -765,189 +766,187 @@ over time.
 
 ## 5.1 Answers to the research questions
 
-Each analytical margin corrects a different intuitive but incomplete reading of
-the fleet. Table 5 separates the tempting interpretation from the
-strongest statement supported by the evidence.
+Table 5 sets three common readings of the fleet beside what the evidence
+supports.
 
-**Table 5. Interpretive corrections produced by the two-margin design**
+**Table 5. Common readings of the fleet and what the evidence supports**
 
-| Common reading | Evidence-based correction | Defensible interpretation |
+| Common reading | What the evidence shows | What can be concluded |
 |:--|:--|:--|
-| “Only about 41% generate, so electricity recovery reaches little waste.” | Positive-output facilities handle 80.1% of recorded throughput, while installed-capacity facilities represent 70.5% of design capacity. | Record prevalence is incomplete, but generation is concentrated in larger or more active parts of the observed fleet. |
-| “The 19.50-point rise means widespread retrofit of incumbent facilities.” | The rise is 2.19 points among 732 lineages observed at both endpoints. | Changing observed fleet composition is substantial: appearing and disappearing records supply 17.3 of the 19.5 points, but they are not verified openings or closures. |
-| “Newer cohorts are simply more efficient.” | Older cohorts have much smaller adjusted installed kW, but not uniformly lower capacity factors; sizing is the largest absolute point-estimate accounting component of each log intensity gap. | Gross MWh/t combines installed sizing, annual capacity use, and waste loading; the component identity is descriptive, not causal. |
+| “Only about 41% generate, so electricity recovery reaches little waste.” | Facilities with electricity output handle 80.1% of recorded throughput, and facilities with a generator hold 70.5% of design capacity. | The facility count is incomplete. Generation is concentrated in the larger or more heavily used facilities. |
+| “The 19.50-point rise means that many existing facilities added generators.” | The rise is 2.19 points among the 732 lineages observed in both years. | Most of the rise reflects a change in the recorded fleet: appearing and disappearing records supply 17.3 of the 19.5 points. They are not verified openings or closures. |
+| “Newer cohorts are simply more efficient.” | Older cohorts have much smaller installed capacity after adjustment, but their capacity factors are not uniformly lower. Generator size is the largest part of each gap in log gross intensity. | Gross MWh/t combines generator size, capacity factor, and utilization. The decomposition is descriptive, not causal. |
 
-**RQ1 is answered by matched state and denominator contrasts, not by one
-preferred percentage.** In FY2024, positive-output facilities handle 80.1% of
-recorded throughput and installed-capacity facilities hold 70.5% of processing
-design capacity, despite installed capacity appearing in only 41.1% of all
-records. Generation is therefore concentrated in larger or more heavily used
-parts of the observed fleet. The contrast does not mean that 80.1% of waste
-becomes electricity or that the covered facilities are environmentally optimal.
-It also separates prevalence from incumbent diffusion: the all-record endpoint
-increase is 19.50 percentage points, compared with 2.19 points among 732
-lineages observed in both endpoint years.
+**RQ1: coverage depends on what is counted.** In FY2024, 41.1% of records
+report a generator, yet facilities with electricity output handle 80.1% of
+recorded throughput and facilities with a generator hold 70.5% of processing
+design capacity. Generation is therefore concentrated in the larger or more
+heavily used facilities. This does not mean that 80.1% of waste becomes
+electricity. Over time, facility coverage rises by 19.50 percentage points
+across all records but by only 2.19 points among the 732 lineages observed in
+both years. The rise reflects a changing fleet more than conversion of
+continuing facilities.
 
-**RQ2 is answered by separating installed design from annual use.** Older
-reported start-year cohorts have much smaller adjusted installed electrical
-capacity, but not uniformly lower administrative capacity-factor proxies. Gross
-MWh/t therefore combines generator sizing, annual capacity use, and waste
-loading rather than acting as an independent operating-efficiency score. Under
-shared controls, sizing is the largest absolute point-estimate accounting
-component of every older-cohort gap.
+**RQ2: cohorts differ in what is installed more than in how it is used.**
+Older start-year cohorts have much smaller installed electrical capacity after
+adjustment, but their capacity factors are not uniformly lower. Under the same
+adjustments, generator size is the largest part of every older cohort's gap in
+gross MWh/t. Gross MWh/t should therefore not be read as a single score of
+operating efficiency.
 
-Together, the answers provide one ordered diagnosis. RQ1 locates electricity
-recovery within the fleet, and RQ2 explains the observable structure inside the
-generating segment. No result is asked to answer a
-question belonging to another frame. That separation is the central thesis
-contribution and the main safeguard against an aggregate or conditional result
-being interpreted causally.
+The two answers form one diagnosis. RQ1 shows where electricity recovery sits
+within the fleet, and RQ2 describes the differences among the facilities that
+generate. Neither result is used to answer the other's question.
 
 ## 5.2 Relation to prior research
 
 The coverage findings place Japan within a size hierarchy that recent studies
-have documented elsewhere. Cui et al. (2026) sort 975 Chinese plants with 2,151
-incinerators into three efficiency tiers and find that 38% operate only as
-disposal facilities, with mean energy efficiency in super-large incinerators
-(over 750 t/day) about 36% above that of small ones (under 300 t/day). This
-thesis finds the Japanese counterpart in coverage rather than efficiency: in
-FY2024 installed capacity appears in 41.1% of facility records, yet
-positive-output facilities handle 80.1% of recorded throughput and
-installed-capacity facilities hold 70.5% of design capacity. Sasao (2018)
-likewise finds that processing capacity and 24-hour operation raise both heat
-and electricity output at Japanese incinerators. The hierarchy therefore
-reaches from how efficiently large plants recover energy to whether smaller
-plants recover electricity at all. Liu et al. (2025) show for China that
-expanding capacity reduced emissions relative to landfill but left plants
-carbon-intensive, because efficiency gains have been limited, and that better
-sorting and equipment upgrades could halve carbon intensity by 2060. The
-endpoint comparison gives a Japanese view of the same distinction between
-expansion and effectiveness: the all-record share with installed capacity rose
-by 19.50 points between FY2005 and FY2024, but by only 2.19 points among the
-732 lineages observed in both years.
+have documented elsewhere. Cui et al. (2026) sort 975 Chinese facilities with
+2,151 incinerators into three efficiency tiers and find that 38% operate only
+for disposal. Mean energy efficiency in super-large incinerators
+(over 750 t/day) is about 36% above that of small ones (under 300 t/day). This
+thesis finds the Japanese counterpart in coverage: fewer than half of facility
+records report a generator, yet the generating facilities handle most of the
+waste. Sasao (2018) likewise finds that processing capacity and 24-hour
+operation raise both heat and electricity output at Japanese incinerators. The
+hierarchy therefore runs from how efficiently large facilities recover energy
+to whether small ones recover electricity at all.
+
+Liu et al. (2025) show for China that expanding capacity reduced emissions
+relative to landfill but left facilities carbon-intensive, because efficiency
+gains have been limited. They also find that better sorting and equipment
+upgrades could halve carbon intensity by 2060. The comparison of FY2005 and
+FY2024 gives a Japanese view of the same distinction between expansion and
+effectiveness: facility coverage rose substantially across all records but
+only slightly among the lineages observed in both years.
 
 Japanese consolidation policy offers the most direct explanation for that
-turnover. The 1997 and 2019 notices reviewed in Section 2.2 promoted continuous
-plants of 100 t/day or more and recorded a fall from 1,769 incinerators in
-FY1998 to 1,120 in FY2016 (Ministry of Health and Welfare Japan, 1997; Ministry
-of the Environment Japan, 2019). The 2024 notice reports a further fall to
-1,016 by FY2022, with about 60% of plants at 100 t/day or more and an average
-capacity of 172 t/day; it recommends 300 t/day or more where feasible and asks
-prefectures to plan to FY2050, while noting that some have not renewed their
-plans because of coordination and resident difficulties (Ministry of the
-Environment Japan, 2024). The endpoint groups match this direction. Only 11.26%
-of lineages observed in FY2005 but not FY2024 reported installed capacity,
-compared with 64.54% of those observed in FY2024 but not FY2005, which is what
-the replacement of small plants by larger ones would produce. The records do
-not show which facilities were merged or replaced, so the thesis treats
-consolidation as a consistent explanation rather than an estimated effect.
+turnover. The 1997 and 2019 notices reviewed in Section 2.2 promoted
+continuous facilities of 100 t/day or more (Ministry of Health and Welfare
+Japan, 1997; Ministry of the Environment Japan, 2019). The 2019 notice
+recorded a fall from 1,769 incinerators in FY1998 to 1,120 in FY2016. The 2024
+notice reports a further fall to 1,016 by FY2022, with about 60% of facilities
+at 100 t/day or more and an average capacity of 172 t/day (Ministry of the
+Environment Japan, 2024). It recommends 300 t/day or more where feasible and
+asks prefectures to plan to FY2050.
 
-The component findings agree with the closest Japanese evidence on generation
-per tonne and extend it to the whole fleet. Shino (2019) examines 22
-incinerators in Tokyo's special wards over FY2012-FY2017 and shows that
-generation per tonne can be measured precisely while gross thermal efficiency
-depends on uncertain calorific values; there, three incinerator replacements
-raised overall gross thermal efficiency from 0.145 to 0.155, an increase of
-6.9%. This thesis finds the national pattern behind that result. Plants started
-before 1990 have about 79% less installed generating capacity than plants
-started in 2010 or later at the same processing scale, yet their annual
-capacity factors are not lower, and installed sizing is the largest accounting
-component of every older cohort's gap in gross MWh/t. Improvement in this fleet
-therefore comes mainly through replacement, as the changes in design standards
-reviewed in Section 2.2 would predict, rather than through more intensive use
-of existing generators. Because start-year cohort and plant age coincide within
-any year, the comparison cannot separate design vintage from ageing, but its
+The groups in Table 3 match this direction. Only 11.26% of lineages observed
+in FY2005 but not FY2024 reported a generator, compared with 64.54% of those
+observed in FY2024 but not FY2005. This is what the replacement of small
+facilities by larger ones would produce. The records do not show which
+facilities were merged or replaced, so the thesis treats consolidation as a
+consistent explanation and not as an estimated effect.
+
+The RQ2 findings agree with the closest Japanese evidence on generation per
+tonne and extend it to the whole fleet. Shino (2019) examines 22 incinerators
+in Tokyo's special wards over FY2012-FY2017. That study shows that generation
+per tonne can be measured precisely, while gross thermal efficiency depends on
+uncertain calorific values. There, three incinerator replacements raised
+overall gross thermal efficiency from 0.145 to 0.155, an increase of 6.9%.
+
+This thesis finds the national pattern behind that result. Facilities started
+before 1990 have about 79% less installed generating capacity than facilities
+started in 2010 or later at the same processing capacity, yet their capacity
+factors are not lower. Generator size is also the largest part of every older
+cohort's gap in gross MWh/t. The pattern is consistent with improvement coming
+mainly through replacement, as the changes in design standards reviewed in
+Section 2.2 would predict, and less through fuller use of existing generators.
+The comparison cannot separate design from aging (Section 3.5.2), but its
 direction matches both the Tokyo case and the national design guidance.
 
-The persistence of generator design connects these findings to the lock-in
-literature (Seto et al., 2016; Unruh, 2000). Design intensity is the most
-stable component in the panel, with adjacent-year rank persistence of 0.995, so
-a plant's generator size is effectively set for its working life. The 2024
-notice makes the same point prospectively: plants built now may operate until
-about 2050, so new plants should allow for future technologies such as carbon
-capture, utilisation and storage (Ministry of the Environment Japan, 2024).
+The persistence of generator size connects these findings to the lock-in
+literature (Seto et al., 2016; Unruh, 2000). Generator size is the most stable
+part in the data, with adjacent-year rank persistence of 0.995, so a
+facility's generator size is effectively set for its working life. The 2024
+notice makes the same point about the future. Facilities built now may operate
+until about 2050, so they should allow for future technologies such as carbon
+capture, utilization and storage (Ministry of the Environment Japan, 2024).
 Yamada et al. (2023) find that net-zero emissions in the Japanese waste sector
 would require switching plastics to biomass-based materials, recycling to raw
-materials, and capturing carbon at incinerators, and that extending past plans
-is not enough. Taken together, the earlier studies and this thesis point to the
-same practical conclusion: in an incineration-heavy system, the decisions that
-most shape electricity recovery, and readiness for decarbonisation, are made
-when a plant is built or rebuilt.
+materials, and capturing carbon at incinerators. Extending past plans is not
+enough.
 
-## 5.3 Implications for academia, practice, and society
+Taken together, the earlier studies and this thesis point to the same
+practical conclusion. In an incineration-heavy system, the decisions that most
+shape electricity recovery, and readiness for decarbonization, are made when a
+facility is built or rebuilt.
 
-**Academic implications.** Existing studies analyze system outcomes, facility
-performance, and Japanese waste-to-energy policy, but those questions do not
-share one denominator or comparison population. Treating them as if they did can
-turn a descriptive fleet share into a performance statement, or a conditional
-generator comparison into an explanation of why some facilities lack generators. The thesis shows that the two questions can be studied together without collapsing their estimands, and
-that identity reconstruction is part of the research design: endpoint comparisons depend on which annual records are considered continuous.
+## 5.3 Implications for research, practice, and society
 
-**Implications for practice.** Monitoring should report facility, throughput,
-and design-capacity coverage together. The Ministry's headline count, 41.9% of
+**For research.** Earlier studies analyze system outcomes, facility
+performance, and Japanese waste-to-energy policy, but these questions do not
+share one denominator or one comparison group. Treating them as if they did
+can turn a fleet share into a performance statement, or a comparison among
+generators into an explanation of why some facilities have none. The thesis
+shows that the two questions can be studied together while their samples are
+kept apart, and that linking facility records is part of the research design.
+
+**For practice.** Monitoring should report facility, throughput, and
+design-capacity coverage together. The Ministry's headline count, 41.9% of
 incinerators generating electricity, could be published alongside throughput
-coverage: in FY2024 the 469 operating non-generators processed 6.14 million
-tonnes, 19.9% of recorded waste, which is the volume any further expansion of
-generation would address. Prefectural consolidation plans, which target
-continuous plants of 300 t/day or more, could be monitored with the same three
-measures.
-Generator-years should be compared conditional on sizing and start-year cohort
-before gross MWh/t is read as an operating gap. These are diagnostic
-implications, not a ranked list of projects: whether a municipality should
-build, replace, coordinate, maintain, or retire a facility also depends on
-capital costs, waste-supply agreements, grid and internal-use conditions, heat
-demand, and emissions controls.
+coverage. In FY2024 the 469 facilities that processed waste without generating
+handled 6.14 million tonnes, or 19.9% of recorded waste. That is the volume
+any further expansion of generation would address. Prefectural consolidation
+plans, which target continuous facilities of 300 t/day or more, could be
+monitored with the same three measures. Generating facilities should be
+compared at the same generator size and start-year cohort before a difference
+in gross MWh/t is read as an operating gap.
 
-**Social implications.** Recovering electricity can reduce wasted combustion
-heat, but it does not make waste prevention, reuse, and recycling unnecessary.
-Clear measurement prevents a high throughput-coverage statistic from being
-presented as proof of environmental optimality, and avoids treating every
-non-generating facility as an equally feasible opportunity when local waste
-supply, costs, grid access, and alternative treatment arrangements remain
-unobserved.
+These implications are diagnostic and do not rank projects. Whether a
+municipality should build, replace, coordinate, maintain, or retire a facility
+also depends on capital costs, waste-supply agreements, grid and on-site use,
+heat demand, and emissions controls.
 
-## 5.4 Limitations and next evidence needed
+**For society.** Recovering electricity can reduce wasted combustion heat, but
+it does not make waste prevention, reuse, and recycling unnecessary. Clear
+measurement keeps a high throughput coverage from being presented as proof
+that the system is environmentally optimal. It also avoids treating every
+non-generating facility as an equally feasible opportunity, because local
+waste supply, costs, grid access, and alternative treatment are not observed.
 
-The 20 workbooks are hash-identified and parser mappings are documented, but
-their original retrieval timestamps and publisher-side revision history are
-unavailable. Future acquisition should archive both.
+## 5.4 Limitations and future research
 
-Stable administrative lineages remain inferred, and the study period overlaps the Heisei municipal mergers, which changed municipality codes and names; matching on municipality may miss or mis-assign some links in merged areas. The resolver addresses exact
-duplicates, code breaks, row-order dependence, and known difficult links, but no
-physical-site registry verifies ownership, construction, or closure histories.
-The blinded clerical-review packet is generated, but an independent reviewer has
-not yet completed and adjudicated it. This outstanding validation step is
-why the thesis describes deterministic linkage and sensitivity checks rather
-than independently audited identity. Administrative absence is therefore not
-modeled as a physical outcome.
+The 20 workbooks are identified by hash, but their download dates and the
+publisher's revision history were not recorded. Future work should archive
+both.
 
-Generator fields also have strict boundaries. Gross generation is not net
-export; on-site use and useful heat are incomplete; reported capacity may differ
-from availability; and MWh/t is not the European Union R1 energy-efficiency
-indicator, a lifecycle measure, or an economic measure (Grosso et al., 2010).
-Heating-value coverage is insufficient for a common thermal measure. Bounds
-remove 149 rows but may exclude unusual valid cases or retain plausible-looking
-errors.
+The lineages are inferred. No registry of physical sites verifies ownership,
+construction, or closure, so a record that appears or disappears is not
+treated as a verified opening or closure. The
+study period also overlaps the Heisei municipal mergers, which changed
+municipality codes and names, so matching on municipality may miss or
+misassign some links in merged areas. A blinded packet for a second reviewer
+has been prepared, but the review has not been completed, so the linkage has
+not been validated independently.
 
-Reported facility start year is not an equipment date and can bundle original
-design, later equipment, reporting, waste, and municipality context. Annual throughput,
-capacity factor, maintenance, and output are jointly determined. Controls,
-fixed effects, and adjacent differences do not create exogenous variation; the
-equations remain accounting identities and conditional descriptions.
+The generation data have firm limits. Gross generation is not net export.
+On-site use and useful heat are incompletely reported, and reported capacity
+may differ from available capacity. Gross MWh/t is not the European Union R1
+energy-efficiency indicator, a life-cycle measure, or an economic measure
+(Grosso et al., 2010). Too few records report heating value to build a common
+thermal measure. The engineering checks remove 149 records, and they may
+exclude unusual valid cases or keep errors that look plausible.
 
-The 2010-or-later cohort necessarily enters the panel only from FY2010 onward,
-whereas older cohorts span more of the study window. Fiscal-year indicators
-create within-year comparisons where cohorts overlap, but they do not remove
-selective survival, unrecorded replacement, or cohort-specific reporting. The
-adjusted contrasts are conditional administrative differences, not physical
-depreciation or technology effects.
+Throughput, capacity factor, maintenance, and output are determined together
+within a year, and the control variables do not change that. The models and
+the decomposition describe administrative data. They do not estimate causal
+effects.
 
-The next evidence program has three priorities. First, commissioning,
-procurement, or equipment records should verify the administrative lineages
-and distinguish physical openings and closures from record changes. Second, net-export, internal-use, useful-heat, outage, cost, and waste-composition records should characterize project
-and operating performance. Third, only after policy exposure and credible
-comparison units are observed should a later study attempt causal evaluation of
-FIT, subsidy, retrofit, or replacement effects.
+The reported start year is not an equipment date. It can reflect original
+design, later equipment, reporting practice, waste, and municipal context
+together. The 2010-or-later cohort also enters the data only from FY2010,
+while older cohorts span more of the study period. Fiscal-year indicators allow comparison within
+the years where cohorts overlap, but they cannot remove selective survival,
+unrecorded replacement, or cohort-specific reporting. The adjusted differences
+are therefore not measures of physical depreciation or of technology effects.
+
+Future research has three priorities. First, commissioning, procurement, or
+equipment records should be used to verify the lineages and to separate
+physical openings and closures from changes in the records. Second, records of
+net export, on-site use, useful heat, outages, costs, and waste composition
+are needed to describe project and operating performance. Third, causal
+evaluation of the FIT, subsidies, retrofits, or replacement should wait until
+policy exposure and credible comparison groups are observed.
 
 # 6. Conclusion
 
