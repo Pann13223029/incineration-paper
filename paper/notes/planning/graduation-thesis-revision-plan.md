@@ -1,5 +1,10 @@
 # Graduation Thesis Revision Plan (October 2026)
 
+**Superseded (11 December 2026).** Parts 1 and 2 are done, and the thesis now asks
+two questions, so the three-question details below are historical. Only Part 3
+(the second-reviewer link check) is still open. The current plan is
+[language-revision-plan.md](language-revision-plan.md).
+
 Two jobs remain for the Moodle version
 (`paper/submission/graduation-research-ii/assignment-thesis.*`):
 
