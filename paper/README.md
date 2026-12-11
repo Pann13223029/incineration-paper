@@ -7,8 +7,8 @@ This directory contains the active article, supplement, figures, evidence snapsh
 - Target journal track: `Waste Management`
 - Public journal prose: [`manuscript/paper.md`](manuscript/paper.md)
 - Public LaTeX source: [`manuscript/paper.tex`](manuscript/paper.tex)
-- Professor prose: [`manuscript/professor/paper.md`](manuscript/professor/paper.md)
-- Professor LaTeX source: [`manuscript/professor/paper.tex`](manuscript/professor/paper.tex)
+- Graduation thesis source (Word route): [`manuscript/professor/paper.md`](manuscript/professor/paper.md)
+- Graduation thesis source (PDF route): [`manuscript/professor/paper.tex`](manuscript/professor/paper.tex)
 - Revision state: [`submission/current-status.md`](submission/current-status.md)
 - Canonical evidence: [`../output/`](../output/)
 - Synchronized evidence copies: [`evidence/`](evidence/)
@@ -48,7 +48,7 @@ The prior-operation sensitivity uses 13,072 rows, 1,019 lineages, and 33 events;
 
 | Path | Role |
 |:--|:--|
-| `manuscript/` | Public journal sources plus the comprehensive professor profile. |
+| `manuscript/` | Public journal sources plus the graduation thesis source in `professor/`. |
 | `supplement/` | Identity, estimator, robustness, and supporting detail. |
 | `figures/` | Figure builders plus rendered PDF/PNG assets. |
 | `tables/` | Paper-facing table drafts and extracts. |

@@ -1306,8 +1306,7 @@ Table A.1 reports every focal coefficient used for the RQ2 interpretation.
 Furnace-group, facility-group, furnace-count, fiscal-year, and intercept
 coefficients are nuisance adjustments rather than thesis estimands. Section
 3.5 defines the models and variables; Table 4 and Appendix Table A.1 report
-the estimates needed to evaluate both research questions without consulting
-external files.
+the estimates needed to evaluate both research questions within this document.
 
 # Appendix B. Additional methods and diagnostics
 

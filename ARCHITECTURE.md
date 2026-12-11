@@ -142,7 +142,7 @@ If a source changes, run `npm run paper:sync`; do not edit its copy. `npm run pa
 | `npm run claims:verify` | Check registered numerical claims, required disclosures, and stale wording. |
 | `npm run paper:export:nopdf` | Export Markdown, HTML, and DOCX from the Markdown manuscript. |
 | `npm run paper:build:latex` | Build figures and the LaTeX reading PDF. |
-| `npm run paper:build:professor` | Build the A4 professor-facing graduation-thesis PDF. |
+| `npm run paper:build:professor` | Build a reading-copy PDF of the graduation thesis source. |
 | `npm run repo:check` | Check ownership paths, Markdown links, and journal-format gates. |
 
 The public reading PDF is built from `paper/manuscript/paper.tex` and copied to

@@ -19,7 +19,7 @@ This is a paper-first workspace derived from a defended thesis. Develop the pape
 | Robustness and quality | `output/robustness_results.md`, `output/data_quality_sensitivity.md`, `output/identifier_gap_audit.md` | Keep limitations visible. |
 | Claim synchronization | `output/claim_verification.md`, `output/claim_evidence_map.md` | Run `npm run claims:verify` after claim edits. |
 | Public journal prose | `paper/manuscript/paper.md`, `paper/manuscript/paper.tex` | Keep Markdown and LaTeX semantically synchronized. |
-| Professor prose | `paper/manuscript/professor/paper.md`, `paper/manuscript/professor/paper.tex` | Preserve comprehensive explanation while using the same empirical evidence. |
+| Graduation thesis prose | `paper/manuscript/professor/paper.md`, `paper/manuscript/professor/paper.tex` | The single source of the submitted thesis (two questions). Edit both files together; `npm run thesis:build:assignment` checks them and builds the Word and PDF files without rewriting the text. |
 | Paper-facing evidence | `paper/evidence/current/` | Generated copies; never hand-edit. |
 | Thesis baseline | `legacy/` | Reference-only unless explicitly targeted. |
 

@@ -1,27 +1,35 @@
-# Professor-Facing Thesis Profile
+# Graduation Thesis Source
 
-This directory maintains the comprehensive professor-review thesis profile,
-originally separated from the public journal draft at commit `4ac9afe`. Its
-LaTeX wrapper presents the current professor-facing content as an APU-style
-graduation thesis: 12-point type on
-A4 paper, 1.5 line spacing, a formal cover, contents, lists of figures and
-tables, and front/main-matter page numbering. It shares the canonical analysis,
-evidence, tables, figures, and supplement with the public profile; it is not an
-independent empirical pipeline.
+This directory holds the single source of the submitted graduation thesis
+(two research questions: coverage and generator sizing):
 
-Build the professor-facing PDF with:
+- `paper.md` is the Word route.
+- `paper.tex` is the PDF route.
+
+Edit both files together and keep them saying the same thing. The thesis
+shares the analysis, evidence, tables, and figures with the journal manuscript
+in `paper/manuscript/`; it is not an independent empirical pipeline.
+
+Build the submission files with:
 
 ```bash
-npm run paper:build:professor
+npm run thesis:build:assignment
 ```
 
-The canonical tracked reading copy is
-`paper/share/professor-review-thesis.pdf`. The former
-`paper/share/professor-review-manuscript-latex.pdf` path is refreshed as a
-compatibility alias.
+The build stamps the title-page date, checks the text (AI-use declaration,
+the fleet-composition numbers, Section 5.2, no first-entry material), copies
+both files to `paper/submission/graduation-research-ii/`, and builds the Word
+and PDF files there. It does not rewrite the text.
 
-`npm run repo:check` conservatively excludes tables, captions, equations, and
-headings when enforcing the APU minimum of 6,500 English main-text words.
+`npm run paper:build:professor` compiles the same LaTeX source to
+`paper/share/professor-review-thesis.pdf` as a reading copy.
+
+`npm run repo:check` excludes tables, captions, equations, and headings when
+enforcing the APU minimum of 6,500 English main-text words.
+
+Until December 2026 this directory held a longer professor-review version from
+which the submitted thesis was generated. That version was last at commit
+`bbef6a2`.
 
 ## Immutable Baseline Hashes
 

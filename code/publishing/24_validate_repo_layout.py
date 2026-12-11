@@ -248,8 +248,8 @@ def check_professor_thesis_format() -> tuple[list[str], dict[str, int]]:
     latex = PROFESSOR_LATEX_PATH.read_text(encoding="utf-8")
 
     try:
-        main = manuscript.split("## 1. Introduction", 1)[1].split(
-            "## Acknowledgements", 1
+        main = manuscript.split("\n# 1. Introduction", 1)[1].split(
+            "\n# Acknowledgements", 1
         )[0]
     except IndexError:
         return [
@@ -264,7 +264,8 @@ def check_professor_thesis_format() -> tuple[list[str], dict[str, int]]:
         )
 
     required_latex = {
-        r"\documentclass[12pt,a4paper]{article}": "12-point A4 document class",
+        # The submitted thesis follows the Moodle template, which is letter size.
+        r"\documentclass[12pt,letterpaper]{article}": "12-point letter-size document class",
         r"\onehalfspacing": "1.5 line spacing",
         r"\begin{titlepage}": "formal title page",
         "Graduation Thesis": "Graduation Thesis designation",
@@ -325,9 +326,9 @@ def main() -> int:
         f"{format_metrics['highlights']} highlights."
     )
     print(
-        "Professor thesis format passed: "
+        "Thesis source format passed: "
         f"{thesis_metrics['reader_main_words']} main-text words excluding tables, "
-        "captions, equations, and headings; 12-point A4 thesis front matter present."
+        "captions, equations, and headings; 12-point thesis front matter present."
     )
     return 0
 

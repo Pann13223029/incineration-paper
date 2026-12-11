@@ -115,7 +115,7 @@ npm run repo:check
 | `paper:export:nopdf` | Build portable Markdown and HTML submission artifacts. |
 | `paper:export:docx` | Optionally build Markdown, HTML, and DOCX where the document helper is available. |
 | `paper:build:latex` | Build figures and the public journal reading PDF. |
-| `paper:build:professor` | Build the A4 professor-facing graduation-thesis PDF. |
+| `paper:build:professor` | Build a reading-copy PDF of the graduation thesis source. |
 | `repo:check` | Validate required paths, Markdown links, and journal-format gates. |
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for stage ownership and [`AGENTS.md`](AGENTS.md) for editing rules.
