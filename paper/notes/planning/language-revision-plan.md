@@ -10,8 +10,8 @@ for everything except the second-reviewer link check.
 | Step | State | Review notes |
 |:--|:--|:--|
 | 0. Single source | Done, 11 December 2026 (commit `4bae772`) | Rebuilt thesis identical except one appendix phrase |
-| 1. Introduction | Rewritten, waiting for the author's OK | [01-introduction.md](../review/language-revision/01-introduction.md) |
-| 2. Methodology | Not started | |
+| 1. Introduction | Approved by the author, 11 December 2026 | [01-introduction.md](../review/language-revision/01-introduction.md) |
+| 2. Methodology | Rewritten, waiting for the author's OK | [02-methodology.md](../review/language-revision/02-methodology.md) |
 | 3. Results | Not started | |
 | 4. Discussion | Not started | |
 | 5. Literature Review | Not started | |
@@ -21,7 +21,7 @@ The checks in "Checks after every section" are run by
 `code/publishing/26_check_thesis_text.py`. Its first run showed that the Word
 and PDF sources already disagreed in about 20 paragraphs of Sections 1, 2, 4,
 and 5 (differences that predate this revision). Each section's rewrite removes
-them; Section 1 is now clean.
+them; Sections 1 and 3 are now clean.
 
 ## Decisions (author, 11 December 2026)
 

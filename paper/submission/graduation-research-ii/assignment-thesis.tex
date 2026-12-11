@@ -548,131 +548,129 @@ estimands.
 
 \section{Methodology}
 
-\subsection{Source workbooks and recoverable provenance}
+\subsection{Data source}
 
-The source is the Ministry of the Environment Japan General Waste Treatment
-Survey facility workbook series, also distributed through the Japanese official
-statistics system (e-Stat, n.d.; Ministry of the Environment Japan, 2026). The
-study covers 20 fiscal years, FY2005--FY2024. For each year, the data-processing procedure
-reads the first workbook sheet and searches the first six spreadsheet rows for
-recognized Japanese header terms. The resulting standardized fields include
-facility and municipality information, reported start year, waste-processing
-design capacity, annual throughput, furnace and facility attributes, installed
-electrical capacity, and gross electricity generated.
+The data come from the facility workbooks of the General Waste Treatment
+Survey, which the Ministry of the Environment publishes each year (Ministry of
+the Environment Japan, 2026). The workbooks are also distributed through
+Japan's official statistics portal (e-Stat, n.d.). The study covers 20 fiscal
+years, FY2005--FY2024. The fields used are facility and municipality
+information, reported start year, waste-processing design capacity, annual
+throughput, furnace and facility attributes, installed electrical capacity, and
+gross electricity generated.
 
-Appendix B.4 records each workbook's hash, header row, and field mapping. Sold-electricity and sales-revenue fields are missing for FY2005-FY2017, one reason the outcome is gross generation rather than net export or revenue.
+Appendix B.4 describes how the workbooks are read and records each workbook's
+hash, header row, and field mapping. The fields for electricity sold and sales
+revenue are missing for FY2005--FY2017, which is one reason the thesis analyzes
+gross generation.
 
-Parsing yields 23,599 raw rows. Six rows are exact duplicates of another source
-record and are collapsed before identity resolution, leaving 23,593 unique
-facility-year records. Derived age is fiscal year minus reported start year.
-Thirty-six source ages are missing and 355 are negative. Negative values are
-converted to missing for age-dependent analysis rather than set to zero.
-Waste-processing utilization is annual throughput divided by 365 times design
-capacity. Installed generation is indicated by reported electrical capacity
-greater than zero.
+Reading the workbooks gives 23,599 rows. Six rows exactly duplicate another row
+and are removed before linking, which leaves 23,593 records, each describing
+one facility in one fiscal year. Facility age is the fiscal year minus the
+reported start year. The source age is missing for 36 records and negative for
+355. Negative ages are treated as missing in any analysis that uses age.
+Utilization is annual throughput divided by 365 times design capacity. A
+facility is counted as having a generator when its reported electrical capacity
+is greater than zero.
 
-\subsection{Stable administrative lineages and asset episodes}
+\subsection{Linking records into stable administrative lineages}
 
-Official facility codes cannot support the longitudinal design by themselves.
-All 3,716 rows in FY2010--FY2012 lack a code. Between FY2019 and FY2020, both
-years contain codes, yet the sets have zero overlap. The latter break is a
-complete recode, not evidence that the entire fleet was replaced. Across that
-transition, the identity resolver restores 1,064 adjacent-year lineage links,
-equivalent to 97.3\% of FY2019 records. Across the longer FY2009--FY2013 bridge,
-882 official codes overlap while 1,135 stable lineages are linked.
+The official facility codes cannot link records across the whole period. All
+3,716 records in FY2010--FY2012 lack a code. FY2019 and FY2020 both have codes,
+but the two years have no code in common. That break is a complete recoding; it
+does not mean that the whole fleet was replaced.
 
-The resolver therefore constructs a \emph{stable administrative lineage}: a sequence
-of records judged to describe the same continuing administrative facility or
-site history, not a claim that ownership, buildings, or equipment remain
-unchanged. The deterministic algorithm normalizes names and identifiers,
-collapses exact duplicates, compares records only within prefecture using name,
-municipality, start year, capacity, furnace count, facility type, and official
-code, resolves adjacent years before short gaps, and assigns links one-to-one.
-Large reported configuration changes within a lineage start a new asset
-episode. The result contains 1,690 stable administrative lineages and 1,767
-asset episodes. Sixteen accepted links, spanning 14 lineages, have a low
-matching margin but strong evidence; the component analyses
-therefore include identity-certain sensitivities that exclude all 14 lineages.
-Appendix B gives the full algorithm, match-audit counts, executable tests, and
-the blinded clerical-review packet, whose independent completion remains
-outstanding.
+The thesis therefore links records with its own procedure. A *stable
+administrative lineage* is a sequence of annual records judged to describe the
+same continuing facility. It is an administrative link. It does not claim that
+the owner, buildings, or equipment stayed the same, and it is not a verified
+physical site.
 
-\subsection{Analytical frames and estimands}
+The procedure is deterministic. It standardizes names and identifiers and
+compares records only within the same prefecture, using name, municipality,
+start year, capacity, furnace count, facility type, and official code. It links
+adjacent years first and short gaps second, and each record can be linked to
+only one record in another year. When a lineage reports a large change in its
+configuration, the records after the change are treated as a new asset episode.
 
-The two RQs use related but non-identical samples. Table~\ref{tab:frames}
-prevents their denominators from being blended.
+The result is 1,690 lineages and 1,767 asset episodes. Across the
+FY2019--FY2020 recoding, the procedure links 1,064 pairs of adjacent-year
+records, equal to 97.3\% of FY2019 records. Across the longer FY2009--FY2013
+gap, 882 official codes match, while the procedure links 1,135 lineages.
+
+Sixteen links, in 14 lineages, were accepted on strong evidence but by a narrow
+margin. The RQ2 analysis is therefore repeated without those 14 lineages.
+Appendix B.1 gives the full algorithm, the counts from the match audit, and the
+automated tests. The linkage has not yet been validated independently: a
+blinded packet for a second reviewer has been prepared but not completed.
+
+\subsection{Samples for each research question}
+
+The two RQs use different samples, listed in Table~\ref{tab:frames}. RQ1 uses
+every record. RQ2 uses only records with waste throughput and electricity
+output that pass the engineering checks in Section 3.5.1. All results are
+descriptive associations in administrative data. They do not estimate causal
+effects.
 
 \begin{table}[H]
 \centering
-\caption{Analytical frames after identity and data-quality checks}
+\caption{Samples used in the analysis}
 \label{tab:frames}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
 \renewcommand{\arraystretch}{1.14}
-\begin{tabularx}{\textwidth}{L{3.2cm}R{1.5cm}R{1.4cm}Y}
+\begin{tabularx}{\textwidth}{L{3.6cm}R{1.3cm}R{1.3cm}Y}
 \toprule
-Frame & Facility-year rows & Stable lineages & Estimand \\
+Sample & Records & Lineages & Used for \\
 \midrule
-Full administrative panel & 23,593 & 1,690 & Annual facility,
-throughput, and design-capacity coverage \\
-Positive-throughput, positive-output generators & 6,660 & 504 &
-Descriptive operating-generator frame \\
-Engineering-valid component model & 6,511 & 493 & Conditional
-generator-component associations \\
+All records & 23,593 & 1,690 & Annual coverage by facilities, throughput, and
+design capacity (RQ1) \\
+Records with throughput and electricity output & 6,660 & 504 &
+Description of operating generators \\
+Records that pass the engineering checks & 6,511 & 493 & Models of generator
+size and capacity factor (RQ2) \\
 \bottomrule
 \end{tabularx}
 \renewcommand{\arraystretch}{1}
 \normalsize
 \end{table}
 
-\subsection{RQ1: coverage definitions and fleet composition}
+\subsection{RQ1: coverage measures and fleet composition}
 
-The first research question compares four transparent percentages rather
-than asking readers to follow several similar formulas. Facility participation
-is the percentage of retained records reporting positive installed electrical
-capacity. The active-facility version uses only records with positive annual
-throughput in the denominator. Throughput coverage is the share of recorded
-waste processed at facilities reporting positive electricity output. Design-capacity coverage is the share of national waste-processing capacity located at
-facilities reporting positive installed electrical capacity.
+RQ1 compares four percentages. \emph{Facility coverage} is the share of all
+records that report installed electrical capacity. \emph{Active-facility
+coverage} is the same share among records with waste throughput in that year.
+*Throughput coverage* is the share of recorded waste processed at facilities
+that report electricity output. \emph{Design-capacity coverage} is the share of
+national waste-processing design capacity at facilities that report installed
+electrical capacity. Throughput coverage uses electricity output because a
+facility with a generator does not necessarily generate in every year.
 
-The thesis's facility count differs slightly from the Ministry's published
-41.9\%. In the FY2024 records retained here, 417 of 1,014 report installed
-electrical capacity, or 41.1\%. The Ministry defines generating facilities and
-the set of facilities counted differently, so its ratio is quoted as context
-and is not used in the calculations.
+In the FY2024 records, 417 of 1,014 report installed electrical capacity, or
+41.1\%. This is slightly below the Ministry's published 41.9\%, because the
+Ministry defines generating facilities and the set of facilities counted
+differently. The Ministry's figure is quoted only as context.
 
-These measures answer different questions. Facility participation shows how
-widely generation equipment appears across records, whereas throughput and
-design-capacity coverage show how much waste activity or nominal processing
-capacity lies within the generating segment. Positive output is used for the
-throughput numerator because installed equipment does not guarantee generation
-in every year.
+The annual percentages describe a different set of facilities each year, so a
+rise does not show that continuing facilities added generators. To separate the
+two, the FY2005 and FY2024 comparison is repeated for lineages observed in both
+years. It is then repeated for two stricter groups: lineages that stay in the
+same asset episode, and lineages observed in all 20 fiscal years. An exact
+decomposition (Melitz \& Polanec, 2015) splits the national change into three
+parts: change within continuing lineages, records that appear, and records that
+disappear. A record can appear or disappear because of reporting or linking as
+well as construction or closure, so these groups are not treated as verified
+openings or closures. Appendix A gives the formulas.
 
-The annual percentages are repeated cross-sections, not direct conversion rates
-for continuing facilities. The analysis therefore repeats the FY2005 and FY2024
-comparison among administrative lineages observed in both endpoint years, then
-applies stricter same-episode and complete-panel checks. Endpoint-only groups
-describe changes in observed fleet composition, but administrative appearance
-or disappearance is not treated as verified physical opening or closure. An
-exact decomposition (Melitz \& Polanec, 2015) splits the all-record change into
-continuing, appearing, and disappearing records. The
-formal definitions and accounting expressions are consolidated in Appendix A.
+\subsection{RQ2: generator size, capacity factor, and utilization}
 
-\subsection{RQ2: engineering decomposition and component models}
+\subsubsection{Definitions and sample}
 
-\subsubsection{Quantities and analysis sample}
-
-This section proceeds in two steps. First, it models installed generator size
-and annual use as separate outcomes. Second, it uses an exact accounting
-identity to show how those components combine with waste loading to produce
-gross MWh/t. The identity organizes interpretation; it is not a second source
-of empirical evidence.
-
-The engineering analysis separates what is installed from how intensively it is
-used. Let $G_{it}$ be annual gross generation in megawatt-hours (MWh), $W_{it}$
-annual throughput in tonnes, $K_{it}$ installed electrical capacity in
-kilowatts (kW), and $C_{it}$ waste-processing design capacity in tonnes per day
-(t/day). Define
+RQ2 separates what is installed from how much it is used. For facility $i$ in
+year $t$, $G_{it}$ is annual gross generation in megawatt-hours (MWh) and
+$W_{it}$ is annual throughput in tonnes. $K_{it}$ is installed electrical
+capacity in kilowatts (kW), and $C_{it}$ is waste-processing design capacity in
+tonnes per day (t/day). Four ratios are defined:
 
 \begin{align}
 Y_{it}&=\frac{G_{it}}{W_{it}}
@@ -689,12 +687,12 @@ U_{it}&=\frac{W_{it}}{365C_{it}}
 \label{eq:waste-utilization}
 \end{align}
 
-The factor 8.76 converts one kW operating for 8,760 hours into annual MWh. These
-quantities come from annual administrative reports rather than continuous meter
-or dispatch records. Accordingly, this thesis treats $F_{it}$ as an
-administrative annual electrical capacity-factor proxy; later references to
-``capacity factor'' use this bounded meaning. The definitions imply the exact
-facility-year identity
+The factor 8.76 converts one kW running for all 8,760 hours of a year into MWh.
+Generator design intensity $D$ is called \emph{generator size} in the rest of
+the thesis, because it measures the generator against the facility's processing
+capacity. The capacity factor $F$ is calculated from annual reports instead of
+meter readings, so it is an approximate measure of how fully the generator was
+used. The four ratios are linked by an exact identity:
 
 \begin{equation}
 Y_{it}=\frac{8.76}{365}\frac{D_{it}F_{it}}{U_{it}}
@@ -702,58 +700,61 @@ Y_{it}=\frac{8.76}{365}\frac{D_{it}F_{it}}{U_{it}}
 \label{eq:engineering-identity}
 \end{equation}
 
-Gross MWh/t is thus a ratio produced jointly by installed sizing, annual use of
-that electrical capacity, and annual waste loading. The identity does not say
-that any one component is exogenous. For example, throughput, capacity factor,
-maintenance, and waste composition may be jointly determined during a year.
+Gross MWh/t therefore rises with generator size and capacity factor and falls
+with utilization. The identity is arithmetic. It shows how the parts combine,
+but it does not show what causes what: throughput, capacity factor,
+maintenance, and waste composition may all be determined together within a
+year.
 
-The primary sample requires positive installed capacity, throughput, and gross
-output. Values are excluded rather than clipped if gross intensity falls
-outside 0.01--0.80 MWh/t, electrical capacity factor outside 0.02--1.20,
-waste-processing utilization outside 0.02--1.20, or generator design intensity
-outside 0.1--100 kW per t/day. A non-missing non-negative reported age and all
-model fields are also required. Of 6,660 positive-throughput, positive-output
-rows, 149 fail at least one check, leaving 6,511 rows across 493 lineages.
-Heating value between 3 and 25 megajoules per kilogram (MJ/kg) is audited as a
-plausibility field but is not an inclusion condition for the primary component
-models; 102 otherwise valid rows lack it.
+The sample for RQ2 requires installed capacity, throughput, and gross output
+all above zero. A record is excluded if gross intensity is outside 0.01--0.80
+MWh/t, capacity factor outside 0.02--1.20, utilization outside 0.02--1.20, or
+generator size outside 0.1--100 kW per t/day. A reported age that is neither
+missing nor negative and a value for every model variable are also required. Of
+the 6,660 records with throughput and output, 149 fail at least one check,
+which leaves 6,511 records in 493 lineages. Heating value is checked for
+plausibility (3 to 25 megajoules per kilogram, MJ/kg) but is not required, and
+102 otherwise valid records lack it. Appendix B.2 explains the bounds and
+reports results under tighter and looser ones.
 
-Appendix B explains these plausibility bounds and their conservative and broad alternatives.
+\subsubsection{Models of generator size and capacity factor}
 
-\subsubsection{Primary component models}
+Two regression models compare start-year cohorts. The first explains installed
+electrical capacity by processing capacity, start-year cohort, furnace count,
+technology group, and fiscal year. The second explains capacity factor by the
+same variables plus utilization. Both are pooled ordinary-least-squares models
+with standard errors clustered by lineage (Wooldridge, 2010), and facilities
+started in 2010 or later are the reference cohort. A third model relates gross
+generation to throughput and installed capacity, with the same cohort,
+technology, furnace-count, and year variables. Appendix A gives the full
+specifications.
 
-The first pair of models asks whether reported start-year cohorts differ in raw
-installed generator size and annual electrical-capacity use after comparing
-records with the same observed scale, technology, furnace count, and fiscal
-year. Keeping these outcomes separate prevents gross MWh/t from acting as an
-ambiguous stand-alone performance score.
+The start year is the year a facility reports as its start. It is not a
+verified date of generator installation. Within any fiscal year, start-year
+cohort and facility age carry the same information, so differences between
+cohorts combine the design standards of the time, aging, and survival.
 
-Two pooled ordinary-least-squares models are estimated with standard errors clustered by administrative lineage (Wooldridge, 2010). The first models reported installed electrical capacity after adjustment for processing scale, start-year cohort, furnace count, technology groups, and fiscal year. The second models annual electrical capacity factor with the same adjustment set plus waste-processing utilization. The 2010-or-later start-year cohort is the reference group. Reported facility start year is an administrative cohort marker, not a verified generator-installation date. A separate gross-output model relates reported generation to annual throughput and installed capacity under the same cohort, technology, furnace-count, and year adjustments. Appendix A gives the full specifications.
+\subsubsection{Decomposition of cohort differences}
 
-\subsubsection{Common-control accounting decomposition}
+The decomposition shows how much of each cohort's difference in gross MWh/t
+corresponds to each part of the identity. Four regressions use exactly the same
+records and variables, with the logarithms of generator size, capacity factor,
+utilization, and gross intensity as outcomes. Because the identity links the
+four outcomes, each cohort's difference in gross intensity equals its
+generator-size difference plus its capacity-factor difference minus its
+utilization difference. This holds exactly by construction, so the
+decomposition describes how a gap is made up. It cannot confirm the models or
+show that one part causes another. Appendix A gives the regression system.
 
-This second step is an accounting reconciliation rather than another
-performance test. By applying exactly the same rows and controls to every
-component, it allocates each adjusted gross-intensity contrast among installed
-sizing, annual electrical-capacity use, and waste loading.
+The capacity-factor differences in the decomposition differ from those in the
+Section 3.5.2 model, which holds utilization fixed. The decomposition cannot
+hold utilization fixed, because utilization is one of its parts, so the two
+sets of coefficients answer different questions.
 
-Four additional regressions use exactly the same rows and control variables for generator design intensity, capacity factor, waste utilization, and gross generation intensity. Because the four outcomes are algebraically connected, each adjusted gross-intensity cohort gap equals the generator-design component plus the capacity-factor component minus the waste-utilization component. Appendix A reports the formal regression system.
-
-This common-control identity decomposition is an accounting reconciliation of
-the relative log-scale components of generator sizing, annual electrical-capacity use, and waste loading. Because the equality is guaranteed by the
-definitions and identical regression design matrices, it cannot independently
-confirm the outcome models or establish causal mediation. It is distinct from
-the primary capacity-factor model above, which
-includes $U$ and asks how capacity factor differs at equal observed waste
-utilization. Those conditional capacity-factor coefficients cannot be inserted
-into the component sum. A sensitivity excludes the 14 lineages whose reported
-facility start-year cohort changes during follow-up, leaving 6,291 rows across 479
-lineages.
-
-\subsubsection{Diagnostics and robustness}
-
-Appendix B reports checks of whether the component interpretation survives alternative
-samples, bounds, time periods, and within-episode comparisons.
+A sensitivity analysis excludes the 14 lineages whose start-year cohort changes
+during the study period, which leaves 6,291 records in 479 lineages. Appendix
+B.3 reports further checks with alternative samples, bounds, and time periods,
+and comparisons within asset episodes.
 
 \section{Results}
 
@@ -1648,7 +1649,7 @@ simultaneous changes in throughput, maintenance, installed capacity, and output.
 
 \subsection{Source workbook provenance}
 
-The provenance audit records all 20 workbooks, their filenames, byte sizes,
+For each year, the processing code reads the first sheet of the workbook and finds the header among the first six rows by searching for known Japanese column names. The provenance audit records all 20 workbooks, their filenames, byte sizes,
 256-bit Secure Hash Algorithm (SHA-256) hashes, parsed sheet names, detected
 header rows, and final field
 mappings. The files total 15,158,836 bytes and have 20 distinct hashes.
