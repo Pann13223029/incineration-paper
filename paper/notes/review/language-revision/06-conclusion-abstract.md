@@ -86,11 +86,21 @@ up to them. No other number in the thesis changed during the revision.
 
 ## Progress deck and script
 
-Not changed. Every headline number in the deck (41.1%, 80.1%, 70.5%, 19.5 and
-2.2 points, 79.1%, 58.6%, 23.5%, 23,593 records, 1,690 lineages, 6,511 records,
-732 lineages) still matches the thesis, and no finding changed. The deck and
-its script say "plants" where the thesis now says "facilities". That is the
-deck's own spoken wording and was left alone.
+Updated afterwards, at the author's request, to use the thesis's terms. No
+number and no finding changed.
+
+- "plant" is "facility" throughout; "facility histories" is "lineages", with
+  a one-line gloss on slide 6.
+- "Size, Use, Loading" is "Generator size, Capacity factor, Utilization" on
+  slides 10, 13 and 27 and in the script.
+- The exact split is worded as in the thesis: continuing lineages, records
+  that appear, records that disappear (slides 2, 10, 12, 26).
+- Tables 1 to 5 carry the thesis's titles; slide 26 uses Table 3's row labels.
+- "accounting" is "arithmetic" or "exact identity"; "endpoint" is "first and
+  last years"; "ageing" is "aging".
+- The progress slide now shows 7 of 9 done: Section 5.2 is written and the
+  language revision is finished; the main text is "about 7,500 words". The
+  deck stays dated October 2026.
 
 ## Still for the author
 
