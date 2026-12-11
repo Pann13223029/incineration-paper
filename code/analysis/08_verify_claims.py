@@ -1698,6 +1698,9 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
     for key in manuscript_keys:
         text = texts[key]
         is_professor_profile = key.startswith("professor_")
+        # The submitted thesis dropped the first-entry question in October
+        # 2026; only the journal manuscript still reports the entry model.
+        reports_entry = not is_professor_profile
         add_requirement(
             checks,
             "stable_site_identity",
@@ -1860,245 +1863,165 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                     f"{fleet['active_positive_output_facility_share_pct']:.1f}% output."
                 ),
             )
-        add_requirement(
-            checks,
-            "firth_method_and_frames",
-            key,
-            re.search(r"Firth|Jeffreys[- ]prior", text, re.IGNORECASE) is not None
-            and all(
-                contains_number(text, value)
-                for value in (
-                    adoption["broad_rows"],
-                    adoption["broad_sites"],
-                    adoption["broad_events"],
-                    adoption["prior_rows"],
-                    adoption["prior_sites"],
-                    adoption["prior_events"],
-                    adoption["continuity_rows"],
-                    adoption["continuity_sites"],
-                    adoption["continuity_events"],
-                    adoption["identity_certain_rows"],
-                    adoption["identity_certain_sites"],
-                    adoption["identity_certain_events"],
-                    revision["bootstrap_repetitions"],
-                )
-            ),
-            (
-                "Name Firth/Jeffreys-prior bias reduction and report broad frame "
-                f"{adoption['broad_rows']:,}/{adoption['broad_sites']:,}/{adoption['broad_events']} "
-                "plus prior-operation frame "
-                f"{adoption['prior_rows']:,}/{adoption['prior_sites']:,}/{adoption['prior_events']} "
-                "and same-episode sensitivity "
-                f"{adoption['continuity_rows']:,}/{adoption['continuity_sites']:,}/"
-                f"{adoption['continuity_events']}; identity-certain sensitivity "
-                f"{adoption['identity_certain_rows']:,}/"
-                f"{adoption['identity_certain_sites']:,}/"
-                f"{adoption['identity_certain_events']}, with "
-                f"{revision['bootstrap_repetitions']} "
-                "lineage bootstraps for the reduced model."
-            ),
-        )
-        add_requirement(
-            checks,
-            "revised_entry_scale_and_influence",
-            key,
-            contains_context_number(
-                text,
-                r"300.{0,30}100|100.{0,30}300|odds ratio|scale select",
-                revision["scale_or"],
-                (2,),
-            )
-            and contains_context_number(
-                text,
-                r"confidence interval|CI|bootstrap",
-                revision["scale_or_ci_low"],
-                (2,),
-            )
-            and contains_number(text, revision["influence_or_low"], (2,))
-            and contains_number(text, revision["influence_or_high"], (2,))
-            and contains_context_number(
-                text, r"continuity[- ]lineage", revision["continuity_events"]
-            )
-            and contains_context_number(
-                text, r"rebuild|replacement", revision["rebuild_events"]
-            ),
-            (
-                f"Report reduced-model scale OR={revision['scale_or']:.2f} "
-                f"(CI {revision['scale_or_ci_low']:.2f}-"
-                f"{revision['scale_or_ci_high']:.2f}), event-attack range "
-                f"{revision['influence_or_low']:.2f}-"
-                f"{revision['influence_or_high']:.2f}, and exact-event composition."
-            ),
-        )
-        add_requirement(
-            checks,
-            "entry_capacity_support",
-            key,
-            contains_context_number(
-                text,
-                r"empirical percentile|percentile|tail",
-                revision["capacity_300_empirical_percentile_pct"],
-                (2,),
-            )
-            and contains_context_number(
-                text,
-                r"300.{0,30}t/day|at or above",
-                revision["capacity_300_risk_rows_at_or_above"],
-            )
-            and contains_context_number(
-                text,
-                r"300.{0,60}events?|at\s+or\s+above",
-                revision["capacity_300_events_at_or_above"],
-            )
-            and all(
-                contains_number(text, revision[field], (2,))
-                for field in (
-                    "standardized_risk_24_per_1000",
-                    "standardized_risk_60_per_1000",
-                    "standardized_risk_120_per_1000",
-                )
-            ),
-            (
-                "Disclose 300 t/day as an upper-tail contrast and report denser-support "
-                "standardized predictions at 24, 60, and 120 t/day."
-            ),
-        )
-        add_requirement(
-            checks,
-            "entry_temporal_collinearity",
-            key,
-            contains_number(text, revision["calendar_elapsed_correlation"], (3, 4))
-            and contains_number(text, revision["calendar_vif"], (2,))
-            and contains_number(text, revision["elapsed_risk_vif"], (2,))
-            and contains_number(text, revision["processing_scale_vif"], (2,))
-            and re.search(
-                r"temporal coefficients?.{0,80}not interpreted|not interpret.{0,80}temporal",
-                text,
-                re.IGNORECASE | re.DOTALL,
-            )
-            is not None,
-            "Report temporal collinearity and avoid separate interpretation of calendar and elapsed-risk coefficients.",
-        )
-        if is_professor_profile:
+        if reports_entry:
             add_requirement(
                 checks,
-                "revised_entry_extended_robustness",
+                "firth_method_and_frames",
                 key,
-                contains_number(text, revision["functional_form_or_low"], (2,))
-                and contains_number(text, revision["functional_form_or_high"], (2,))
-                and contains_number(text, revision["geographic_or_low"], (2,))
-                and contains_number(text, revision["geographic_or_high"], (2,))
-                and contains_number(text, revision["event_prefectures"])
-                and contains_context_number(
-                    text,
-                    r"two.{0,30}prior|two-year|reporting-state|reporting state",
-                    revision["strict_state_events"],
-                )
-                and contains_number(text, revision["strict_state_or"], (2,)),
+                re.search(r"Firth|Jeffreys[- ]prior", text, re.IGNORECASE) is not None
+                and all(
+                    contains_number(text, value)
+                    for value in (
+                        adoption["broad_rows"],
+                        adoption["broad_sites"],
+                        adoption["broad_events"],
+                        adoption["prior_rows"],
+                        adoption["prior_sites"],
+                        adoption["prior_events"],
+                        adoption["continuity_rows"],
+                        adoption["continuity_sites"],
+                        adoption["continuity_events"],
+                        adoption["identity_certain_rows"],
+                        adoption["identity_certain_sites"],
+                        adoption["identity_certain_events"],
+                        revision["bootstrap_repetitions"],
+                    )
+                ),
                 (
-                    "Report alternative-form and leave-one-prefecture OR ranges plus "
-                    f"the {revision['strict_state_events']}-event two-prior-year "
-                    "reporting-state sensitivity."
+                    "Name Firth/Jeffreys-prior bias reduction and report broad frame "
+                    f"{adoption['broad_rows']:,}/{adoption['broad_sites']:,}/{adoption['broad_events']} "
+                    "plus prior-operation frame "
+                    f"{adoption['prior_rows']:,}/{adoption['prior_sites']:,}/{adoption['prior_events']} "
+                    "and same-episode sensitivity "
+                    f"{adoption['continuity_rows']:,}/{adoption['continuity_sites']:,}/"
+                    f"{adoption['continuity_events']}; identity-certain sensitivity "
+                    f"{adoption['identity_certain_rows']:,}/"
+                    f"{adoption['identity_certain_sites']:,}/"
+                    f"{adoption['identity_certain_events']}, with "
+                    f"{revision['bootstrap_repetitions']} "
+                    "lineage bootstraps for the reduced model."
                 ),
             )
+        if reports_entry:
             add_requirement(
                 checks,
-                "entry_state_semantic_boundary",
+                "revised_entry_scale_and_influence",
                 key,
-                contains_number(text, revision["ambiguous_capacity_output_rows"])
-                and contains_number(text, revision["ambiguous_capacity_output_lineages"])
+                contains_context_number(
+                    text,
+                    r"300.{0,30}100|100.{0,30}300|odds ratio|scale select",
+                    revision["scale_or"],
+                    (2,),
+                )
+                and contains_context_number(
+                    text,
+                    r"confidence interval|CI|bootstrap",
+                    revision["scale_or_ci_low"],
+                    (2,),
+                )
+                and contains_number(text, revision["influence_or_low"], (2,))
+                and contains_number(text, revision["influence_or_high"], (2,))
+                and contains_context_number(
+                    text, r"continuity[- ]lineage", revision["continuity_events"]
+                )
+                and contains_context_number(
+                    text, r"rebuild|replacement", revision["rebuild_events"]
+                ),
+                (
+                    f"Report reduced-model scale OR={revision['scale_or']:.2f} "
+                    f"(CI {revision['scale_or_ci_low']:.2f}-"
+                    f"{revision['scale_or_ci_high']:.2f}), event-attack range "
+                    f"{revision['influence_or_low']:.2f}-"
+                    f"{revision['influence_or_high']:.2f}, and exact-event composition."
+                ),
+            )
+        if reports_entry:
+            add_requirement(
+                checks,
+                "entry_capacity_support",
+                key,
+                contains_context_number(
+                    text,
+                    r"empirical percentile|percentile|tail",
+                    revision["capacity_300_empirical_percentile_pct"],
+                    (2,),
+                )
+                and contains_context_number(
+                    text,
+                    r"300.{0,30}t/day|at or above",
+                    revision["capacity_300_risk_rows_at_or_above"],
+                )
+                and contains_context_number(
+                    text,
+                    r"300.{0,60}events?|at\s+or\s+above",
+                    revision["capacity_300_events_at_or_above"],
+                )
+                and all(
+                    contains_number(text, revision[field], (2,))
+                    for field in (
+                        "standardized_risk_24_per_1000",
+                        "standardized_risk_60_per_1000",
+                        "standardized_risk_120_per_1000",
+                    )
+                ),
+                (
+                    "Disclose 300 t/day as an upper-tail contrast and report denser-support "
+                    "standardized predictions at 24, 60, and 120 t/day."
+                ),
+            )
+        if reports_entry:
+            add_requirement(
+                checks,
+                "entry_temporal_collinearity",
+                key,
+                contains_number(text, revision["calendar_elapsed_correlation"], (3, 4))
+                and contains_number(text, revision["calendar_vif"], (2,))
+                and contains_number(text, revision["elapsed_risk_vif"], (2,))
+                and contains_number(text, revision["processing_scale_vif"], (2,))
                 and re.search(
-                    r"no reported positive capacity|not (?:verified|proven) (?:physical )?absence|blank.{0,100}(?:absence|capacity)",
+                    r"temporal coefficients?.{0,80}not interpreted|not interpret.{0,80}temporal",
                     text,
                     re.IGNORECASE | re.DOTALL,
                 )
                 is not None,
-                (
-                    "Disclose blank/zero-capacity positive-output exceptions and avoid "
-                    "equating a blank field with verified physical absence."
-                ),
-            )
-            add_requirement(
-                checks,
-                "entry_standardized_absolute_risk",
-                key,
-                contains_context_number(
-                    text,
-                    r"per 1,000|standardized|annual (?:risk|probabilit|entr)",
-                    revision["standardized_risk_100_per_1000"],
-                    (2,),
-                )
-                and contains_context_number(
-                    text,
-                    r"per 1,000|standardized|annual (?:risk|probabilit|entr)",
-                    revision["standardized_risk_300_per_1000"],
-                    (2,),
-                ),
-                (
-                    "Translate the primary odds ratio into standardized annual "
-                    f"risk: {revision['standardized_risk_100_per_1000']:.2f} and "
-                    f"{revision['standardized_risk_300_per_1000']:.2f} entries per "
-                    "1,000 facility-years at 100 and 300 t/day."
-                ),
-            )
-            add_requirement(
-                checks,
-                "entry_flexible_temporal_sensitivity",
-                key,
-                contains_context_number(
-                    text,
-                    r"11-parameter|flexible.{0,30}(?:era|duration|temporal)|temporal-form",
-                    revision["legacy_temporal_or"],
-                    (2,),
-                )
-                and contains_context_number(
-                    text,
-                    r"11-parameter|lineage bootstrap|temporal-form",
-                    revision["legacy_temporal_ci_low"],
-                    (2,),
-                ),
-                (
-                    "Surface the flexible calendar/duration sensitivity: OR "
-                    f"{revision['legacy_temporal_or']:.2f} (CI "
-                    f"{revision['legacy_temporal_ci_low']:.2f}-"
-                    f"{revision['legacy_temporal_ci_high']:.2f})."
-                ),
+                "Report temporal collinearity and avoid separate interpretation of calendar and elapsed-risk coefficients.",
             )
         quartiles = adoption["capacity_quartile_counts"]
-        add_requirement(
-            checks,
-            "adoption_capacity_quartile_counts",
-            key,
-            contains_context_number(
-                text,
-                r"smallest.{0,50}(?:quartile|processing)|Q1",
-                quartiles["Q1 smallest"]["risk_rows"],
+        if reports_entry:
+            add_requirement(
+                checks,
+                "adoption_capacity_quartile_counts",
+                key,
+                contains_context_number(
+                    text,
+                    r"smallest.{0,50}(?:quartile|processing)|Q1",
+                    quartiles["Q1 smallest"]["risk_rows"],
+                )
+                and contains_context_number(
+                    text,
+                    r"second quartile|Q2",
+                    quartiles["Q2"]["risk_rows"],
+                )
+                and contains_context_number(
+                    text,
+                    r"third(?: quartile)?|Q3",
+                    quartiles["Q3"]["risk_rows"],
+                    window=80,
+                )
+                and contains_context_number(
+                    text,
+                    r"largest(?: quartile)?|Q4",
+                    quartiles["Q4 largest"]["risk_rows"],
+                    window=80,
+                ),
+                (
+                    "Report exact capacity-quartile risk rows: "
+                    f"{quartiles['Q1 smallest']['risk_rows']:,}, "
+                    f"{quartiles['Q2']['risk_rows']:,}, "
+                    f"{quartiles['Q3']['risk_rows']:,}, and "
+                    f"{quartiles['Q4 largest']['risk_rows']:,}."
+                ),
             )
-            and contains_context_number(
-                text,
-                r"second quartile|Q2",
-                quartiles["Q2"]["risk_rows"],
-            )
-            and contains_context_number(
-                text,
-                r"third(?: quartile)?|Q3",
-                quartiles["Q3"]["risk_rows"],
-                window=80,
-            )
-            and contains_context_number(
-                text,
-                r"largest(?: quartile)?|Q4",
-                quartiles["Q4 largest"]["risk_rows"],
-                window=80,
-            ),
-            (
-                "Report exact capacity-quartile risk rows: "
-                f"{quartiles['Q1 smallest']['risk_rows']:,}, "
-                f"{quartiles['Q2']['risk_rows']:,}, "
-                f"{quartiles['Q3']['risk_rows']:,}, and "
-                f"{quartiles['Q4 largest']['risk_rows']:,}."
-            ),
-        )
         add_requirement(
             checks,
             "engineering_components",
@@ -2235,31 +2158,7 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                     "component quantities are algebraically or mechanically coupled."
                 ),
             )
-        t1 = adoption["event_time_one"]
-        all_t1 = t1["all"]
-        continuity_t1 = t1["Continuity-lineage entry"]
-        rebuild_t1 = t1["Rebuild/replacement-like entry"]
-        if is_professor_profile:
-            add_requirement(
-                checks,
-                "post_entry_pathway_results",
-                key,
-                contains_number(text, int(all_t1["events"]))
-                and contains_number(text, all_t1["mean_gross_rank_pct"] * 100, (1,))
-                and contains_number(text, int(continuity_t1["events"]))
-                and contains_number(
-                    text, continuity_t1["mean_design_rank_pct"] * 100, (1,)
-                )
-                and contains_number(text, int(rebuild_t1["events"]))
-                and contains_number(
-                    text, rebuild_t1["mean_design_rank_pct"] * 100, (1,)
-                ),
-                (
-                    "Report event-time-one pathway counts and ranks from the generated "
-                    "trajectory table."
-                ),
-            )
-        else:
+        if not is_professor_profile:
             add_requirement(
                 checks,
                 "post_entry_pathway_public_placement",
@@ -2271,6 +2170,19 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                 )
                 is not None,
                 "State that the exploratory pathway comparison is supplemental.",
+            )
+        if is_professor_profile:
+            add_requirement(
+                checks,
+                "entry_scope_note",
+                key,
+                re.search(
+                    r"first reported generation.{0,80}not modeled",
+                    text,
+                    re.IGNORECASE | re.DOTALL,
+                )
+                is not None,
+                "State that first reported generation at an existing facility is not modeled.",
             )
 
     if "supplement" in texts:
