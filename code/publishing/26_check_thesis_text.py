@@ -133,6 +133,8 @@ def normalize(text: str, fmt: str) -> str:
         text = re.sub(r"\\(?:textbf|textit|emph)\{([^{}]*)\}", r"\1", text)
         text = re.sub(r"(Appendix Table|Table|Figure|Tables|Figures)~\\ref\{[^}]*\}", r"\1 #", text)
         text = re.sub(r"\\url\{([^}]*)\}", r"\1", text)
+        text = re.sub(r'\\"\{([a-zA-Z])\}', lambda m: {"u": "ü", "o": "ö", "a": "ä"}.get(m.group(1), m.group(1)), text)
+        text = text.replace(r"$^{\circ}$C", "°C").replace(r"^{\circ}C", "°C")
         text = text.replace("``", '"').replace("''", '"')
         text = text.replace("---", "-").replace("--", "-")
         text = text.replace(r"\(", "$").replace(r"\)", "$")
