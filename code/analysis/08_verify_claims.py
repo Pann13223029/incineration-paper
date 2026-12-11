@@ -2049,7 +2049,7 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                 key,
                 contains_context_number(
                     text,
-                    r"capacity[- ]factor.{0,80}(?:rows?|observations?).{0,80}(?:exceed|above)|(?:rows?|observations?).{0,80}(?:exceed|above).{0,80}1\.00",
+                    r"capacity[- ]factor.{0,80}(?:rows?|records?|observations?).{0,80}(?:exceed|above)|(?:rows?|records?|observations?).{0,80}(?:exceed|above).{0,80}1\.00",
                     components["capacity_factor_above_one"],
                 )
                 and contains_number(text, 1.20, (1, 2))

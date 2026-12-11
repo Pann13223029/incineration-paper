@@ -126,9 +126,9 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFram
     subset = data.set_index("cohort").loc[list(DECOMPOSITION_ORDER)]
     y = np.arange(len(DECOMPOSITION_ORDER) - 1, -1, -1, dtype=float)
     columns = (
-        ("log_design_component", "Generator design", INK, "o", -0.18),
+        ("log_design_component", "Generator size", INK, "o", -0.18),
         ("log_capacity_factor_component", "Capacity factor", MID, "s", 0.0),
-        ("negative_log_utilization_component", "Waste loading", LIGHT, "^", 0.18),
+        ("negative_log_utilization_component", "Utilization", LIGHT, "^", 0.18),
     )
     style_contrast_axis(ax)
     for column, label, color, marker, offset in columns:
@@ -168,14 +168,14 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFram
         marker="|",
         color=INK,
         linewidths=1.4,
-        label="Direct log gap",
+        label="Total gap",
         zorder=4,
     )
     ax.set_yticks(y, DECOMPOSITION_ORDER)
     ax.set_xlim(-1.75, 0.45)
     ax.set_xticks([-1.5, -1.0, -0.5, 0.0])
     ax.set_title(
-        "C. Common-control component accounting",
+        "C. Parts of the gap in log gross MWh/t",
         loc="left",
         fontsize=8.2,
         fontweight="bold",

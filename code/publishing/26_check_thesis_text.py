@@ -142,7 +142,7 @@ def normalize(text: str, fmt: str) -> str:
         text = text.replace("~", " ").replace(r"\,", "").replace(r"\ ", " ")
     else:
         text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
-        text = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1", text)
+        text = re.sub(r"(?<![\w*])\*([^*]{1,80})\*(?![\w*])", r"\1", text)
         text = re.sub(r"(Appendix Table|Table|Figure) [A-B]?\.?\d+", r"\1 #", text)
         text = text.replace("“", '"').replace("”", '"').replace("’", "'").replace("–", "-").replace("—", "-")
     text = text.replace("$", "")
