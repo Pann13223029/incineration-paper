@@ -132,126 +132,117 @@ Japan, generator sizing, capacity factor
 
 \section{Introduction}
 
-Japan's municipal waste system relies extensively on incineration for volume
-reduction and hygienic treatment. Electricity recovery can use part of the heat
-released during combustion, but it does not by itself make incineration
-preferable to prevention, reuse, or recycling. Its value depends on plant
-design, waste properties, energy use, and the wider waste and electricity
-systems (Astrup et al., 2009, 2015; Brunner \& Rechberger, 2015; European
-Commission, 2017). Japan-specific work likewise extends beyond a binary label
-of whether a plant generates electricity (Uno, 2015; Tabata \& Tsai, 2016;
-Yamada et al., 2023).
+Japan's municipal waste system relies heavily on incineration, which reduces
+the volume of waste, treats it hygienically, and releases heat that can
+generate electricity. Recovering that electricity does not make incineration
+preferable to prevention, reuse, or recycling. Its value depends on facility
+design, the properties of the waste, how the energy is used, and the wider
+waste and electricity systems (Astrup et al., 2009, 2015; Brunner \&
+Rechberger, 2015; European Commission, 2017). Research on Japan likewise looks
+beyond whether a facility generates electricity at all (Uno, 2015; Tabata \&
+Tsai, 2016; Yamada et al., 2023).
 
-The Ministry's FY2024 national summary reports 415 electricity-generating
-facilities among 991 incineration facilities, or 41.9\% (Ministry of the
-Environment Japan, 2026). That published context is distinct from this thesis's
-analytical measure: 417 of 1,014 retained FY2024 facility records report
-positive installed electrical capacity, or 41.1\%. The numerator definition and
-record denominator differ, so the official ratio is not substituted into the
-analytical calculations.
+The first problem is that the headline national statistic is a count of
+facilities. The Ministry of the Environment's summary for fiscal year (FY) 2024
+reports that 415 of 991 incineration facilities, or 41.9\%, generate
+electricity (Ministry of the Environment Japan, 2026). A count gives a small
+facility that runs for part of the day the same weight as a large facility that
+runs continuously, although the two handle very different amounts of waste. It
+shows how widely generators are installed, but not how much waste the
+generating facilities handle or how much processing capacity they hold. In the
+data analyzed in this thesis, 41.1\% of facility records reported a
+generator in FY2024, yet the facilities that generated electricity handled
+80.1\% of the waste. (Section 3.4 explains the small difference from the
+Ministry's figure.)
 
-The most visible national statistic is often a facility count. Yet a small
-intermittent facility and a large continuous facility each contribute one unit,
-despite handling different waste volumes. A count describes how widely
-equipment appears across records, not how much waste passes through generating
-facilities or where processing capacity is located. Those are distinct coverage
-questions.
+A second problem is following the same facility over time. The Ministry's
+annual workbooks have no identifier that lasts the whole period: facility codes
+are missing for FY2010--FY2012, and every code changes between FY2019 and
+FY2020. If the codes were used as they stand, facilities that simply continued
+would look new, and any comparison of the same facilities over time would be
+distorted.
 
-A second problem arises in facility histories. The workbooks lack a reliable
-identifier over the full period: codes are absent in FY2010-FY2012 and fully
-change between FY2019 and FY2020. Treating them as persistent keys would make
-continuing facilities look new and distort any comparison of the same
-facilities over time.
+A third problem is the usual performance measure, gross electricity generated
+per tonne of waste, in megawatt-hours per tonne (MWh/t). This ratio mixes three
+things. The first is generator size: how large the generator is relative to the
+facility's processing capacity. The second is capacity factor: how fully the
+generator is used over the year. The third is utilization: how fully the
+processing capacity is used. Read as a single measure of how well a facility
+operates, it can make a difference in design look like a difference in
+operation.
 
-A third problem concerns gross electricity divided by throughput. This gross
-megawatt-hours-per-tonne (MWh/t) ratio combines generator size relative to
-processing capacity, annual use of
-installed electrical capacity, and waste loading. Treating it as an independent
-operating measure can make a design-cohort difference look operational.
+This thesis addresses the three problems in one national study of facility
+records from FY2005 to FY2024. It has three objectives, one for each problem.
+The first is to link each facility's annual records into a continuous history,
+here called a stable administrative lineage, before making any comparison over
+time. The second is to measure coverage by facilities, by tonnes of waste, and
+by processing capacity. The third is to separate gross generation per tonne
+into generator size, capacity factor, and utilization. The aim is descriptive
+and diagnostic. The contribution is a diagnosis at two margins. Coverage
+separates the number of facilities with generators from the waste they handle.
+Generator sizing separates what is installed from how much it is used.
 
-This thesis addresses these problems in one national facility-level study. It
-reconstructs stable administrative lineages before comparing facilities over
-time, separates facility participation from waste-volume and design-capacity
-coverage, and decomposes gross generation intensity into observable engineering
-components. The aim is descriptive and diagnostic.
+\subsection{Research questions and scope}
 
-\subsection{Research questions}
-
-The two research questions (RQs) are:
+The thesis asks two research questions (RQs).
 
 \begin{quote}
 \textbf{RQ1: Coverage and fleet composition.} How did the share of facility
-records reporting installed electrical-generation capacity evolve from FY2005
-to FY2024; how does that count-based measure compare with the shares of recorded
-waste throughput and processing design capacity covered by generating
-facilities; and how much of the endpoint change remains among administrative
+records reporting installed electrical capacity change from FY2005 to FY2024?
+How does that share compare with the share of waste handled by facilities
+reporting electricity output, and with the share of processing capacity at
+facilities reporting installed capacity? How much of the change remains among
 lineages observed in both years?
 \end{quote}
 
 \begin{quote}
-\textbf{RQ2: Installed design and annual use.} Among engineering-valid
-operating-generator years, how do raw installed electrical capacity and annual
-electrical capacity factor differ across reported facility start-year cohorts
-after observed controls? Under a common control design, what are the relative
-accounting components of cohort differences in gross MWh/t?
+\textbf{RQ2: Installed design and annual use.} Among facility records with
+valid generation data, how do installed electrical capacity and annual capacity
+factor differ between start-year cohorts after adjusting for scale, technology,
+and year? Under the same adjustments, how much of each cohort's difference in
+gross MWh/t is accounted for by generator size, capacity factor, and
+utilization?
 \end{quote}
 
-The sequence matters. RQ1 establishes the denominator problem at fleet level.
-RQ2 begins only after positive throughput and gross output are observed, and
-asks what produces differences within the generating segment. Figure~\ref{fig:coverage}
-shows the annual count, throughput, and design-capacity coverage measures that
-anchor this sequence.
+RQ1 comes first because it shows, for the whole fleet, how much the answer
+depends on what is counted. RQ2 applies only to facilities that process waste
+and generate electricity, and asks why their output per tonne differs.
+Figure~\ref{fig:coverage} shows the three coverage measures for each year.
 
 First reported generation at an existing facility is not modeled. It occurred
 only 55 times among lineages observed without generation over twenty years, and
-the endpoint comparison in Section 4.1 shows that such within-lineage
-conversion added little to the national rise; it is left for future work.
+the endpoint comparison in Section 4.1 shows that such conversions added little
+to the national rise. It is left for future work.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\textwidth,height=0.72\textheight,
   keepaspectratio]{figure1_two_part_framework.pdf}
-\caption[Annual electricity-recovery coverage by denominator,
-FY2005--FY2024]{Annual electricity-recovery coverage among retained Japanese
-municipal-incinerator records, FY2005--FY2024. ``Facilities'' is the share of
-records reporting positive installed electrical capacity; ``Throughput'' is
-the share of annual waste processed at records reporting positive electricity
-output; and ``Capacity'' is the share of total waste-processing design capacity
-at records reporting positive installed electrical capacity. These three
-denominators answer different questions and are not interchangeable.}
+\caption[Electricity-recovery coverage measured three ways,
+FY2005--FY2024]{Share of Japanese municipal-incinerator records with electricity recovery,
+FY2005--FY2024, measured three ways. ``Facilities'' is the share of records
+reporting installed electrical capacity. ``Throughput'' is the share of annual
+waste processed at records reporting electricity output. ``Capacity'' is the
+share of waste-processing design capacity at records reporting installed
+electrical capacity. The three measures answer different questions.}
 \label{fig:coverage}
 \end{figure}
 
-\subsection{Thesis objectives and significance}
+\subsection{Significance and structure of the thesis}
 
-The thesis has three linked objectives. First, it establishes a reproducible
-longitudinal facility record before comparing facilities over time. This is
-necessary because the official identifiers do not provide an uninterrupted key
-over the study period. Second, it compares three fleet-coverage denominators
-rather than allowing the facility count to stand for the whole system. Third,
-it decomposes gross generation per tonne into generator design intensity,
-electrical capacity factor, and waste-processing utilization. The objectives
-therefore progress from data identity, to fleet description, and finally to
-conditional engineering structure.
+The work matters in three ways. For research, it shows that coverage and
+generator performance can be studied together without mixing their
+denominators, and that linking facility records is part of the research design.
+For practice, it shows whether a low share of facilities also means a low share
+of waste, and whether a difference in output per tonne reflects generator size
+or annual use. For society, it keeps electricity recovery in its place within
+the waste hierarchy. Section 5.3 returns to each point.
 
-The significance is threefold. Academically, the thesis shows how coverage and generator performance can be studied together without collapsing
-their different denominators and comparison populations, and why identity
-reconstruction is part of the research design. Practically, it tells national
-and municipal decision-makers whether low participation by count also means low
-coverage of waste activity and whether a gross-output difference reflects
-generator size or annual use. Socially, it keeps electricity recovery within the
-waste hierarchy. Section 5.3 returns to each implication after the results.
-
-The remainder of the thesis is organized as follows. Section 2 reviews
-research on waste-to-energy within the waste hierarchy, Japan's municipal
-context, the measurement of energy-recovery performance, and infrastructure
-persistence, and identifies the research gap. Section 3 describes the data, the
-reconstruction of facility lineages, and the methods used for each research
-question. Section 4 reports the results for RQ1 and RQ2 in turn. Section 5
-interprets the findings and discusses their implications and limitations.
-Section 6 concludes. Appendix A gives the formal model definitions and coefficient tables, and
-Appendix B documents the lineage algorithm, engineering bounds, and additional
-component diagnostics.
+Section 2 reviews earlier research and identifies the gap. Section 3 describes
+the data and methods. Section 4 reports the results. Section 5 discusses them,
+and Section 6 concludes. Appendix A gives the model definitions and coefficient
+tables. Appendix B documents the linking algorithm, the engineering bounds, and
+additional diagnostics.
 
 \section{Literature Review}
 
@@ -643,6 +634,12 @@ capacity. The active-facility version uses only records with positive annual
 throughput in the denominator. Throughput coverage is the share of recorded
 waste processed at facilities reporting positive electricity output. Design-capacity coverage is the share of national waste-processing capacity located at
 facilities reporting positive installed electrical capacity.
+
+The thesis's facility count differs slightly from the Ministry's published
+41.9\%. In the FY2024 records retained here, 417 of 1,014 report installed
+electrical capacity, or 41.1\%. The Ministry defines generating facilities and
+the set of facilities counted differently, so its ratio is quoted as context
+and is not used in the calculations.
 
 These measures answer different questions. Facility participation shows how
 widely generation equipment appears across records, whereas throughput and

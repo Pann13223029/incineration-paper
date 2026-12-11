@@ -5,8 +5,23 @@ Prepared 11 December 2026 from a full read of
 Conclusion, about 7,800 words). This plan replaces the October revision plan
 for everything except the second-reviewer link check.
 
-No thesis text has been changed yet. The revision starts only after the author
-approves this plan.
+## Status
+
+| Step | State | Review notes |
+|:--|:--|:--|
+| 0. Single source | Done, 11 December 2026 (commit `4bae772`) | Rebuilt thesis identical except one appendix phrase |
+| 1. Introduction | Rewritten, waiting for the author's OK | [01-introduction.md](../review/language-revision/01-introduction.md) |
+| 2. Methodology | Not started | |
+| 3. Results | Not started | |
+| 4. Discussion | Not started | |
+| 5. Literature Review | Not started | |
+| 6. Conclusion and Abstract | Not started | |
+
+The checks in "Checks after every section" are run by
+`code/publishing/26_check_thesis_text.py`. Its first run showed that the Word
+and PDF sources already disagreed in about 20 paragraphs of Sections 1, 2, 4,
+and 5 (differences that predate this revision). Each section's rewrite removes
+them; Section 1 is now clean.
 
 ## Decisions (author, 11 December 2026)
 
