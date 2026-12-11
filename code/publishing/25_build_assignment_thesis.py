@@ -36,6 +36,9 @@ OUT_TEX = OUT_DIR / "assignment-thesis.tex"
 OUT_DOCX = OUT_DIR / "assignment-thesis.docx"
 OUT_PDF = OUT_DIR / "assignment-thesis.pdf"
 EXAMINER_CSV = ROOT / "output" / "examiner_sensitivities.csv"
+REVIEW_ROBUSTNESS_CSV = ROOT / "output" / "review_cohort_gap_robustness.csv"
+REVIEW_SIZES_CSV = ROOT / "output" / "review_endpoint_group_sizes.csv"
+REVIEW_THERMAL_CSV = ROOT / "output" / "review_thermal_check.csv"
 
 # Title-page date: the build date unless THESIS_DATE is set, e.g. "15 January 2027".
 THESIS_DATE = os.environ.get("THESIS_DATE") or f"{date.today().day} {date.today():%B %Y}"
@@ -120,6 +123,32 @@ def validate_examiner_numbers(label: str, text: str) -> None:
     missing = [value for value in expected if value not in flat]
     if missing:
         raise SystemExit(f"{label}: composition numbers do not match {EXAMINER_CSV.name}: {missing}")
+
+
+def validate_review_numbers(label: str, text: str) -> None:
+    """Fail when Table 3's capacity column or Appendix Tables A.2 and A.3 drift from the review outputs."""
+    import csv
+
+    def load(path: Path) -> list[dict[str, str]]:
+        with open(path, encoding="utf-8") as handle:
+            return list(csv.DictReader(handle))
+
+    flat = re.sub(r"\s+", " ", text).replace("\\%", "%").replace("--", "-")
+    expected: list[str] = []
+    for row in load(REVIEW_ROBUSTNESS_CSV):
+        expected.append(f"{float(row['total_gap']):.2f} ({float(row['generator_size_part']):.2f})")
+    for row in load(REVIEW_THERMAL_CSV):
+        if row["sample"] == "Records with a plausible heating value":
+            expected.append(f"{float(row['conversion_ratio_part']):.3f}")
+            expected.append(f"{float(row['heating_value_part']):.3f}")
+    for row in load(REVIEW_SIZES_CSV):
+        expected.append(f"{float(row['median_t_day']):g}")
+        if row["group"] in ("Lineages in FY2005 only", "Lineages in FY2024 only"):
+            expected.append(f"{float(row['share_100_t_day_or_more_pct']):.1f}%")
+            expected.append(f"{float(row['continuous_operation_pct']):.1f}%")
+    missing = sorted({value for value in expected if value not in flat})
+    if missing:
+        raise SystemExit(f"{label}: review-check numbers do not match output/review_*.csv: {missing}")
 
 
 def pandoc_binary() -> str:
@@ -306,6 +335,7 @@ def prepare(source: Path, fmt: str) -> str:
     check_related_work(text, fmt)
     validate_visible_language(f"thesis {label}", text)
     validate_examiner_numbers(f"thesis {label}", text)
+    validate_review_numbers(f"thesis {label}", text)
     return text
 
 

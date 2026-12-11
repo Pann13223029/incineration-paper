@@ -579,7 +579,10 @@ whose start-year cohort changes during the study period, which leaves 6,291
 records in 479 lineages. Appendix B.3 reports further checks with alternative
 samples, bounds, and time periods, and comparisons within asset episodes. It
 also reports rank persistence: the correlation between a lineage's rank within
-one fiscal year and its rank in the next.
+one fiscal year and its rank in the next. A final check uses the reported lower
+heating value of the waste. It splits each cohort gap into a part from the
+energy content of the waste and a part from its conversion to gross
+electricity.
 
 # 4. Results
 
@@ -603,31 +606,34 @@ FY2024, coverage rises only from 29.92% to 32.10%, or 2.19 points. Among the
 similar small change, from 29.73% to 32.26%. Of the 16 generators added on net
 among the 732 lineages, 10 are in the 54 lineages that changed asset episode,
 where the number with a generator rose from 12 to 22. Table 3 reports every
-group.
+group, with its median processing capacity.
 
 **Table 3. Facility coverage in FY2005 and FY2024, by group of lineages**
 
-| Group | FY | Lineages | With a generator | Share |
-|:--|--:|--:|--:|--:|
-| All records | 2005 | 1,318 | 285 | 21.62% |
-| All records | 2024 | 1,014 | 417 | 41.12% |
-| Lineages in both years | 2005 | 732 | 219 | 29.92% |
-| Lineages in both years | 2024 | 732 | 235 | 32.10% |
-| In both years, same asset episode | 2005 | 678 | 207 | 30.53% |
-| In both years, same asset episode | 2024 | 678 | 213 | 31.42% |
-| Lineages in all 20 fiscal years | 2005 | 713 | 212 | 29.73% |
-| Lineages in all 20 fiscal years | 2024 | 713 | 230 | 32.26% |
-| Lineages in FY2005 only | 2005 | 586 | 66 | 11.26% |
-| Lineages in FY2024 only | 2024 | 282 | 182 | 64.54% |
+| Group | FY | Lineages | With a generator | Share | Median t/day |
+|:--|--:|--:|--:|--:|--:|
+| All records | 2005 | 1,318 | 285 | 21.62% | 80 |
+| All records | 2024 | 1,014 | 417 | 41.12% | 120 |
+| Lineages in both years | 2005 | 732 | 219 | 29.92% | 100 |
+| Lineages in both years | 2024 | 732 | 235 | 32.10% | 120 |
+| In both years, same asset episode | 2005 | 678 | 207 | 30.53% | 100 |
+| In both years, same asset episode | 2024 | 678 | 213 | 31.42% | 120 |
+| Lineages in all 20 fiscal years | 2005 | 713 | 212 | 29.73% | 100 |
+| Lineages in all 20 fiscal years | 2024 | 713 | 230 | 32.26% | 120 |
+| Lineages in FY2005 only | 2005 | 586 | 66 | 11.26% | 50.5 |
+| Lineages in FY2024 only | 2024 | 282 | 182 | 64.54% | 128 |
 
 The lineages observed in only one of the two years differ sharply. Of the
 lineages observed only in FY2024, 64.54% report a generator, compared with
-11.26% of those observed only in FY2005. The exact decomposition (Melitz &
-Polanec, 2015) splits the 19.50-point rise into 2.19 points from continuing
-lineages, 9.02 from appearing records, and 8.29 from disappearing records. The
-national rise is therefore consistent with a change in the composition of the
-recorded fleet. Few generators were added within continuing lineages, and most
-of those where the asset episode changed.
+11.26% of those observed only in FY2005. The FY2024-only lineages are also
+larger and more often run continuously. Their median processing capacity is 128
+t/day against 50.5 t/day, and 80.9% report full continuous operation against
+35.3%. The exact decomposition (Melitz & Polanec, 2015) splits the 19.50-point
+rise into 2.19 points from continuing lineages, 9.02 from appearing records,
+and 8.29 from disappearing records. The national rise is therefore consistent
+with a change in the composition of the recorded fleet. Few generators were
+added within continuing lineages, and most of those where the asset episode
+changed.
 
 FY2024 shows how the measures differ. Of the 1,014 records, 417 report a
 generator, which gives the facility coverage of 41.1%. Among the 879 records
@@ -741,9 +747,11 @@ gross MWh/t arithmetically and offsets part of their generator-size gap. For
 the pre-1990 and 1990s cohorts, the capacity-factor part is near zero. Their
 positive capacity-factor coefficients of 0.302 and 0.198 in the Section 3.5.2
 model appear only when utilization is held fixed. For the 2000s cohort, a
-smaller generator size and a lower capacity factor both contribute. Excluding
-the 14 lineages whose cohort changes leaves 6,291 records in 479 lineages and
-gives the same ordering, with total log gaps of -1.306, -0.702, and -0.280.
+smaller generator size and a lower capacity factor both contribute. The
+ordering holds in all eight robustness checks, where generator size is between
+82% and 134% of each total gap (Appendix Table A.2). One of them excludes the
+14 lineages whose cohort changes, which leaves 6,291 records in 479 lineages
+and total log gaps of -1.306, -0.702, and -0.280.
 
 ![Figure 2. Differences between start-year cohorts in the 6,511 records from 493 lineages that pass the engineering checks. Panels A and B show adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity and in capacity factor. Panel C splits each cohort's difference in log gross MWh/t into three parts: generator size , capacity factor, and utilization . Bars are 95% confidence intervals clustered by lineage, and the short vertical mark is the total gap. The parts in Panel C sum exactly by the identity in Section 3.5.1.](../../figures/thesis_cohort_components.png)
 
@@ -753,16 +761,23 @@ throughput (95% CI 0.536 to 0.740). It is 0.576 with respect to installed
 electrical capacity (95% CI 0.502 to 0.650), after adjusting for cohort,
 technology, furnace count, and year. The model's $R^2$ is 0.914.
 
-Appendix B.3 reports a specification check, rank persistence, and robustness
-checks across periods, weights, bounds, and the lineages with narrow-margin
-links. The conclusions are stable across them. Generator size is the most
-persistent part: its adjacent-year rank persistence is 0.995 and its
-within-to-total variance ratio is 0.016, compared with 0.873 and 0.426 for
+The gaps are not explained by the energy content of the waste. On the 5,806
+records with a plausible reported heating value, each gap splits exactly into a
+heating-value part and a part from the conversion of that energy to gross
+electricity. The heating-value parts are -0.050, 0.003, and -0.015, against
+total gaps of -1.252, -0.702, and -0.267 (Appendix Table A.3).
+
+Appendix B.3 reports a specification check and rank persistence. Generator size
+is the most persistent part: its adjacent-year rank persistence is 0.995 and
+its within-to-total variance ratio is 0.016, compared with 0.873 and 0.426 for
 capacity factor. Generator size is mostly a design attribute that differs
 between assets, while capacity factor varies much more within an asset over
 time. Because generator size hardly changes within a lineage, the
-generator-size gap between cohorts is unlikely to reflect aging. It can still
-reflect survival, because the older cohorts shrink over the period (Table 5).
+generator-size gap between cohorts is unlikely to reflect aging. Survival is a
+separate concern, because the older cohorts shrink over the period (Table 5).
+Keeping only the 401 lineages still in the sample in FY2024 leaves the gaps
+almost unchanged, at -1.21, -0.70, and -0.27 (Appendix Table A.2). The check
+cannot cover facilities that left the records before FY2005.
 
 # 5. Discussion
 
@@ -835,12 +850,17 @@ more and an average capacity of 172 t/day (Ministry of the Environment Japan,
 2024). It recommends 300 t/day or more where feasible and asks prefectures to
 plan to FY2050.
 
-The groups in Table 3 match this direction. Only 11.26% of lineages observed
-in FY2005 but not FY2024 reported a generator, compared with 64.54% of those
-observed in FY2024 but not FY2005. This is what the replacement of small
-facilities by larger ones would produce. The records do not show which
-facilities were merged or replaced, so the thesis treats consolidation as a
-consistent explanation and not as an estimated effect.
+The groups in Table 3 match this direction. Only 11.26% of lineages observed in
+FY2005 but not FY2024 reported a generator, compared with 64.54% of those
+observed in FY2024 but not FY2005. The second group is also larger: 61.9% of
+its lineages have a processing capacity of 100 t/day or more, against 35.3% of
+the first. This is what the replacement of small facilities by larger ones
+would produce. The movement is toward the 100 t/day minimum more than the 300
+t/day target. Across all records, the share at 100 t/day or more rose from
+44.5% to 56.9%, and the share at 300 t/day or more from 15.3% to 18.3%. The
+records do not show which facilities were merged or replaced, so the thesis
+treats consolidation as a consistent explanation and not as an estimated
+effect.
 
 The RQ2 findings agree with the closest Japanese evidence on generation per
 tonne and extend it to the whole fleet. Shino (2019) examines 22 incinerators
@@ -932,10 +952,10 @@ On-site use and useful heat are incompletely reported, and reported capacity
 may differ from available capacity. Gross MWh/t is not the European Union R1
 energy-efficiency indicator, a life-cycle measure, or an economic measure
 (Grosso et al., 2010). A heating value in the plausible range is reported for
-5,806 of the 6,511 records. Its units and measurement basis have not been
-verified across years, so the thesis does not build a thermal measure from it.
-The engineering checks remove 149 records, and they may exclude unusual valid
-cases or keep errors that look plausible.
+5,806 of the 6,511 records. Its measurement basis is not documented, so the
+thesis uses it only for the check in Section 4.2 and does not report a thermal
+efficiency. The engineering checks remove 149 records, and they may exclude
+unusual valid cases or keep errors that look plausible.
 
 Throughput, capacity factor, maintenance, and output are determined together
 within a year, and the control variables do not change that. The models and
@@ -1312,6 +1332,50 @@ coefficients are nuisance adjustments rather than results of this thesis. Sectio
 3.5 defines the models and variables; Table 6 and Appendix Table A.1 report
 the estimates needed to evaluate RQ2 within this document.
 
+## A.3 Checks on the cohort gaps
+
+Table A.2 repeats the decomposition of Table 6 under eight checks. Each cell
+gives the total gap from the 2010-or-later cohort and, in parentheses, the
+generator-size part. The checks split the study period, weight each lineage
+equally, drop the lineages with a narrow-margin link, drop the lineages whose
+cohort changes, keep only the lineages still in the sample in FY2024, and apply
+the conservative and broad bounds of Appendix B.2. Generator size is the
+largest part in every row. The gaps are smaller in FY2005-FY2014, when the
+2010-or-later cohort has only 102 records.
+
+**Table A.2. Cohort gaps in log gross MWh/t under each check, with the generator-size part in parentheses**
+
+| Check | Records | Lineages | Before 1990 | 1990-1999 | 2000-2009 |
+|:--|--:|--:|:--|:--|:--|
+| Primary sample | 6,511 | 493 | -1.25 (-1.56) | -0.69 (-0.88) | -0.27 (-0.27) |
+| FY2005-FY2014 only | 2,882 | 356 | -1.07 (-1.35) | -0.51 (-0.69) | -0.14 (-0.11) |
+| FY2015-FY2024 only | 3,629 | 444 | -1.31 (-1.64) | -0.74 (-0.93) | -0.29 (-0.29) |
+| Each lineage weighted equally | 6,511 | 493 | -1.41 (-1.74) | -0.80 (-0.97) | -0.33 (-0.33) |
+| Without lineages that have a narrow-margin link | 6,450 | 487 | -1.25 (-1.57) | -0.69 (-0.88) | -0.27 (-0.27) |
+| Without lineages whose cohort changes | 6,291 | 479 | -1.31 (-1.62) | -0.70 (-0.88) | -0.28 (-0.27) |
+| Only lineages still in the sample in FY2024 | 5,642 | 401 | -1.21 (-1.49) | -0.70 (-0.91) | -0.27 (-0.27) |
+| Conservative engineering bounds | 6,432 | 490 | -1.23 (-1.55) | -0.68 (-0.87) | -0.28 (-0.27) |
+| Broad engineering bounds | 6,535 | 496 | -1.25 (-1.57) | -0.69 (-0.89) | -0.27 (-0.27) |
+
+Table A.3 uses the 5,806 records with a reported heating value between 3 and 25
+MJ/kg. The gross thermal conversion ratio is gross MWh/t multiplied by 3.6 and
+divided by the heating value in MJ/kg. The gap in log gross MWh/t is therefore
+the sum of a conversion-ratio part and a heating-value part. Heating value
+differs little between cohorts. The parts change by less than 0.01 when FY2005
+and FY2006 are dropped; in those years the processing code may convert the
+reported values from kcal/kg. The ratio is gross electricity over the reported
+energy content of the waste. It is not a verified plant efficiency, because the
+heating value is self-reported and its measurement basis is not documented.
+
+**Table A.3. Heating value and the cohort gaps, on the 5,806 records with a plausible reported heating value**
+
+| Cohort | Records | Median heating value (MJ/kg) | Median conversion ratio | Gap in log gross MWh/t | Conversion-ratio part | Heating-value part |
+|:--|--:|--:|--:|--:|--:|--:|
+| Before 1990 | 781 | 8.26 | 6.6% | -1.252 | -1.202 | -0.050 |
+| 1990-1999 | 1,842 | 8.57 | 11.9% | -0.702 | -0.705 | +0.003 |
+| 2000-2009 | 2,175 | 8.28 | 15.3% | -0.267 | -0.252 | -0.015 |
+| 2010 or later (reference) | 1,008 | 8.50 | 19.6% | 0 | 0 | 0 |
+
 # Appendix B. Additional methods and diagnostics
 
 ## B.1 Lineage reconstruction details
@@ -1430,14 +1494,15 @@ intensity, and 0.426 for log capacity factor.
 
 The principal component conclusions remain stable across the two ten-year
 windows, lineage-equal weighting, and conservative or broad engineering bounds.
-For example, the processing-scale coefficient in the generator-size model is
-0.474 in FY2005-FY2014 and 0.577 in FY2015-FY2024; it is 0.520 under conservative
-bounds and 0.536 under broad bounds. Excluding every lineage with a narrow-margin link
-leaves 6,450 records across 487 lineages and gives a nearly unchanged coefficient
-of 0.533. Within-asset-episode models also retain a
-positive association between utilization and electrical capacity factor. Those
-checks strengthen the component description but do not resolve simultaneous
-changes in throughput, maintenance, installed capacity, and output.
+Appendix Table A.2 reports the cohort gaps under each check. For example, the
+processing-scale coefficient in the generator-size model is 0.474 in
+FY2005-FY2014 and 0.577 in FY2015-FY2024; it is 0.520 under conservative bounds
+and 0.536 under broad bounds. Excluding every lineage with a narrow-margin link
+leaves 6,450 records across 487 lineages and gives a nearly unchanged
+coefficient of 0.533. Within-asset-episode models also retain a positive
+association between utilization and electrical capacity factor. Those checks
+strengthen the component description but do not resolve simultaneous changes in
+throughput, maintenance, installed capacity, and output.
 
 ## B.4 Source workbook provenance
 

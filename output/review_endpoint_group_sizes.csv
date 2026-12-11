@@ -1,0 +1,11 @@
+group,fiscal_year,lineages,with_capacity_reported,median_t_day,p25_t_day,p75_t_day,share_100_t_day_or_more_pct,share_300_t_day_or_more_pct,total_capacity_t_day,with_generator,median_t_day_with_generator,median_t_day_without_generator,continuous_operation_pct
+All records,2005,1318,1318,80,28,180,44.5372,15.2504,189458,285,300,50,46.8892
+All records,2024,1014,1009,120,50,226,56.888,18.335,176969,417,240,60,67.9487
+Lineages in both years,2005,732,732,100,40,210,51.9126,18.5792,123256,219,300,62,56.1475
+Lineages in both years,2024,732,728,120,45,220,54.9451,18.6813,126990,235,300,70,62.9781
+"In both years, same asset episode",2005,678,678,100,40,200.75,51.9174,17.8466,111469,207,300,60,56.3422
+"In both years, same asset episode",2024,678,674,120,45,210,55.3412,17.9525,115134,213,300,72,62.9794
+Lineages in all 20 fiscal years,2005,713,713,100,40,207,52.0337,18.0926,118780,212,300,62,56.101
+Lineages in all 20 fiscal years,2024,713,709,120,46,219,55.1481,18.1946,122203,230,300,70,63.1136
+Lineages in FY2005 only,2005,586,586,50.5,18.25,143.5,35.3242,11.0922,66201.4,66,367.5,40,35.3242
+Lineages in FY2024 only,2024,282,281,128,63,240,61.9217,17.4377,49979.5,182,196.5,40,80.8511

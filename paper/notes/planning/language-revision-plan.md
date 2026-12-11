@@ -16,7 +16,7 @@ for everything except the second-reviewer link check.
 | 4. Discussion | Approved by the author, 11 December 2026 | [04-discussion.md](../review/language-revision/04-discussion.md) |
 | 5. Literature Review | Approved by the author, 11 December 2026 | [05-literature-review.md](../review/language-revision/05-literature-review.md) |
 | 6. Conclusion and Abstract | Rewritten, with the final consistency pass; waiting for the author's OK | [06-conclusion-abstract.md](../review/language-revision/06-conclusion-abstract.md) |
-| 7. Review fixes | Applied after a full read; waiting for the author's OK | [07-review-fixes.md](../review/language-revision/07-review-fixes.md) |
+| 7. Review fixes and three new analyses | Applied after a full read; waiting for the author's OK | [07-review-fixes.md](../review/language-revision/07-review-fixes.md) |
 
 The checks in "Checks after every section" are run by
 `code/publishing/26_check_thesis_text.py`. Its first run showed that the Word

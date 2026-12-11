@@ -4,12 +4,12 @@ Prepared 11 December 2026 for the author's review. These changes follow a
 full read of the thesis by two readers, one of them with no knowledge of the
 earlier edits. The old text is in git at commit `fc4df57`.
 
-No analysis was re-run. Every new number comes from an existing output file
+The first round of fixes re-ran no analysis. Every new number in it comes from an existing output file
 (`output/cohort_year_overlap.csv`, `output/fy2024_fleet_segments.csv`,
 `output/fleet_turnover_decomposition.md`) or from arithmetic on a table
 already in the thesis.
 
-## Result
+## Result of the text fixes (before the three analyses further down)
 
 | Check | Before | Now |
 |:--|:--|:--|
@@ -98,15 +98,49 @@ The caption no longer has to translate the labels. The estimates are unchanged.
 ## Deck and script
 
 Table numbers updated (decomposition is Table 6, common readings Table 7) and
-the main-text length is "about 7,900 words".
+the main-text length is "about 8,100 words".
 
-## Not done (each needs a new analysis or a fact from the author)
+## Three new analyses (added after the fixes above)
 
-1. A robustness table with the three cohort gaps under each check.
-2. Sizes (t/day) of the FY2005-only and FY2024-only lineages.
-3. A thermal-efficiency check using the reported heating value.
-4. A decomposition of the rise in throughput coverage.
-5. How exactly the Ministry's 415 of 991 differs from 417 of 1,014.
-6. Whether the 35 reviewed first-generation events are the ones with a
+Script: `code/analysis/10_review_sensitivities.py`. Report:
+`output/review_sensitivities.md`. No existing stage, sample, or estimate was
+changed, and the script reproduces the thesis's primary gaps (-1.250, -0.690,
+-0.272) and the counts in Table 3 before adding anything. The thesis build now
+fails if these numbers drift from the output files.
+
+| Analysis | Result | Where it is in the thesis |
+|:--|:--|:--|
+| Cohort gaps under each robustness check | Generator size is the largest part in all nine rows, between 82% and 134% of each total gap. Keeping only the 401 lineages still in the sample in FY2024 gives -1.21, -0.70, -0.27, almost the primary result. The gaps are smaller in FY2005-FY2014 (-1.07, -0.51, -0.14), when the reference cohort has only 102 records. | Appendix Table A.2; two sentences in Section 4.2; Appendix B.3 points to it |
+| Size of each group of lineages | Median processing capacity is 50.5 t/day for lineages seen only in FY2005 and 128 t/day for those seen only in FY2024. Full continuous operation: 35.3% against 80.9%. At 100 t/day or more: 35.3% against 61.9%. Across all records the share at 300 t/day or more barely moves (15.3% to 18.3%). | New "Median t/day" column in Table 3; one sentence in Section 4.1; three in Section 5.2 |
+| Heating-value check | On the 5,806 records with a plausible heating value, heating value explains -0.050, +0.003, and -0.015 of gaps of -1.252, -0.702, and -0.267. Median heating value is 8.3 to 8.6 MJ/kg in every cohort. Dropping FY2005-FY2006 changes nothing by 0.01. | Appendix Table A.3; one paragraph in Section 4.2; one sentence in Sections 3.5.3 and 5.4 |
+
+What the results change in the argument:
+
+- The survival concern now has evidence against it for the study period. It
+  still cannot cover facilities that left the records before FY2005, and the
+  text says so.
+- The consolidation reading in Section 5.2 is better supported, with one
+  qualification the data add: the fleet has moved toward the 100 t/day minimum
+  more than toward the 300 t/day target.
+- Section 5.4 no longer says the thesis builds no thermal measure. It says the
+  heating value is used only for this check and no thermal efficiency is
+  reported.
+- The gross thermal conversion ratio (6.6% for the oldest cohort, 19.6% for
+  the newest) is in Table A.3 with a statement that it is not a verified plant
+  efficiency. It is not quoted in the main text.
+
+Length: the main text is now 8,123 words (it was 7,855), and the PDF is 41
+pages. The loose target was about 7,000 words, so the author may want to cut.
+The Literature Review (2,092 words) is the easiest place.
+
+Not checked: whether the processing code's kcal/kg conversion was actually
+applied in FY2005 and FY2006. The text says it "may" be, and the check drops
+those years either way.
+
+## Still not done (each needs a new analysis or a fact from the author)
+
+1. A decomposition of the rise in throughput coverage.
+2. How exactly the Ministry's 415 of 991 differs from 417 of 1,014.
+3. Whether the 35 reviewed first-generation events are the ones with a
    reported facility age.
-7. A source for "a smaller generator runs closer to its rating".
+4. A source for "a smaller generator runs closer to its rating".
