@@ -1832,26 +1832,26 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                 key,
                 contains_context_number(
                     text,
-                    r"installed.{0,60}(?:all|records|active|positive[- ]throughput)",
+                    r"installed.{0,60}(?:all|records|active|positive[- ]throughput)|report a generator",
                     fleet["active_installed_generation_facility_share_pct"],
                     (1,),
                 )
                 and contains_context_number(
                     text,
-                    r"positive output|positive-output",
+                    r"positive output|positive-output|electricity output",
                     fleet["positive_output_facility_share_pct"],
                     (1,),
                 )
                 and
                 contains_context_number(
                     text,
-                    r"positive output|positive-output|positive[- ]throughput",
+                    r"positive output|positive-output|positive[- ]throughput|electricity output",
                     fleet["active_positive_output_facility_share_pct"],
                     (1,),
                 )
                 and contains_context_number(
                     text,
-                    r"positive[- ]throughput|active facilit|operating",
+                    r"positive[- ]throughput|active facilit|operating|waste throughput",
                     fleet["positive_throughput_facilities"],
                 ),
                 (
@@ -2028,10 +2028,12 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             key,
             re.search(r"generator design intensity", text, re.IGNORECASE) is not None
             and re.search(r"electrical capacity factor", text, re.IGNORECASE) is not None
-            and contains_context_number(text, r"engineering[- ]valid", components["rows"])
+            and contains_context_number(
+                text, r"engineering[- ]valid|engineering checks", components["rows"]
+            )
             and contains_context_number(
                 text,
-                r"stable.{0,30}(?:sites?|lineages?)",
+                r"stable.{0,30}(?:sites?|lineages?)|\blineages\b",
                 components["stable_sites"],
             ),
             (
