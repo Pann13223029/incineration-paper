@@ -1,0 +1,145 @@
+# Reader Review, 18 December 2026
+
+Two independent "first-time outsider" readers read the built thesis PDF
+(39 pages, built 11 December). Neither was told the intended takeaway.
+
+- **Reader 1** read every page once, in order, logged each place they got
+  lost, then retold the thesis from memory.
+- **Reader 2** skimmed first (abstract, Introduction, headings, figures,
+  tables, Conclusion), retold from the skim alone, then read the rest.
+
+Both read the PDF's extracted text, not rendered pages. The two figures were
+checked by eye separately. Claims marked "checked" below were confirmed
+against `paper.md`, `paper.tex` or `output/`.
+
+## Agreed goal
+
+| Question | Answer |
+|:--|:--|
+| Reader | A first-time outsider from another field |
+| Goal | Clear on one reading |
+| Message to retell | The count hides the volume; turnover and generator size are support |
+| Change allowed | Restructure if needed; analysis and numbers fixed |
+| Scope | Thesis PDF; deck synced afterwards |
+| Answer up front | A findings paragraph at the end of Section 1.1; Table 7 stays in 5.1 |
+| Literature Review | Tighten from 1,790 to about 1,300 words; Table 1 to an appendix |
+| Title | Add a finding-style main title (options below) |
+
+## What the readers retold
+
+Both retold the headline correctly and with the right numbers: about 41% of
+facilities, about 80% of waste, about 70% of capacity. Both also retold the
+19.5-point rise against 2.2 points among facilities in both years, and that
+older facilities have smaller generators but do not run them less.
+
+What did not survive:
+
+- **Utilization.** Reader 1 forgot it is one of the three parts and could not
+  explain why lower utilization raises MWh/t.
+- **The reason it matters.** The skim found no implication. It is stated once,
+  at the end of Section 5.2 (checked).
+- **The cause.** The skim found no explanation for the turnover.
+- **The unit of count.** Both said "facilities" where the thesis counts
+  records and lineages. Neither could define "asset episode".
+- **The secondary checks.** The 46.4% active-facility check, the 0.338 MWh/t
+  figure, the gross-output model and the heating-value check left no trace.
+
+## Findings, most serious first
+
+1. **The answer arrives late.** The overall answer is clearest in Table 7, on
+   page 18. The abstract leads with method and three sample counts before any
+   finding, and carries about 14 numbers.
+2. **Too many names for few things.** Record, facility, lineage, asset episode
+   and incinerator alternate. So do generator size, design intensity and
+   installed electrical capacity (2, 35 and 14 uses, checked), and gross
+   intensity, gross MWh/t and generation per tonne (8, 14 and 2 uses).
+3. **Numbers pile up after the main result (4.1).** 417, 408 and 410 records;
+   41.1%, 40.4%, 46.4% and 46.6%; lineage groups of 732, 678, 713. Precision
+   switches between one and two decimals, so 29.92% to 32.10% reads as 2.18
+   points beside a stated 2.19 (checked; rounding).
+4. **RQ2 is in log units.** Table 6 uses Greek headers and log points, and a
+   part exceeds the whole (125%, 128%). The text never says that -1.565 and
+   "79.1% lower" are the same number. In percent the total gaps are about 71%,
+   50% and 24% lower (checked from Table 6).
+5. **The capacity-factor result reads as a paradox.** The reader meets "35.3%
+   higher" and Figure 2B before the explanation that a smaller generator runs
+   closer to its rating. Two capacity-factor answers then appear (with and
+   without utilization held fixed).
+6. **The turnover finding has no heading.** It sits under the first finding's
+   heading, and its best evidence (11% of leavers had a generator against 65%
+   of arrivals) is in the last two rows of Table 3.
+7. **The Literature Review delays the payoff.** Both readers would stop in
+   2.3-2.5. It names methods not yet met and theory the thesis says it does
+   not test. Unexplained terms: unit charging, MPaG, R1, frontier, lower
+   heating value.
+8. **Robustness is narrated in the main text.** Four near-identical triplets
+   of gaps appear. Two different groups of "14 lineages" appear (lines 399 and
+   544, checked), and -0.702 is the middle value of two different checks
+   (checked).
+9. **Results appear in the Discussion.** The 100 and 300 t/day shares in 5.2
+   are new numbers (checked).
+10. **Qualifiers interrupt the point.** In the main text "causal" appears 5
+    times, "does not estimate" 4, "consistent with" 4 (checked). Fewer than
+    Reader 1 felt, but the point of a paragraph often arrives as a negation.
+
+Smaller defects (all checked):
+
+- Figure 2's caption has gaps where marker symbols were dropped ("generator
+  size , ... utilization .").
+- Figure 2 Panel C's legend crowds the axis label.
+- 35.3% appears three times with three meanings (lines 598, 673, 807). The two
+  in the FY2005-only group are a coincidence: 207 of 586 lineages in each
+  case, but different lineages (173 overlap).
+- Table 3's "Lineages" column also holds record counts.
+- Section 3.2 says codes are missing for FY2010-FY2012 but calls the gap
+  "FY2009-FY2013" without saying why.
+- The misreading guard ("this does not mean that 80.1% of waste becomes
+  electricity") appears only in 5.1.
+
+## What works and should be kept
+
+- The first sentences of the abstract and the Conclusion.
+- The Introduction's three-problems layout and its definitions of generator
+  size, capacity factor and utilization.
+- Figure 1 and its early position; Tables 2, 4 and 7.
+- The two finding-style Results headings.
+- The definition of a lineage together with what it does not claim.
+- "That is the most that further expansion of generation could reach" (5.3).
+
+## Reader suggestions not adopted
+
+- **Cut the main text to 16-18 pages.** The APU minimum is 6,500 words; the
+  plan lands near 7,000.
+- **Move Table 7 into the Introduction.** Decided against; a findings
+  paragraph does the job without putting results before the method.
+- **Cite Table A.3's conversion ratio (6.6% to 19.6%) in the text.** The
+  heating value's measurement basis is undocumented, so it stays a check.
+
+## Plan
+
+Each step edits `paper.md` and `paper.tex` together, then runs the text check.
+
+| # | Step | Main changes |
+|:--|:--|:--|
+| 0 | Finish the citation fixes | The 20 sentence fixes and the Appendix A formula from the 11 December citation check. They touch sentences that later steps rewrite, so they go first. |
+| 1 | Front door | New title. Abstract reordered: problem, 41/80/70, 19.5 against 2.2, one generator-size sentence, the implication, then method and caveat in one sentence each. Findings paragraph at the end of 1.1. Fold 1.2 into 1.1. Figure 1 caption ends with the takeaway and the guard. |
+| 2 | One vocabulary | One name per idea. A short "terms and counts" box opens Section 3. One decimal for percentages in prose. Disambiguate the two groups of 14 lineages and the three 35.3% figures. |
+| 3 | Results: two findings, two sections | Split 4.1 into "the count hides the volume" and "the rise came from turnover". Table 3 becomes one row per group (FY2005 share, FY2024 share, change). The 417/408/410 reconciliation moves to a table note. The size shares now in 5.2 move here. |
+| 4 | RQ2 in plain units | Plain column heads and a percent row in Table 6. The "smaller generators run closer to their rating" explanation comes first. One worked facility through the identity. Figure 2 caption fixed, with a takeaway. Robustness becomes one sentence pointing to Table A.2. |
+| 5 | Literature Review to about 1,300 words | Each subsection opens with its point. Table 1 moves to an appendix. Untested theory is cut. Unexplained terms are glossed or removed. |
+| 6 | Discussion and Conclusion | The implication (decisions are made when a facility is built or rebuilt) leads 5.3 and enters the Conclusion with the 19.9% ceiling. Limitations reordered, largest first. Orphan paragraphs (0.338, gross-output model, rank persistence) move to Appendix B. |
+| 7 | Rebuild and re-test | Build guards and the claims check updated for moved text. PDF rebuilt. Deck synced. A fresh reader repeats the retell test. |
+
+Expected main text: about 7,000 words (now 7,527).
+
+## Title options
+
+1. *What the Facility Count Hides: Electricity Recovery at Japan's Municipal
+   Incinerators, FY2005-FY2024*
+2. *Four in Ten Facilities, Eight in Ten Tonnes: Electricity Recovery at
+   Japan's Municipal Incinerators, FY2005-FY2024*
+3. *Counting Facilities or Counting Waste? Coverage and Generator Size in
+   Japan's Municipal Incinerator Fleet, FY2005-FY2024*
+
+Current: *Coverage and Generator Sizing: Electricity Recovery in Japan's
+Municipal Incinerator Fleet, FY2005-FY2024*.

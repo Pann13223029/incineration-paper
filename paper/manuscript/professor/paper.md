@@ -48,15 +48,16 @@ whether a facility generates electricity at all (Uno, 2015; Tabata & Tsai,
 
 The first problem is that the headline national statistic is a count of
 facilities. The Ministry of the Environment's summary for fiscal year (FY) 2024
-reports that 415 of 991 incineration facilities, or 41.9%, generate electricity
-(Ministry of the Environment Japan, 2026). A count gives a small facility that
-runs for part of the day the same weight as a large facility that runs
-continuously, although the two handle very different amounts of waste. It shows
-how widely generators are installed, but not how much waste the generating
-facilities handle or how much processing capacity they hold. In the data
-analyzed in this thesis, 41.1% of facility records reported a generator in
-FY2024, yet the facilities that generated electricity handled 80.1% of the
-waste. (Section 3.4 explains the small difference from the Ministry's figure.)
+reports that 415 of 991 incineration facilities, or 41.9%, have
+power-generation equipment (Ministry of the Environment Japan, 2026). A count
+gives a small facility that runs for part of the day the same weight as a large
+facility that runs continuously, although the two handle very different amounts
+of waste. It shows how widely generators are installed, but not how much waste
+the generating facilities handle or how much processing capacity they hold. In
+the data analyzed in this thesis, 41.1% of facility records reported a
+generator in FY2024, yet the facilities that generated electricity handled
+80.1% of the waste. (Section 3.4 explains the small difference from the
+Ministry's figure.)
 
 A second problem is following the same facility over time. The Ministry's
 annual workbooks have no identifier that lasts the whole period: facility codes
@@ -136,26 +137,26 @@ additional diagnostics.
 
 Waste-to-energy (WtE) is a family of thermal treatments that dispose of waste,
 recover electricity or useful heat, and produce emissions and residues at the
-same time. Reviews therefore assess incineration within material-flow,
-life-cycle, energy-system, and waste-hierarchy boundaries, and not by
-electricity output alone (Astrup et al., 2009, 2015; Brunner & Rechberger,
-2015; Lombardi et al., 2015; Münster & Meibom, 2010).
+same time. Reviews and system studies therefore assess incineration within
+material-flow, life-cycle, energy-system, and waste-hierarchy boundaries, and
+not by electricity output alone (Astrup et al., 2009, 2015; Brunner &
+Rechberger, 2015; Lombardi et al., 2015; Münster & Meibom, 2010).
 
 Comparative policy research places prevention, reuse, and material recycling
-ahead of disposal, and treats energy recovery as one possible function of
-residual-waste treatment (European Commission, 2017; Sakai et al., 2011). More
-electricity recovery is not the same as a better waste system. This thesis
-takes the Japanese incineration fleet as given. It asks how electricity
-recovery is distributed within that fleet, not whether incineration should
-replace prevention or recycling.
+ahead of disposal (Sakai et al., 2011). European Union policy treats energy
+recovery as one possible function of residual-waste treatment (European
+Commission, 2017). More electricity recovery is not the same as a better waste
+system. This thesis takes the Japanese incineration fleet as given. It asks how
+electricity recovery is distributed within that fleet, not whether incineration
+should replace prevention or recycling.
 
 ## 2.2 Japan's policy and operating context
 
 Japan's municipal waste system combines national policy with local
-implementation. Local measures such as unit charging change the quantity and
-composition of residual waste before it reaches an incinerator (Sakai et al.,
-2008). Annual throughput therefore partly reflects choices that the facility
-workbooks do not record.
+implementation. Local measures such as charging households for each bag of
+waste reduce the quantity of residual waste before it reaches an incinerator
+(Sakai et al., 2008). Annual throughput therefore partly reflects choices that
+the facility workbooks do not record.
 
 Research on Japanese incineration covers higher-efficiency generation
 technology (Uno, 2015), heat supply and its local limits (Tabata & Tsai, 2016),
@@ -166,13 +167,14 @@ decarbonization scenarios (Yamada et al., 2023).
 
 Policy also changed during the study period. National energy policy changed
 after the Great East Japan Earthquake and the Fukushima Daiichi accident in
-March 2011. The feed-in tariff (FIT) that began in July 2012 covered
-electricity from waste-derived biomass (Agency for Natural Resources and
-Energy, 2017; Sasao, 2018). In FY2014 the Ministry also offered capital support
-for high-efficiency waste-heat recovery (Ministry of the Environment Japan,
-2014). The workbooks do not record which facilities received a subsidy or FIT
-accreditation. The thesis therefore does not treat FY2011 or FY2012 as a
-breakpoint and does not estimate a Fukushima or FIT effect.
+March 2011. The feed-in tariff (FIT) began in July 2012 (Agency for Natural
+Resources and Energy, 2017) and bought surplus electricity from waste
+incineration (Japan Environmental Sanitation Center, 2014; Sasao, 2018). In
+FY2014 the Ministry also subsidized high-efficiency waste-heat recovery,
+although only private operators were eligible (Ministry of the Environment
+Japan, 2014). The workbooks do not record which facilities received grant
+support or FIT accreditation. The thesis therefore does not treat FY2011 or
+FY2012 as a breakpoint and does not estimate a Fukushima or FIT effect.
 
 Facility scale has also been a policy target. In 1997 the Ministry of Health
 and Welfare asked every prefecture to group municipalities into blocks able to
@@ -194,18 +196,20 @@ minimum rises from 12% at 100 t/day or less to 25% above 1,800 t/day (Ministry
 of the Environment Japan, 2018). The manual also notes that until around 2000
 boilers were almost always designed for steam at 3 MPaG and 300 °C or below.
 Improved boiler design and superheater materials then made 4 MPaG and 400 °C
-the norm, a change expected to raise generation efficiency by 1.5-2.5
-percentage points. Uno (2015) reports the result for the fleet: average
+increasingly common, a change expected to raise generation efficiency by
+1.5-2.5 percentage points. Uno (2015) reports the result for the fleet: average
 generation efficiency across all facilities was about 11.9%, while facilities
-due for completion in the following five years averaged 20% or more.
+due for completion in the following five years averaged 20% or more when
+weighted by capacity.
 
 Scale is nevertheless not a fixed threshold. Arai (2015) describes facilities
 of about 100 t/day or less reaching 10-19% efficiency in projects built or
-planned between 2013 and 2016, and attributes this to competitive bidding and
-design-build-operate contracts. Yoshida et al. (2018) likewise identify
-technically possible recovery options for a small Japanese facility.
-Feasibility at a small site also depends on waste supply, costs, grid
-connection, heat demand, and regional coordination.
+planned between 2013 and 2016, and attributes this to contractors' technology
+development, which competitive bidding and design-build-operate contracts
+encouraged. Yoshida et al. (2018) likewise identify technically possible
+recovery options for a small Japanese facility. Feasibility at a small site
+also depends on waste supply, costs, grid connection, heat demand, and regional
+coordination.
 
 Together these sources lead to an expectation: newer facilities should carry
 larger generators relative to their processing capacity, because design
@@ -276,13 +280,13 @@ Known difficult links are checked directly, uncertain links are flagged, and
 results are re-estimated without them (Section 3.2).
 
 Persistence also matters at the level of the fleet. Existing energy
-infrastructure commits future outcomes for decades, because capital is used
-until it is retired (Davis et al., 2010). If a facility's generator size is
-largely fixed when it is built, the fleet's generating capacity changes mainly
-as facilities are replaced. Research on industry dynamics splits an aggregate
-change into change within continuing units and the contributions of entering
-and exiting units. In US manufacturing, entry and exit are a significant source
-of aggregate change (Foster et al., 2001).
+infrastructure commits future carbon dioxide emissions for decades if it is
+used until it is retired (Davis et al., 2010). If a facility's generator size
+is largely fixed when it is built, the fleet's generating capacity changes
+mainly as facilities are replaced. Research on industry dynamics splits an
+aggregate change into change within continuing units and the contributions of
+entering and exiting units. In US manufacturing, entry and exit are a
+significant source of aggregate productivity growth (Foster et al., 2001).
 
 The Japanese fleet gives reason to expect a similar pattern. A 2014 study
 group of the Japan Environmental Sanitation Center found that only about
@@ -304,13 +308,15 @@ hierarchy appears in Japan, without estimating an optimization frontier, a
 city energy-carbon system, or pollutant outcomes.
 
 Sasao (2018) is the closest precedent for repeated observations of Japanese
-facilities. Shino (2019) makes generation relative to waste input an important
-observable, and this thesis keeps that measure but decomposes it, as index
-decomposition does for aggregate ratios in energy analysis (Ang, 2004). Chen et
-al. (2012) and Yeh (2020) motivate separating the activities within operating
-facilities. The available fields do not support a comparable frontier across
-all years, so this thesis uses a separate regression for each component.
-Table 1 summarizes each study and what this thesis does differently.
+facilities. Shino (2019) decomposes gross thermal efficiency and also reports
+generation relative to waste input. This thesis keeps the second measure, which
+the national records support, and decomposes it, as index decomposition does
+for aggregate ratios in energy analysis (Ang, 2004). Chen et al. (2012) assess
+waste treatment and electricity generation as separate activities, and Yeh
+(2020) separates the sources of revenue inefficiency. The available fields do
+not support a comparable frontier across all years, so this thesis uses a
+separate regression for each component. Table 1 summarizes each study and what
+this thesis does differently.
 
 **Table 1. Closest studies and how this thesis differs**
 
@@ -320,8 +326,8 @@ Table 1 summarizes each study and what this thesis does differently.
 | Liu et al. (2025) | Chinese urban waste-energy-carbon systems | Effectiveness versus expansion | City systems, not linked facilities | Separates the spread of generators from the waste covered |
 | Han et al. (2025) | Chinese incineration configurations and recovery outcomes | Pollutant control and resource recovery | Comparison of configurations | Keeps electricity results apart from pollutant and life-cycle outcomes, which are not observed |
 | Sasao (2018) | Repeated observations of Japanese incinerators | Policy, technology, heat, and electricity | Repeated facilities; code breaks not addressed | Links lineages across the code breaks |
-| Shino (2019) | 22 Tokyo incinerators, FY2012-FY2017 | Generation per waste input and combustion conditions | Comparison of operating facilities | Decomposes gross MWh/t instead of using it as one score |
-| Chen et al. (2012); Yeh (2020) | Operating incineration facilities | Technical or revenue performance across activities | Persistent facility differences within performance samples | Uses observable components, because consistent frontier inputs are unavailable |
+| Shino (2019) | 22 Tokyo incinerators, FY2012-FY2017 | Gross thermal efficiency and its factors; generation per waste input | Operating facilities followed by year | Decomposes gross MWh/t for the national fleet, where thermal data are incomplete |
+| Chen et al. (2012); Yeh (2020) | Operating incineration facilities | Technical performance across activities; sources of revenue inefficiency | Persistent facility differences within performance samples | Uses observable components, because consistent frontier inputs are unavailable |
 
 ## 2.6 Research gap and contribution
 
@@ -431,9 +437,10 @@ electricity output because a facility with a generator does not necessarily
 generate in every year.
 
 In the FY2024 records, 417 of 1,014 report installed electrical capacity, or
-41.1%. This is slightly below the Ministry's published 41.9%, because the
-Ministry defines generating facilities and the set of facilities counted
-differently. The Ministry's figure is quoted only as context.
+41.1%. This is slightly below the Ministry's published 41.9%. The Ministry
+counts facilities at the end of the fiscal year, includes those under
+construction, and excludes those built by prefectures. Its figure is quoted
+only as context.
 
 The annual percentages describe a different set of facilities each year, so a
 rise does not show that continuing facilities added generators. To separate
@@ -685,8 +692,8 @@ their smaller generators and do not by themselves show better operation.
 
 The decomposition puts the three parts together (Table 6). The three parts are
 log differences from the 2010-or-later cohort and sum exactly to the directly
-estimated difference in log gross intensity. This is a log-additive index
-decomposition of the kind used in energy analysis (Ang, 2004).
+estimated difference in log gross intensity. It is analogous to the
+log-additive index decompositions used in energy analysis (Ang, 2004).
 
 **Table 6. Decomposition of cohort differences in log gross MWh/t**
 
@@ -776,22 +783,23 @@ generate. Neither result is used to answer the other's question.
 
 The coverage findings place Japan within a size hierarchy that recent studies
 have documented elsewhere. Cui et al. (2026) sort 975 Chinese facilities with
-2,151 incinerators into three efficiency tiers and find that 38% operate only
-for disposal. Mean energy efficiency in super-large incinerators
-(over 750 t/day) is about 36% above that of small ones (under 300 t/day). This
-thesis finds the Japanese counterpart in coverage: fewer than half of facility
-records report a generator, yet the generating facilities handle most of the
-waste. Sasao (2018) likewise finds that processing capacity and 24-hour
-operation raise both heat and electricity output at Japanese incinerators. The
+2,151 incinerators into three efficiency tiers and find that 38% of facilities
+operate only for disposal. Energy efficiency, counting both electricity and
+heat, is about 36% higher in super-large incinerators (over 750 t/day) than in
+small ones (under 300 t/day). This thesis finds the Japanese counterpart in
+coverage: fewer than half of facility records report a generator, yet the
+generating facilities handle most of the waste. Sasao (2018) likewise finds
+that processing capacity raises both heat and electricity output at Japanese
+incinerators, and that 24-hour operation raises electricity output. The
 hierarchy therefore runs from how efficiently large facilities recover energy
 to whether small ones recover electricity at all.
 
 Liu et al. (2025) show for China that expanding capacity reduced emissions
-relative to landfill but left facilities carbon-intensive, because efficiency
-gains have been limited. The comparison of FY2005 and FY2024 gives a Japanese
-view of the same distinction between expansion and effectiveness: facility
-coverage rose substantially across all records but only slightly among the
-lineages observed in both years.
+relative to landfill but left facilities carbon-intensive, because plastic
+content in waste has grown and efficiency gains have been limited. The
+comparison of FY2005 and FY2024 gives a Japanese view of the same distinction
+between expansion and effectiveness: facility coverage rose substantially
+across all records but only slightly among the lineages observed in both years.
 
 Japanese consolidation policy is a plausible explanation for that turnover. The
 notices reviewed in Section 2.2 promoted continuous facilities of 300 t/day or
@@ -852,15 +860,15 @@ linking facility records is part of the research design.
 
 **For practice.** Monitoring should report facility, throughput, and
 design-capacity coverage together. The Ministry's headline count, 41.9% of
-incinerators generating electricity, could be published alongside throughput
-coverage. In FY2024 the 469 facilities that processed waste without generating
-handled 6.14 million tonnes, or 19.9% of recorded waste. That is the most that
-further expansion of generation could reach, not an estimate of what is
-feasible. Prefectural consolidation plans, which target continuous facilities
-of 300 t/day or more, could be monitored with the same three measures.
-Generating facilities should be compared at the same generator size and
-start-year cohort before a difference in gross MWh/t is read as an operating
-gap.
+incinerators with power-generation equipment, could be published alongside
+throughput coverage. In FY2024 the 469 facilities that processed waste without
+generating handled 6.14 million tonnes, or 19.9% of recorded waste. That is the
+most that further expansion of generation could reach, not an estimate of what
+is feasible. Prefectural consolidation plans, which target continuous
+facilities of 300 t/day or more, could be monitored with the same three
+measures. Generating facilities should be compared at the same generator size
+and start-year cohort before a difference in gross MWh/t is read as an
+operating gap.
 
 These implications are diagnostic and do not rank projects. Whether a
 municipality should build, replace, coordinate, maintain, or retire a facility
@@ -894,8 +902,8 @@ independently.
 The generation data have firm limits. Gross generation is not net export.
 On-site use and useful heat are incompletely reported, and reported capacity
 may differ from available capacity. Gross MWh/t is not the European Union R1
-energy-efficiency indicator, a life-cycle measure, or an economic measure
-(Grosso et al., 2010). A heating value in the plausible range is reported for
+energy-efficiency indicator (Grosso et al., 2010). It is also not a life-cycle
+or economic measure. A heating value in the plausible range is reported for
 5,806 of the 6,511 records. Its measurement basis is not documented, so the
 thesis uses it only for the check in Section 4.2 and does not report a thermal
 efficiency. The engineering checks remove 149 records, and they may exclude
@@ -990,8 +998,7 @@ the preferred method? *Energy Policy*, *32*(9), 1131-1139.
 https://doi.org/10.1016/S0301-4215(03)00076-4
 
 Arai, K. (2015). Shichōson tō no gomi shōkyaku shisetsu no seibi, un'ei no dōkō
-[Trends in the development and operation of municipal waste incineration
-facilities]. *Material Cycles and Waste Management Research*, *26*(2), 136-143.
+[Trends in the development of municipal incineration plants]. *Material Cycles and Waste Management Research*, *26*(2), 136-143.
 https://doi.org/10.3985/mcwmr.26.136
 
 Astrup, T., Møller, J., & Fruergaard, T. (2009). Incineration and
@@ -1057,7 +1064,7 @@ https://doi.org/10.1016/j.wasman.2010.02.036
 Han, Q.-l., Liu, H.-q., Gong, Y.-y., Tao, J.-y., Sun, Y.-n., Wei, G.-x., Zhu,
 Y.-w., & Chen, G.-y. (2025). Strengthening pollutant control and resource
 recovery can enhance sustainable waste incineration in China. *Communications
-Earth & Environment*, *6*, Article 863.
+Earth & Environment*, *6*(1), Article 863.
 https://doi.org/10.1038/s43247-025-02859-0
 
 Harron, K., Doidge, J. C., & Goldstein, H. (2020). Assessing data linkage
@@ -1071,7 +1078,7 @@ Retrieved October 25, 2026, from https://www.jesc.or.jp/Portals/0/images/activit
 
 Liu, B., Wang, P., Zhou, J., Guo, Y., Ma, S., Chen, W.-Q., Li, J., & Chang,
 V. W.-C. (2025). Refocusing on effectiveness over expansion in urban
-waste-energy-carbon development in China. *Nature Energy*, *10*, 215-225.
+waste-energy-carbon development in China. *Nature Energy*, *10*(2), 215-225.
 https://doi.org/10.1038/s41560-024-01683-8
 
 Lombardi, L., Carnevale, E., & Corti, A. (2015). A review of technologies and
@@ -1109,8 +1116,7 @@ and long term] (Kanjun-Tekihatsu No. 24032923).
 Retrieved October 23, 2026, from https://www.env.go.jp/content/000228517.pdf
 
 Ministry of the Environment Japan. (2026). *General Waste Treatment Survey
-results: FY2024 municipal solid waste treatment survey*. Environmental
-Management Bureau, Ministry of the Environment Japan.
+results: FY2024 municipal solid waste treatment survey*. Environmental Regeneration and Material Cycles Bureau, Ministry of the Environment Japan.
 Retrieved July 10, 2026, from https://www.env.go.jp/recycle/waste_tech/ippan/
 
 Münster, M., & Meibom, P. (2010). Long-term affected energy production of waste
@@ -1173,7 +1179,7 @@ of Taiwan's municipal solid waste incineration plants using data envelopment
 analysis. *Waste Management*, *107*, 28-35.
 https://doi.org/10.1016/j.wasman.2020.03.040
 
-Yoshida, C., Nakao, A., Yoshida, N., & Yamamoto, S. (2018). Evaluation of
+Yoshida, C., Nakao, A., Yoshida, N., Yamamoto, S., & Tsurumaki, M. (2018). Evaluation of
 energy recovery technology selection in small-scale waste incineration
 facility: Estimation of power generation using heat balance analysis. *Journal
 of Japan Society of Civil Engineers, Ser. G (Environmental Research)*, *74*(6),
@@ -1240,6 +1246,21 @@ With a common design matrix, the component regressions satisfy
 
 and therefore \(\gamma_Y=\gamma_D+\gamma_F-\gamma_U\) for each cohort
 contrast. This is an arithmetic identity, not a causal mediation result.
+
+The change in facility coverage between FY2005 and FY2024 is split exactly,
+following Melitz and Polanec (2015). Let \(S\) be the lineages observed in both
+years, \(E\) those observed only in FY2024, and \(X\) those observed only in
+FY2005. Let \(P_{g,t}\) be the share of group \(g\) that reports a generator in
+year \(t\), \(s_E\) the share of FY2024 records in \(E\), and \(s_X\) the share
+of FY2005 records in \(X\). Then
+
+\[
+P_{2024}-P_{2005}=(P_{S,2024}-P_{S,2005})+s_E(P_{E,2024}-P_{S,2024})
++s_X(P_{S,2005}-P_{X,2005}).
+\]
+
+The three terms are the change within continuing lineages, the contribution of
+appearing records, and the contribution of disappearing records.
 
 ## A.2 Engineering outcome models
 
@@ -1374,19 +1395,20 @@ small number of lineages remains vulnerable to unresolved name or configuration
 ambiguity. The uncertainty flag makes that vulnerability testable rather than
 implicit.
 
-A blinded clerical-review packet provides a further validation gate consistent
-with guidance for linked administrative cohorts (Harron et al., 2020). It
-contains the links around 35 of the 55 first-generation events, all 16 accepted uncertain links, all 31
-gap links, 50 deterministic FY2019-FY2020 bridge links, and a stratified sample
-of other accepted pairs. Match scores, algorithmic decisions, and final lineage
-IDs are withheld from the reviewer-facing packet. A second reviewer records
-same history, different history, indeterminate, or probable reset before the
-answer key is opened and disagreements are adjudicated. The packet is generated
-and archived; until independent review is completed, it is a protocol and
-sensitivity resource rather than evidence of independent validation. This limitation remains explicit throughout the analysis.
-Completion and adjudication remain the principal outstanding
-linkage-validation step before the reconstructed lineages are described as
-independently reviewed.
+A blinded clerical-review packet provides a further validation gate. Manual
+review of a sample of links is an established way to assess linkage quality
+(Harron et al., 2020). It contains the links around 35 of the 55
+first-generation events, all 16 accepted uncertain links, all 31 gap links, 50
+deterministic FY2019-FY2020 bridge links, and a stratified sample of other
+accepted pairs. Match scores, algorithmic decisions, and final lineage IDs are
+withheld from the reviewer-facing packet. A second reviewer records same
+history, different history, indeterminate, or probable reset before the answer
+key is opened and disagreements are adjudicated. The packet is generated and
+archived; until independent review is completed, it is a protocol and
+sensitivity resource rather than evidence of independent validation. This
+limitation remains explicit throughout the analysis. Completion and
+adjudication remain the principal outstanding linkage-validation step before
+the reconstructed lineages are described as independently reviewed.
 
 ## B.2 Engineering plausibility bounds
 
