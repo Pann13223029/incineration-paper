@@ -143,3 +143,55 @@ Expected main text: about 7,000 words (now 7,527).
 
 Current: *Coverage and Generator Sizing: Electricity Recovery in Japan's
 Municipal Incinerator Fleet, FY2005-FY2024*.
+
+## Outcome (18 December 2026)
+
+Title 1 was adopted and steps 0 to 7 were carried out on branch
+`thesis-submission-fixes`.
+
+| Item | Before | After |
+|:--|:--|:--|
+| Title | Coverage and Generator Sizing | What the Facility Count Hides |
+| Where the answer first appears | Table 7, page 18 | Abstract, then "What the thesis finds" in Section 1.1 |
+| Main text | 7,527 words | 7,644 words |
+| Literature Review | 1,790 words | 1,509 words (about 1,370 without the parenthetical citations) |
+| Results | Two sections | Three, one per finding |
+| Tables in the main text | 7 | 7: key terms (new), samples, FY2024 groups, groups of lineages (one row per group), cohort medians (new), decomposition (with percent), common readings |
+| Moved to appendices | | Closest studies (Table C.1), cohort-by-year counts (Table A.4), the fleet figure of 0.338 MWh/t, the gross-output model, rank-persistence detail |
+
+The main text is longer than the 7,000 words expected in the plan. The
+findings paragraph, the key-terms table lead-in, the worked example, and the
+capacity-factor explanation added more than the Literature Review gave back.
+
+### Re-test with a fresh reader
+
+One reader agent read the rebuilt PDF text once, without being told the
+takeaway. It retold correctly, from memory: the headline with 41.1%, 80.1%,
+and 70.5%; the 19.5 against 2.2 points and the turnover explanation; the role
+of utilization; the 19.9% upper limit; the implication; and the main cautions.
+It defined record, lineage, and asset episode correctly. All of these except
+the headline were lost by the first two readers.
+
+It still stumbled on capacity factor, which was told three ways within two
+pages. That passage was then rewritten: Table 5 gained a utilization column,
+the reconciliation moved before Table 6, and the sign reversal of the
+utilization column moved from a table note into the text and the Figure 2
+caption. This last rewrite has not been re-tested with another reader.
+
+Other defects it found, all checked against the source and fixed:
+
+- Heating value: "102 records lack it" did not account for the 603 records
+  outside the plausible range.
+- "Between 82% and 134%" could not be reproduced from the two-decimal cells
+  of Table A.2, so the sentence now states only that generator size is the
+  largest part of every gap.
+- "The 2024 notice" was cited in the Discussion after its introduction had
+  been cut from Section 2.2.
+- Three pointers to appendices promised more than the appendix gives.
+- Appendix A.1 used symbols without defining them, and the appendices still
+  used older names for three terms.
+- The roadmap did not mention Appendix C.
+
+Suggestions not adopted: cutting Section 1.2 and the prose under Table 7 (both
+answer APU criteria), and cutting the repeated status of the second-reviewer
+packet (stated once in the Methodology and once in the Limitations by rule).
