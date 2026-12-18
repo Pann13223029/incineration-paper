@@ -6,8 +6,8 @@ Date: 2026-12-18. Thesis version audited: commit `1482d23`
 ## Result
 
 No wrong number was found. Every value checked matches the thesis to the last
-printed digit. Three places describe a number slightly loosely; they are
-listed under "Wording findings" and were not changed by the audit.
+printed digit. Three places described a number slightly loosely; they are
+listed under "Wording findings" and were reworded afterwards (see "Fixes").
 
 ## What was checked
 
@@ -71,6 +71,24 @@ listed under "Wording findings" and were not changed by the audit.
    throughput, but the formula's numerator shows only the output indicator.
    The two agree in FY2005 and FY2024, the years the thesis reports; they
    differ by one to three records in seven other years.
+
+## Fixes
+
+Applied after the audit, on the author's instruction. No number changed.
+
+1. The note under Table 4 now says that median t/day and the size shares use
+   the records that report a processing capacity (all 1,318 in FY2005 and
+   1,009 of 1,014 in FY2024). Section 4.2 says "among the records that report
+   a processing capacity" in place of "across all records".
+2. Appendix B.3 now describes the 404 records behind the fleet figure by their
+   own rule, and adds that the RQ2 sample keeps 401 of them because the other
+   three report a start year after FY2024. Appendix A.1 points to that
+   description.
+3. The formula for the share of active records with output now carries the
+   throughput indicator in its numerator.
+
+Main text after the fixes: 8,005 words. The text check, claims check, layout
+check and thesis build pass, and the three changed pages were read in the PDF.
 
 ## The stage-hash failure
 

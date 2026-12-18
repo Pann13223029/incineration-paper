@@ -612,7 +612,9 @@ observed in all 20 fiscal years. Of the 16 generators added on net among the
 | Lineages in FY2024 only | 282 | – | 64.5% (182) | – | 128 |
 
 *Note.* Counts of lineages with a generator are in parentheses. Where a cell
-holds two values, the first is for FY2005 and the second for FY2024.
+holds two values, the first is for FY2005 and the second for FY2024. Median
+t/day and the size shares below use the records that report a processing
+capacity: all 1,318 in FY2005 and 1,009 of 1,014 in FY2024.
 
 The lineages observed in only one of the two years differ sharply. Only 11.3%
 of the 586 lineages observed in FY2005 but not FY2024 report a generator,
@@ -626,10 +628,11 @@ An exact decomposition (Melitz & Polanec, 2015) splits the FY2005 to FY2024
 rise of 19.50 points into three parts. Lineages observed in both years
 contribute 2.19 points, appearing records 9.02, and disappearing records 8.29.
 Disappearing records raise national coverage because few of them had a
-generator, so the share among the records that remain is higher. Across all
-records, the share at 100 t/day or more rose from 44.5% to 56.9%, and the share
-at 300 t/day or more from 15.3% to 18.3%. The national rise is therefore
-consistent with a change in the composition of the recorded fleet.
+generator, so the share among the records that remain is higher. Among the
+records that report a processing capacity, the share at 100 t/day or more rose
+from 44.5% to 56.9%, and the share at 300 t/day or more from 15.3% to 18.3%.
+The national rise is therefore consistent with a change in the composition of
+the recorded fleet.
 
 ## 4.3 RQ2: cohorts differ mainly in generator size
 
@@ -1232,7 +1235,7 @@ P_t^{K,active}=\frac{\sum_i I_{it}^{K}I_{it}^{W}}{\sum_i I_{it}^{W}},
 
 \[
 P_t^{G,all}=\frac{\sum_i I_{it}^{G}}{N_t},\qquad
-P_t^{G,active}=\frac{\sum_i I_{it}^{G}}{\sum_i I_{it}^{W}}.
+P_t^{G,active}=\frac{\sum_i I_{it}^{G}I_{it}^{W}}{\sum_i I_{it}^{W}}.
 \]
 
 Here \(N_t\) is the number of records in year \(t\). The indicators
@@ -1247,8 +1250,8 @@ P_t^{throughput}=\frac{\sum_i W_{it}I_{it}^{G}}{\sum_i W_{it}},\qquad
 P_t^{design}=\frac{\sum_i C_{it}I_{it}^{K}}{\sum_i C_{it}}.
 \]
 
-The fleet identity used in Appendix B.3, where *valid* marks the records that pass
-the engineering checks, is
+The fleet identity used in Appendix B.3, where *valid* marks the records
+described there, is
 
 \[
 \frac{\sum_i G_{it}^{valid}}{\sum_i W_{it}}
@@ -1523,10 +1526,13 @@ association between utilization and electrical capacity factor. Those checks
 strengthen the component description but do not resolve simultaneous changes in
 throughput, maintenance, installed capacity, and output.
 
-The RQ2 sample also gives a figure for the whole fleet. The records that pass
-the engineering checks cover 79.7% of FY2024 throughput, and their
-throughput-weighted gross MWh/t is 0.425. Before rounding, the product of the two is 0.338 MWh per tonne across the whole fleet, which equals their gross generation
-divided by all recorded throughput.
+The records with a generator and output also give a figure for the whole fleet.
+In FY2024, 404 of them have gross MWh/t and capacity factor inside the Section
+3.5.1 bounds. These records cover 79.7% of FY2024 throughput, and their
+throughput-weighted gross MWh/t is 0.425. Before rounding, the product of the
+two is 0.338 MWh per tonne across the whole fleet, which equals their gross
+generation divided by all recorded throughput. The RQ2 sample keeps 401 of the
+404; the other three report a start year after FY2024.
 
 ## B.4 Source workbook provenance
 
