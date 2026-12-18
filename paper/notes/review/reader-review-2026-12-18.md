@@ -242,5 +242,29 @@ on a different one. Changes made in response:
   1.20 upper bounds are explained in Section 3.5.1; Table 6 says its
   percentages come from unrounded estimates; four repeated sentences were cut.
 
-This last set of changes has not been read by another fresh reader. Main
-text: 7,913 words.
+Main text: 7,913 words.
+
+A fourth fresh reader then read that version (commit `8abe51f`), including the
+Discussion and Conclusion. Verdict: "yes". It found no real defect, retold the
+capacity-factor answer and all three comparisons correctly, and confirmed that
+the Abstract, Introduction, Figure 2 caption, Table 8, Discussion and
+Conclusion match the answer stated in Section 4.3. All arithmetic checks
+passed. The thesis text was not changed after this reading.
+
+Polish it suggested, not applied:
+
+- Say once that the verdict is the same under both adjusted comparisons while
+  the size of the difference moves, and add one sentence linking lower
+  utilization to the near-zero middle column.
+- Mark "the same electricity from half the tonnes" as arithmetic, not a
+  physical claim.
+- Traceability: the intervals for the middle column of Table 6 appear in no
+  table, and Appendix Table A.2 prints only the generator-size part, so
+  "largest part of every gap" cannot be checked from it. The claim holds in
+  `output/review_cohort_gap_robustness.csv` (27 of 27 rows).
+- "Much smaller" generators is strong for the 2000s cohort (23.5% lower).
+- Figure 2: Panel A is titled "Installed electrical capacity" where the text
+  says generator size, and the figure sits three pages after its first
+  citation.
+- Plain glosses for heat input, rated maximum, elasticity, ordinary least
+  squares, clustered by lineage, and reference cohort.
