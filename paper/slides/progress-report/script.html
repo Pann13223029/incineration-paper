@@ -55,7 +55,7 @@
 </section>
 
 <section data-slide="2"><h2>2 · At a glance <span class="time">0:30 · 1 min</span></h2>
-<p class="say">Here is the whole thesis on one slide. Coverage: facilities with generators are about 41 percent of facility records, but they burn about 80 percent of the waste. Generator size: facilities built before 1990 have generators about 79 percent smaller than new facilities of the same size, but their capacity factor is not lower.</p>
+<p class="say">Here is the whole thesis on one slide. Coverage: facilities with generators are about 41 percent of facility records, but they burn about 80 percent of the waste. Generator size: facilities built before 1990 have generators about 79 percent smaller than new facilities of the same size, but those generators are not used less.</p>
 <p class="say">Put together, most of the rise came from records appearing and disappearing, not from existing facilities adding generators.</p>
 <details class="plain"><summary>In plain words</summary><p>This is the whole story on one page. Only some facilities make electricity, but they are the big ones, so they handle most of the rubbish. Old facilities make less per tonne mainly because they were built with small generators. Overall, the national figure went up mostly because the list of facilities changed, not because old facilities were upgraded.</p></details>
 </section>
@@ -91,7 +91,7 @@
 <details class="plain"><summary>In plain words</summary><p>The data are public spreadsheets from the Ministry, one per year. A program reads them, joins the same facility across years, and builds every table and number automatically. Nothing is typed in by hand, so anyone can rerun it and get the same answers.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> You drop 149 records. Isn't that cherry-picking?</p>
-<p class="a"><b>You:</b> The bounds are wide on purpose, for example 0.01 to 0.80 megawatt-hours per tonne, and I set them before looking at the results. They remove unit and typing errors. 149 of 6,660 records fail, and stricter or looser bounds give the same conclusions; that is in Appendix B.</p>
+<p class="a"><b>You:</b> The bounds are wide on purpose, for example 0.01 to 0.80 megawatt-hours per tonne, and I set them before looking at the results. They remove unit and typing errors. 149 of 6,660 records fail, and stricter or looser bounds give the same conclusions. The bounds are in Appendix B.2 and the results in Appendix Table A.2.</p>
 </div></section>
 
 <section data-slide="7"><h2>7 · Why linking matters <span class="time">6:00 · 1 min</span></h2>
@@ -157,7 +157,7 @@
 </div></section>
 
 <section data-slide="13"><h2>13 · RQ2 formula <span class="time">13:00 · 1 min</span></h2>
-<p class="say">For facilities that generate, electricity per tonne is exactly generator size, times capacity factor, divided by utilization. Generator size is fixed at construction. Capacity factor is how fully the generator is used over the year. Utilization is how fully the processing capacity is used. Newer facilities make about 0.48 megawatt-hours per tonne, pre-1990 facilities about 0.15.</p>
+<p class="say">For facilities that generate, electricity per tonne is exactly generator size, times capacity factor, divided by utilization, times a constant, 0.024, that only converts units. Generator size is fixed at construction. Capacity factor is how fully the generator is used over the year. Utilization is how fully the processing capacity is used. Newer facilities make about 0.48 megawatt-hours per tonne, pre-1990 facilities about 0.15.</p>
 <details class="plain"><summary>In plain words</summary><p>Electricity per tonne of rubbish breaks into three parts: how big the generator is, how much of the time it runs at full power, and how much rubbish the facility burns compared with its capacity. Multiply the first two and divide by the third, and you get electricity per tonne exactly. New facilities get about three times as much electricity per tonne as facilities from before 1990.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> Is this split causal?</p>
@@ -165,17 +165,17 @@
 </div></section>
 
 <section data-slide="14"><h2>14 · RQ2 result <span class="time">14:00 · 1.5 min</span></h2>
-<p class="cue">Blue bars on the left are generator size; grey bars on the right are capacity factor.</p>
-<p class="say">Compared with facilities started in 2010 or later, pre-1990 facilities have 79 percent less generator capacity at the same processing capacity. Their capacity factor is not lower. Part of that is mechanical: a small generator runs closer to its limit, so this does not prove better operation.</p>
+<p class="cue">Blue bars are generator size. The two columns on the right are capacity factor, compared two ways. Grey numbers have an interval that includes zero.</p>
+<p class="say">Compared with facilities started in 2010 or later, pre-1990 facilities have 79 percent less generator capacity at the same processing capacity, and the 2000s cohort 24 percent less. Capacity factor is compared two ways. After the same adjustment as generator size, the two oldest cohorts match the newest, and the 2000s cohort is 9 percent lower. At equal utilization, the two oldest are 35 and 22 percent higher. Part of that is mechanical: a small generator runs closer to its maximum, so it does not by itself show better operation. Either way, the two oldest cohorts' generators are not used less.</p>
 <p class="say">Splitting each gap exactly, generator size is the largest part in every cohort. Two honest caveats: this is an arithmetic split, not a cause; and within one year, start-year cohort is the same as facility age, so the gap mixes design, aging, and survival.</p>
-<details class="plain"><summary>In plain words</summary><p>Old facilities have much smaller generators than new facilities of the same size, about 79% smaller. But they use those generators at least as intensively. So the gap comes from how the facilities were built, not from being run badly. Part of the high use is natural, because a small generator is easier to keep busy.</p></details>
+<details class="plain"><summary>In plain words</summary><p>Old facilities have much smaller generators than new facilities of the same size, about 79% smaller. But the two oldest groups do not use their generators less. So the gap comes mainly from how the facilities were built, not from being run badly. When facilities burn the same share of their capacity, the old ones even use their generators more, partly because a small generator is easier to keep busy. The 2000s group is the exception: its generators are used about 9% less unless that share is held equal.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> How do you get 79 percent smaller?</p>
 <p class="a"><b>You:</b> It's a regression on logs with standard errors clustered by lineage, controlling for capacity, technology, furnaces and year. The coefficient is minus 1.565, and 1 minus e to the minus 1.565 is about 79 percent.</p>
 <p class="q"><b>Professor:</b> Isn't cohort just age?</p>
 <p class="a"><b>You:</b> Within any one year, yes, start year and age are the same thing. So the gap mixes design standards, aging and which facilities survived. I state that in the abstract, in Section 3.5 and in the limitations.</p>
 <p class="q"><b>Professor:</b> Capacity factor higher for old facilities. Doesn't that mean better operation?</p>
-<p class="a"><b>You:</b> Not necessarily. A small generator runs closer to its limit, so its capacity factor rises mechanically. That's why I only say capacity factor is not lower.</p>
+<p class="a"><b>You:</b> Not necessarily, and it is higher only at equal utilization. With the same heat, a small generator runs closer to its maximum, so its capacity factor rises mechanically. After the same adjustment as generator size, the two oldest cohorts just match the newest. So I only say their generators are not used less. Table 6 in the thesis sets the comparisons side by side.</p>
 </div></section>
 
 <section data-slide="15"><h2>15 · Policy context <span class="time">15:30 · 1 min</span></h2>
@@ -197,23 +197,23 @@
 <section data-slide="17"><h2>17 · Conclusion in plain words <span class="time">17:00 · 1 min</span></h2>
 <p class="cue">Slow down. Talk as if to a classmate who has not read the thesis.</p>
 <p class="say">In everyday words. First: few facilities, most trash. Think of a city's restaurants: only four in ten offer delivery, but if those four are the big busy ones, they handle eight in ten meals. Incinerators are the same.</p>
-<p class="say">Second: old is not lazy. An old phone with a small battery is not used badly; it was built with a smaller battery. Old incinerators have smaller generators, and they are not used less.</p>
+<p class="say">Second: old is not lazy. An old phone with a small battery is not used badly; it was built with a smaller battery. The oldest incinerators have smaller generators, and those generators are not used less.</p>
 <details class="plain"><summary>In plain words</summary><p>This slide uses everyday comparisons. Restaurants: only a few deliver, but they are the busy ones, so most meals are delivered. Phones: an old phone with a small battery isn't used badly; it was built that way.</p></details>
 </section>
 
 <section data-slide="18"><h2>18 · The takeaway <span class="time">18:00 · 1 min</span></h2>
-<p class="say">If you remember one thing: Japan's electricity from trash grew mainly as the list of facilities changed, small ones leaving the records and large ones joining, not as existing facilities added generators.</p>
+<p class="say">If you remember one thing: the facility count hides the volume. Four in ten facilities generate electricity, but they burn eight in ten tonnes of waste. And the count rose mainly because the list of facilities changed, small ones leaving the records and large ones joining, not because existing facilities added generators.</p>
 <p class="say">Three simple lessons. Count the trash, not just the facilities. Follow the same facilities, not just the yearly totals. And generator size is decided when a facility is built. These are patterns in the data, not proof of cause and effect.</p>
-<details class="plain"><summary>In plain words</summary><p>The main message: Japan's electricity from rubbish grew mostly because the set of facilities changed, not because old facilities were upgraded. Three lessons follow: measure by rubbish, not by number of facilities; follow the same facilities to see real change; and generator size is decided when a facility is built.</p></details>
+<details class="plain"><summary>In plain words</summary><p>The main message: counting facilities hides how much rubbish is already covered, because the facilities that make electricity are the big ones. The count itself rose mostly because the set of facilities changed, not because old facilities were upgraded. Three lessons follow: measure by rubbish, not by number of facilities; follow the same facilities to see real change; and generator size is decided when a facility is built.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> What is new here, if the methods are all standard?</p>
 <p class="a"><b>You:</b> The methods aren't new on their own, and I don't claim they are. What's new is one linked national panel read two ways, which shows a facility count understates coverage, the rise came mostly from a changing list of facilities, and older facilities differ mainly in generator size. Table 8 in the thesis lists the three tempting readings and the corrections.</p>
 </div></section>
 
 <section data-slide="19"><h2>19 · Progress <span class="time">19:00 · 45 s</span></h2>
-<p class="say">On progress: the analysis is complete and reproducible; the thesis meets the APU criteria and the Moodle template; on your advice I cut the entry question, so the thesis now asks two questions; the main text is about 8,000 words; all 42 references are checked; and AI use is declared. Section 5.2 on prior research is written, and I revised the whole thesis for plain language. I also ran a mock examination and fixed what it found, including the fleet decomposition you just saw.</p>
+<p class="say">On progress: the analysis is complete and reproducible; the thesis meets the APU criteria and the Moodle template; on your advice I cut the entry question, so the thesis now asks two questions; the main text is about 8,000 words; all 42 references are checked; and AI use is declared. Section 5.2 on prior research is written, and I revised the whole thesis for plain language. I also ran a mock examination and fixed what it found, including the fleet decomposition you just saw. Since then, readers who had not seen the thesis tested whether it is clear on one reading, and an accuracy audit recomputed 226 numbers independently; all of them match.</p>
 <p class="say">In progress: the second-reviewer link check is ready to start. Then a final proofread and submission.</p>
-<details class="plain"><summary>In plain words</summary><p>Where the project stands. The analysis is finished and can be rerun from code. The entry question was cut on the supervisor's advice. The thesis meets the university's rules and length limit, the references are checked, and AI use is declared. Section 5.2 is written and the whole text has been revised for plain language. What remains is having a second person check the riskiest links, then a final proofread.</p></details>
+<details class="plain"><summary>In plain words</summary><p>Where the project stands. The analysis is finished and can be rerun from code. The entry question was cut on the supervisor's advice. The thesis meets the university's rules and length limit, the references are checked, and AI use is declared. Section 5.2 is written and the whole text has been revised for plain language. Fresh readers tested it for clarity and every number was rechecked. What remains is having a second person check the riskiest links, then a final proofread.</p></details>
 </section>
 
 <section data-slide="20"><h2>20 · Questions for you <span class="time">19:45 · discussion</span></h2>
@@ -232,8 +232,8 @@
 <section data-slide="22"><h2>22 · FAQ (2/2) <span class="time">if asked</span></h2>
 <p class="say"><b>"Could your record linking be wrong?"</b> It could. The generator results hold without the 14 lineages with uncertain links, and a second person will check the 51 riskiest links blind.</p>
 <p class="say"><b>"Isn't the RQ2 split circular?"</b> The split is an exact identity, the same idea as index decomposition in energy studies. The evidence is the two separate models for generator size and capacity factor; the identity only shows how they add up.</p>
-<p class="say"><b>"Why is capacity factor higher for old facilities?"</b> Partly mechanical: for the same heat, a small generator runs closer to its limit. So the thesis only says capacity factor is not lower.</p>
-<details class="plain"><summary>In plain words</summary><p>Answers to likely tough questions, part two. In short: matching mistakes barely change the result; the three-part split is bookkeeping, and the real evidence is the separate models; and the higher use in old facilities is partly mechanical.</p></details>
+<p class="say"><b>"Why is capacity factor higher for old facilities?"</b> It is higher only at equal utilization, and partly mechanically: for the same heat, a small generator runs closer to its maximum. After the same adjustment as generator size, the two oldest cohorts match the newest and the 2000s cohort is 9 percent lower. So the thesis only says the two oldest cohorts' generators are not used less.</p>
+<details class="plain"><summary>In plain words</summary><p>Answers to likely tough questions, part two. In short: matching mistakes barely change the result; the three-part split is bookkeeping, and the real evidence is the separate models; and the higher use in old facilities appears only at equal utilization and is partly mechanical.</p></details>
 </section>
 
 <section data-slide="23"><h2>23 · Resources index <span class="time">if asked</span></h2>
@@ -241,7 +241,7 @@
 <details class="plain"><summary>In plain words</summary><p>A menu of the thesis's figures and tables, only to open if a question needs one.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> Where are the full coefficients?</p>
-<p class="a"><b>You:</b> Appendix A. Table A.1 has every term of the generator models, with intervals, so the results can be checked without the code.</p>
+<p class="a"><b>You:</b> Appendix A. Table A.1 has the focal coefficients of the generator models, with standard errors and intervals, so the results can be checked without the code.</p>
 </div></section>
 
 <section data-slide="24"><h2>24 · Figure 1, coverage over time <span class="time">if asked</span></h2>
@@ -254,12 +254,12 @@
 </div></section>
 
 <section data-slide="25"><h2>25 · Figure 2, old vs new facilities <span class="time">if asked</span></h2>
-<p class="say">Panel A: older facilities have much smaller generators. Panel B: their capacity factor is not lower. Panel C splits the total gap, and the circles, generator size, are the biggest part every time.</p>
-<p class="cue">Why it is in the thesis: It is the evidence for RQ2: older facilities differ in generator size, not in how intensively the generator is used.</p>
-<details class="plain"><summary>In plain words</summary><p>Three panels. Old facilities have smaller generators (top), not lower use (middle), and generator size is the biggest piece of the gap every time (bottom). The lines through the points show how sure each estimate is.</p></details>
+<p class="say">Panel A: older facilities have much smaller generators. Panel B: at equal utilization, their capacity factor is not lower. Panel C splits the total gap, and the circles, generator size, are the biggest part every time.</p>
+<p class="cue">Why it is in the thesis: It is the evidence for RQ2: older facilities differ mainly in generator size, and less in how fully the generator is used.</p>
+<details class="plain"><summary>In plain words</summary><p>Three panels. Old facilities have smaller generators (top), not lower use when they burn the same share of their capacity (middle), and generator size is the biggest piece of the gap every time (bottom). The lines through the points show how sure each estimate is.</p></details>
 <div class="ask"><h4>If the professor asks</h4>
 <p class="q"><b>Professor:</b> Are the panel C components uncertain?</p>
-<p class="a"><b>You:</b> Each now has a 95 percent interval clustered by lineage. The size intervals stay far from zero. The capacity-factor intervals cross zero for the two oldest cohorts.</p>
+<p class="a"><b>You:</b> Each now has a 95 percent interval clustered by lineage. The size intervals stay far from zero. The capacity-factor intervals cross zero for the two oldest cohorts; for the 2000s cohort the interval is below zero, about 9 percent lower.</p>
 </div></section>
 
 <section data-slide="26"><h2>26 · Table 4, facility coverage in both years <span class="time">if asked</span></h2>
@@ -301,7 +301,7 @@
 <h3>Regression with controls on logs (RQ2) <span class="time">slide 14</span></h3>
 <p><b>What.</b> Ordinary least squares on the log of installed kW, and separately on the log of capacity factor, comparing start-year cohorts with facilities from 2010 or later at the same processing capacity, technology, furnace count and fiscal year. Standard errors are clustered by lineage (Wooldridge, 2010).</p>
 <p><b>Why.</b> Logs turn coefficients into percentage differences (79% = 1 minus e to the power -1.565). Controlling for size, technology and year means the cohort gap is not just "newer facilities are bigger".</p>
-<p><b>Caveat.</b> Within one year, start-year cohort equals facility age, so gaps mix design standards, aging and survival. Capacity factor and generator size are also mechanically linked: a small generator runs closer to its limit.</p>
+<p><b>Caveat.</b> Within one year, start-year cohort equals facility age, so gaps mix design standards, aging and survival. Capacity factor and generator size are also mechanically linked: a small generator runs closer to its maximum.</p>
 
 <h3>The exact three-part split (RQ2) <span class="time">slides 13, 27</span></h3>
 <p><b>What.</b> Electricity per tonne = 0.024 × generator size × capacity factor ÷ utilization. Running the same regression on the log of each part, with identical controls, makes the cohort gaps add up exactly.</p>
@@ -322,8 +322,8 @@
 <p><b>How to read.</b> Compare the bottom line (facilities, 41% in 2024) with the top line (tonnes, 80%). All three rise, and the gap persists.</p>
 
 <h3>Figure 2. Old vs new facilities (slide 25)</h3>
-<p><b>What.</b> Panel A: cohort differences in installed kW. Panel B: in capacity factor. Panel C: the exact split of each cohort's gap in electricity per tonne.</p>
-<p><b>Why.</b> It is the evidence for RQ2: older facilities differ in generator size, not in how intensively they are used.</p>
+<p><b>What.</b> Panel A: cohort differences in installed kW. Panel B: in capacity factor at equal utilization. Panel C: the exact split of each cohort's gap in electricity per tonne.</p>
+<p><b>Why.</b> It is the evidence for RQ2: older facilities differ mainly in generator size, and less in how fully the generator is used.</p>
 <p><b>How to read.</b> Points left of zero are smaller than facilities from 2010 or later. Every point has a 95% interval clustered by lineage. In panel C the circles (size) sit furthest from zero in every cohort and their intervals stay far from zero; the capacity-factor intervals cross zero for the two oldest cohorts.</p>
 
 <h3>Appendix Table C.1. Closest studies and how this thesis differs <span class="time">slide 8</span></h3>
@@ -335,21 +335,24 @@
 <h3>Table 4. Facility coverage in FY2005 and FY2024 (slide 26)</h3>
 <p><b>What and why.</b> The share with generators among all records, lineages observed in both years, and lineages observed in only one. It is the evidence that the rise is mostly fleet turnover.</p>
 
+<h3>Table 6. Capacity factor under three comparisons <span class="time">slide 14</span></h3>
+<p><b>What and why.</b> Each cohort's capacity factor three ways: the raw median, the difference after the same adjustment as generator size, and the difference at equal utilization. It is where the thesis states its answer: the two oldest cohorts' generators are not used less under either adjusted comparison, and the 2000s cohort is 9.0% lower unless utilization is held fixed.</p>
+
 <h3>Table 7. Decomposition of cohort differences (slide 27)</h3>
 <p><b>What and why.</b> Each cohort's gap in log electricity per tonne split into generator size, capacity factor and utilization; the parts add to the total exactly. It shows generator size is the largest part in every cohort.</p>
 
 <h3>Table 8. Common readings and what the evidence supports <span class="time">slide 18</span></h3>
 <p><b>What and why.</b> Three tempting conclusions from the raw statistics, the evidence against each, and the defensible statement. It summarizes the contribution in one place.</p>
 
-<h3>Table A.1. Full coefficients <span class="time">slide 23</span></h3>
-<p><b>What and why.</b> Every coefficient behind the RQ2 models, with intervals, so the results can be checked without the code.</p>
+<h3>Table A.1. Engineering model focal coefficients <span class="time">slide 23</span></h3>
+<p><b>What and why.</b> The focal coefficients of the RQ2 models, with standard errors and intervals, so the results can be checked without the code.</p>
 </section>
 
 <section class="qa" data-slide="0"><h2>Method questions to rehearse <span class="time">backup</span></h2>
 <h3>What is one-to-one assignment in the linking?</h3>
 <p>Within each prefecture and year, each record can be linked to at most one record from the year before. The best set of pairs is chosen together, so one old record cannot be claimed by two new ones.</p>
 <h3>Why do older facilities show a higher capacity factor?</h3>
-<p>Partly mechanics: for the same heat, a smaller generator runs closer to its limit. In the decomposition the capacity-factor difference is near zero, so generator size explains the gap.</p>
+<p>Only at equal utilization, and partly through mechanics: for the same heat, a smaller generator runs closer to its maximum. In the decomposition the capacity-factor part is near zero for the two oldest cohorts and 9 percent lower for the 2000s cohort, so generator size is the largest part of every gap.</p>
 <h3>Does cohort mean facility age?</h3>
 <p>Within one year, yes. So cohort gaps mix design standards, aging, and which facilities survived. The thesis says this in Section 3.5 and in the limitations.</p>
 <h3>How did you use AI tools?</h3>
