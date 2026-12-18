@@ -156,7 +156,7 @@ Title 1 was adopted and steps 0 to 7 were carried out on branch
 | Main text | 7,527 words | 7,644 words |
 | Literature Review | 1,790 words | 1,509 words (about 1,370 without the parenthetical citations) |
 | Results | Two sections | Three, one per finding |
-| Tables in the main text | 7 | 7: key terms (new), samples, FY2024 groups, groups of lineages (one row per group), cohort medians (new), decomposition (with percent), common readings |
+| Tables in the main text | 7 | 8: key terms (new), samples, FY2024 groups, groups of lineages (one row per group), cohort medians (new), capacity factor under three comparisons (new, added after the re-test below), decomposition (with percent), common readings |
 | Moved to appendices | | Closest studies (Table C.1), cohort-by-year counts (Table A.4), the fleet figure of 0.338 MWh/t, the gross-output model, rank-persistence detail |
 
 The main text is longer than the 7,000 words expected in the plan. The
@@ -195,3 +195,52 @@ Other defects it found, all checked against the source and fixed:
 Suggestions not adopted: cutting Section 1.2 and the prose under Table 7 (both
 answer APU criteria), and cutting the repeated status of the second-reviewer
 packet (stated once in the Methodology and once in the Limitations by rule).
+
+### Re-test of the capacity-factor passage
+
+A second fresh reader (the first for this passage) read Sections 3.5 and 4.3 once. Verdict: "mostly". It
+retold the main reason (smaller generators), the direction of utilization, the
+sign reversal, and why a part can exceed 100% of the gap. Its arithmetic
+checks on the tables all passed. It found one error and several rough spots:
+
+- "The two roughly cancel" was true for the two oldest cohorts only. For
+  2000-2009 the capacity factor is 9.0% lower when utilization is not held
+  fixed, and its interval excludes zero.
+- Three capacity-factor figures (medians, the model at equal utilization, the
+  decomposition part) were never shown side by side in one unit.
+- The worked example used 0.6 for both capacity factor and utilization.
+- The utilization column of the decomposition table showed positive values
+  beside prose saying utilization is lower.
+- The Figure 2 caption did not say that Panel C differs from Panel B.
+
+Changes made: a new Table 6 sets the three comparisons side by side in
+percent; the decomposition table becomes Table 7 and the common-readings table
+Table 8; the "roughly cancel" sentence is removed; the worked example uses
+unequal values; the utilization column is headed "(sign reversed)"; the
+Figure 2 caption states the difference between Panels B and C; the Abstract
+and Introduction tie "not used less" to the adjustment. The R-squared sentence
+and a repeated citation of Ang (2004) were cut from Section 4.3.
+
+A third fresh reader then read the rewritten passage. Verdict: again
+"mostly". It retold all three comparisons with their numbers, the 2000-2009
+exception, the sign reversal, and the over-100% explanation, and every
+arithmetic check passed. What it could not say was which comparison is the
+thesis's answer, because the Abstract, Figure 2 and the Discussion each leaned
+on a different one. Changes made in response:
+
+- Section 4.3 now states the answer once: under both adjusted comparisons the
+  two oldest cohorts' generators are not used less; the 2000s cohort's are
+  used somewhat less unless utilization is held fixed; and in every cohort the
+  capacity-factor difference is smaller than the generator-size difference.
+- The Discussion, the common-readings table and the Conclusion attach "after
+  the same adjustment" to their capacity-factor statements.
+- The text gives intervals for the two oldest cohorts in the middle
+  comparison and says why raw medians do not compare like with like.
+- Panel B of Figure 2 is titled "Capacity factor at equal utilization", and
+  the caption no longer derives Panel C from Panel B.
+- Smaller fixes: the cohort is named beside 0.561; "(shown as +0.089)"; the
+  1.20 upper bounds are explained in Section 3.5.1; Table 6 says its
+  percentages come from unrounded estimates; four repeated sentences were cut.
+
+This last set of changes has not been read by another fresh reader. Main
+text: 7,913 words.

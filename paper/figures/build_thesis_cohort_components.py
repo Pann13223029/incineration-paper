@@ -204,7 +204,7 @@ def build() -> None:
     )
     contrast_panel(
         axes[1], contrasts, "Electrical capacity factor", MID, "s",
-        "B. Annual electrical capacity factor", (-15, 55),
+        "B. Capacity factor at equal utilization", (-15, 55),
         [-10, 0, 10, 20, 30, 40, 50],
     )
     decomposition_panel(axes[2], decomposition, intervals)
