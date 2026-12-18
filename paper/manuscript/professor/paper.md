@@ -1,6 +1,6 @@
 ---
-title: "Coverage and Generator Sizing"
-subtitle: "Electricity Recovery in Japan's Municipal Incinerator Fleet, FY2005–FY2024"
+title: "What the Facility Count Hides"
+subtitle: "Electricity Recovery at Japan's Municipal Incinerators, FY2005–FY2024"
 author:
   - Pann Phetra
   - "Student ID: 13223029"
@@ -14,22 +14,23 @@ date: "11 December 2026"
 
 The share of incineration facilities that generate electricity is widely
 quoted, but a count of facilities does not show how much waste they handle or
-why their output differs. This thesis uses a deterministic procedure to link
-23,593 records of Japanese municipal incinerators from fiscal year (FY) 2005 to
-FY2024 into 1,690 stable administrative lineages. In FY2024, 41.1% of records
-reported a generator, yet facilities that generated electricity handled 80.1%
-of recorded waste, and facilities with a generator held 70.5% of processing
-design capacity. The share of records with a generator rose by 19.5 percentage
-points from FY2005, but by only 2.2 points among the 732 lineages observed in
-both years. An exact decomposition attributes the rest to records that appear
-or disappear. Among the 6,511 records that pass engineering checks, adjusted
-installed electrical capacity was 79.1%, 58.6%, and 23.5% lower in the
-pre-1990, 1990s, and 2000s start-year cohorts than in the 2010-or-later cohort.
-Capacity factors were not uniformly lower, and generator size was the largest
-part of each older cohort's gap in gross generation per tonne. These cohort
-differences combine design standards, aging, and survival. The contribution is
-a national diagnosis of coverage and generator sizing. The results are
-descriptive and do not identify physical projects or causal effects.
+why their output differs. This thesis examines both for Japan's municipal
+incinerators from fiscal year (FY) 2005 to FY2024. In FY2024, 41.1% of facility
+records reported a generator, yet facilities that generated electricity handled
+80.1% of recorded waste, and facilities with a generator held 70.5% of
+processing capacity. The count therefore hides the volume. The share of records
+with a generator rose by 19.5 percentage points from FY2005, but by only 2.2
+points among the 732 facilities observed in both years. Records that appear or
+disappear account for the rest. Among facilities that generate, those started
+before 1990 have 79.1% less installed generating capacity than those started in
+2010 or later, after adjusting for facility size, technology, and year. Their
+generators are not used less, and in every older group generator size is the
+largest part of the gap in electricity generated per tonne. Electricity
+recovery therefore appears to be shaped mainly when a facility is built or
+rebuilt. The evidence is 23,593 annual records, linked into 1,690
+administrative lineages because facility codes change during the period. The
+results are descriptive. Start-year differences combine design standards,
+aging, and survival, and no physical project or causal effect is identified.
 
 **Keywords:** municipal solid waste, incineration, waste-to-energy, Japan,
 generator sizing, capacity factor
@@ -105,22 +106,35 @@ records, is a precondition for both and has no question of its own.
 > gross MWh/t is accounted for by generator size, capacity factor, and
 > utilization?
 
-RQ1 comes first because it shows, for the whole fleet, how much the answer
-depends on what is counted. RQ2 applies only to facilities that process waste
-and generate electricity, and asks why their output per tonne differs. Figure 1
-shows the three coverage measures for each year.
+Put simply, RQ1 asks how far electricity recovery reaches across the whole
+fleet and where its growth came from. RQ2 applies only to facilities that
+process waste and generate electricity, and asks why their electricity per
+tonne differs. A start-year cohort is a group of facilities that began
+operating in the same period: before 1990, the 1990s, the 2000s, or 2010 and
+later.
 
 First reported generation at an existing facility is not modeled. It occurred
-only 55 times among lineages observed without generation over twenty years, and the comparison of the first and last years in Section 4.1 shows that such
-conversions added little
-to the national rise. It is left for future work.
+only 55 times among lineages observed without generation over twenty years, and
+the comparison of the first and last years in Section 4.1 shows that such
+conversions added little to the national rise. It is left for future work.
 
-![Figure 1. Share of Japanese municipal-incinerator records with electricity recovery, FY2005-FY2024, measured three ways. "Facilities" is the share of records reporting installed electrical capacity. "Throughput" is the share of annual waste processed at records reporting electricity output. "Capacity" is the share of waste-processing design capacity at records reporting installed electrical capacity. The three measures answer different questions.](../../figures/figure1_two_part_framework.png)
+**What the thesis finds.** The count hides the volume. In FY2024 about four in
+ten facility records report a generator, but the facilities that generate
+handle about eight in ten tonnes of waste (Figure 1). This does not mean that
+eight in ten tonnes become electricity. It means that most waste passes through
+a facility that generates. Two further findings support the first. The rise in
+the facility share since FY2005 came mainly from change in which facilities are
+in the records, and little of it from existing facilities adding generators.
+Among facilities that generate, older ones produce less electricity per tonne
+mainly because their generators are smaller, not because the generators are
+used less.
+
+![Figure 1. Share of Japanese municipal-incinerator records with electricity recovery, FY2005-FY2024, measured three ways. "Facilities" is the share of records reporting installed electrical capacity. "Throughput" is the share of annual waste processed at records reporting electricity output. "Capacity" is the share of waste-processing design capacity at records reporting installed electrical capacity. About four in ten records report a generator, but facilities that generate handle about eight in ten tonnes of waste. The throughput line shows waste handled at generating facilities, not waste converted to electricity.](../../figures/figure1_two_part_framework.png)
 
 ## 1.2 Significance and structure of the thesis
 
 The work matters for research, because it studies coverage and generator
-performance together without mixing their denominators. It matters for
+performance together while keeping each on its own sample. It matters for
 practice, because it shows whether a low share of facilities also means a low
 share of waste. It matters for society, because it keeps electricity recovery
 in its place within the waste hierarchy. Section 5.3 returns to each point.
