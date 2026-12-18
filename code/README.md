@@ -11,7 +11,7 @@ simulations.
 |:--|:--|:--|
 | `analysis/` | Parse sources, document provenance, reconstruct longitudinal identity, estimate models, run audits, and verify claims | `analysis/07_rebuild_analysis.py` |
 | `publishing/` | Synchronize evidence, export submission files, build journal/thesis PDFs and slides, and validate repository format gates | npm commands in `package.json` |
-| `review/` | Build reviewer packets and simulate conservative stress cases without changing canonical evidence | `npm run review:build:event-verification`, `npm run review:simulate:linkage` |
+| `review/` | Build reviewer packets, simulate conservative stress cases, and recompute the thesis numbers independently, without changing canonical evidence | `npm run review:build:event-verification`, `npm run review:simulate:linkage`, `npm run review:recompute` |
 
 ## Canonical Analysis Order
 
@@ -51,6 +51,7 @@ stage and is not evidence for the current paper.
 npm run analysis:rebuild
 npm run review:build:event-verification
 npm run review:simulate:linkage
+npm run review:recompute
 npm run paper:sync
 npm run paper:check
 npm run claims:verify
@@ -62,6 +63,8 @@ npm run repo:check
 
 Do not hand-edit `output/`, `output/manifests/`, `paper/evidence/current/`, or generated submission files to compensate for code changes. Rebuild the evidence, synchronize the paper snapshot, and resolve any claim-check failure at its source.
 
+`review:recompute` writes nothing: it rebuilds the thesis numbers from the
+identified panel with its own code and exits with an error if any differs.
 Review simulations write only under `paper/notes/review/simulations/`. The
 external-event packet is a blank research aid under `paper/notes/review/`.
 Neither is evidence, neither enters stage manifests, and neither may be

@@ -16,7 +16,9 @@
     "code/analysis/06a_data_quality_sensitivity.py": "dc15dc8ff043f9fee1d1ba0767de23d36e4d0e1610eb3a751e2dbb3aa19c2d3d",
     "code/analysis/06b_identifier_gap_audit.py": "ae0dd194a3d4315158ee475f36410def68673325cb3251b4651e985d37c2133e",
     "code/analysis/07_rebuild_analysis.py": "c0bc62d97ebb3d1850937664237824806e1b2b1bbc827d192ff54ecaa69e9212",
-    "code/analysis/08_verify_claims.py": "68bfe7e46fb479b262909aa919d6e1b1c3143a5047f5e046bcd535e0a44b2151",
+    "code/analysis/08_verify_claims.py": "4643b1bd972e61b2a01225dcf04e7f1b93b302d086d0052ad7b3ac7a3069934a",
+    "code/analysis/09_examiner_sensitivities.py": "10a3966c30020c0429894864003e29d4b09a9d5bb8fbb3e4244e68f24f70a40f",
+    "code/analysis/10_review_sensitivities.py": "a2cfc00d6b91aff82b4165e8aba7b5ea8bb21d628ee17d123594c15c262d1b67",
     "code/analysis/identity_utils.py": "f7853f17e05df2d88ac7ce49c63e4c88e69ebb7ee33f5ab235f42e61cf8733a5",
     "code/analysis/panel_utils.py": "33ed5175aac38448cb5892a59bd944f249a25fdf909f2e57e204c7b39d001944",
     "code/analysis/rare_event_utils.py": "45212374aa5c9567ff5156aea066b055bf5946fa3d90ddaab8366bc86617d0b0"
@@ -174,7 +176,7 @@
     "output/raw_workbook_schema_map.csv",
     "output/raw_data_provenance.md"
   ],
-  "python": "3.12.12",
+  "python": "3.12.14",
   "script": "code/analysis/02b_build_raw_data_manifest.py",
   "script_sha256": "97df15b5e53f8eb496a9049e5261c455ab4a509a634fbca388df1a9dd03eb04b",
   "stage": "02b_build_raw_data_manifest"

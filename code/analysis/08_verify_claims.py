@@ -34,6 +34,7 @@ if str(ANALYSIS_DIR) not in sys.path:
 from panel_utils import (  # noqa: E402
     build_adoption_frame,
     build_adoption_model_frame,
+    build_regression_frame,
     sha256_manifest_path,
     write_stage_manifest,
 )
@@ -1641,6 +1642,123 @@ def add_requirement(
     )
 
 
+def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
+    """Check the thesis numbers that no stage manifest records.
+
+    Every expected value is recomputed here from the regression sample or read
+    from a generated result table, so a change in either shows up as a failure.
+    """
+
+    def signed_pct(value: float) -> str:
+        return f"{100.0 * math.expm1(value):+.1f}%"
+
+    def interval_cell(estimate: float, low: float, high: float) -> str:
+        return f"{signed_pct(estimate)} ({signed_pct(low)} to {signed_pct(high)})"
+
+    def lower_pct(value: float) -> str:
+        return f"{-100.0 * math.expm1(value):.1f}%"
+
+    guards: list[tuple[str, bool, str]] = []
+    cohorts = ["Before 1990", "1990-1999", "2000-2009"]
+    # Prose is matched with line breaks collapsed; table rows keep their lines.
+    prose = re.sub(r"\s+", " ", text)
+
+    # Table 6: capacity factor with and without utilization held fixed.
+    intervals = pd.read_csv(OUTPUT_DIR / "component_intervals.csv")
+    same_adjustment = intervals[
+        intervals["component"].eq("log_capacity_factor_component")
+    ].set_index("cohort")
+    models = pd.read_csv(OUTPUT_DIR / "generator_component_results.csv")
+    equal_utilization = models[models["model"].eq("capacity_factor")].set_index("term")
+    design = models[models["model"].eq("design_intensity")].set_index("term")
+    cells = []
+    for cohort in cohorts:
+        row = same_adjustment.loc[cohort]
+        cells.append(interval_cell(row["estimate"], row["ci_low"], row["ci_high"]))
+        row = equal_utilization.loc[f"cohort_{cohort}"]
+        cells.append(interval_cell(row["coefficient"], row["ci_low"], row["ci_high"]))
+    guards.append(
+        (
+            "assignment_capacity_factor_comparisons",
+            all(cell in prose for cell in cells),
+            "Table 6 reports each capacity-factor difference with its interval: "
+            + "; ".join(cells)
+            + ".",
+        )
+    )
+
+    # The range of the generator-size difference quoted in the prose.
+    design_gaps = [float(design.loc[f"cohort_{cohort}", "coefficient"]) for cohort in cohorts]
+    size_range = f"{lower_pct(max(design_gaps))} to {lower_pct(min(design_gaps))}"
+    guards.append(
+        (
+            "assignment_generator_size_range",
+            size_range in prose,
+            f"Report the adjusted installed-capacity difference as {size_range} lower.",
+        )
+    )
+
+    # Table 5 medians, the record counts behind them, and the heating-value counts.
+    sample = build_regression_frame()
+    table_rows = []
+    for cohort in [*cohorts, "2010 or later"]:
+        rows = sample[sample["reported_start_year_cohort"].astype(str).eq(cohort)]
+        table_rows.append(
+            (
+                f"{len(rows):,}",
+                f"{rows['generator_design_intensity_kw_per_t_day'].median():.2f}",
+                f"{rows['electrical_capacity_factor'].median():.3f}",
+                f"{rows['capacity_utilization_raw'].median():.3f}",
+                f"{rows['energy_efficiency_raw_mwh_per_t'].median():.3f}",
+            )
+        )
+    row_patterns = [
+        r"\|\s*" + r"\s*\|\s*".join(re.escape(value) for value in values) + r"\s*\|"
+        for values in table_rows
+    ]
+    guards.append(
+        (
+            "assignment_cohort_medians",
+            all(re.search(pattern, text) is not None for pattern in row_patterns),
+            "Table 5 reports records and the medians of generator size, capacity factor, "
+            "utilization and gross MWh/t for each cohort: "
+            + "; ".join(" / ".join(values) for values in table_rows)
+            + ".",
+        )
+    )
+    heating = sample["heating_value_mj_kg"]
+    missing = int(heating.isna().sum())
+    outside = int((heating.notna() & ~heating.between(3.0, 25.0)).sum())
+    guards.append(
+        (
+            "assignment_heating_value_counts",
+            f"{missing} lack it and {outside} report a value outside" in prose,
+            f"Report {missing} records without a heating value and {outside} outside the range.",
+        )
+    )
+
+    # Appendix robustness statement: generator size is the largest part in every row.
+    robustness = pd.read_csv(OUTPUT_DIR / "review_cohort_gap_robustness.csv")
+    parts = robustness[
+        ["generator_size_part", "capacity_factor_part", "utilization_part"]
+    ].abs()
+    largest = int(
+        parts["generator_size_part"]
+        .gt(parts[["capacity_factor_part", "utilization_part"]].max(axis=1))
+        .sum()
+    )
+    guards.append(
+        (
+            "assignment_generator_size_largest_part",
+            largest == len(robustness)
+            and "each is smaller in size than the generator-size part" in prose,
+            f"Generator size is the largest part in {largest} of {len(robustness)} "
+            "robustness rows, as the appendix states.",
+        )
+    )
+    return guards
+
+
 def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
     checks: list[dict[str, Any]] = []
     texts: dict[str, str] = {}
@@ -1684,6 +1802,10 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                 f"{fleet['composition_exit_pct_points']:.2f} disappearing points (Melitz and Polanec, 2015)."
             ),
         )
+        for check_id, condition, expectation in assignment_thesis_guards(text):
+            add_requirement(
+                checks, check_id, "assignment_thesis_md", condition, expectation
+            )
 
     manuscript_keys = [
         key

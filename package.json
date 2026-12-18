@@ -11,6 +11,7 @@
     "analysis:rebuild": ".venv/bin/python code/analysis/07_rebuild_analysis.py",
     "review:simulate:linkage": ".venv/bin/python code/review/30_simulate_linkage_review.py",
     "review:build:event-verification": ".venv/bin/python code/review/31_build_model_event_verification_packet.py",
+    "review:recompute": ".venv/bin/python code/review/34_independent_recompute.py",
     "paper:export": ".venv/bin/python code/publishing/21_export_paper_submission.py",
     "paper:export:nopdf": ".venv/bin/python code/publishing/21_export_paper_submission.py --no-docx --no-pdf",
     "paper:export:docx": ".venv/bin/python code/publishing/21_export_paper_submission.py --no-pdf",
