@@ -251,20 +251,29 @@ the Abstract, Introduction, Figure 2 caption, Table 8, Discussion and
 Conclusion match the answer stated in Section 4.3. All arithmetic checks
 passed. The thesis text was not changed after this reading.
 
-Polish it suggested, not applied:
+Polish it suggested, applied afterwards (not read by another fresh reader):
 
-- Say once that the verdict is the same under both adjusted comparisons while
-  the size of the difference moves, and add one sentence linking lower
-  utilization to the near-zero middle column.
-- Mark "the same electricity from half the tonnes" as arithmetic, not a
-  physical claim.
-- Traceability: the intervals for the middle column of Table 6 appear in no
-  table, and Appendix Table A.2 prints only the generator-size part, so
-  "largest part of every gap" cannot be checked from it. The claim holds in
-  `output/review_cohort_gap_robustness.csv` (27 of 27 rows).
-- "Much smaller" generators is strong for the 2000s cohort (23.5% lower).
-- Figure 2: Panel A is titled "Installed electrical capacity" where the text
-  says generator size, and the figure sits three pages after its first
-  citation.
-- Plain glosses for heat input, rated maximum, elasticity, ordinary least
-  squares, clustered by lineage, and reference cohort.
+- Section 4.3 says the verdict for the two oldest cohorts is the same under
+  both adjusted comparisons and only the size of the difference changes, and
+  one sentence links lower utilization to the near-zero middle column.
+- "The same electricity from half the tonnes" and its counterpart under
+  Table 7 are marked as arithmetic.
+- Table 6 prints the 95% intervals for both adjusted columns. Appendix A.1
+  says where the decomposition's coefficients are, and Appendix A.3 says the
+  two unprinted parts are smaller than the generator-size part in every row
+  (27 of 27 rows in `output/review_cohort_gap_robustness.csv`).
+- "Much smaller" generators becomes "23.5% to 79.1%" in the Figure 2 caption,
+  Table 8, Section 5.1 and the Conclusion, and "not uniformly lower" becomes
+  the plain statement (two oldest match, 2000s 9.0% lower).
+- Figure 2: Panel A is titled "Generator size (installed capacity)", and the
+  figure is now cited in the sentence just before it.
+- Glosses: logarithms and the reference cohort in Section 3.5.2; "the maximum
+  output it is built for" in place of "rated maximum".
+- Cuts: the repeated "identity is arithmetic" caveat in Section 3.5.1 (it
+  stays in Section 3.5.3 and the Limitations) and one robustness-check
+  sentence that Appendix A.3 already covers.
+
+Not applied: cutting "not a measure of efficiency or of net export" from
+Section 3.5.1, because the caveat rule keeps it once in the Methodology; and
+adding the middle comparison to Panel B of Figure 2, which Table 6 and
+Panel C already show. Main text after the polish: 7,970 words.

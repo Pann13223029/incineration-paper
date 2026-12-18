@@ -199,7 +199,7 @@ def build() -> None:
     fig, axes = plt.subplots(3, 1, figsize=(4.5, 5.95), dpi=200)
     contrast_panel(
         axes[0], contrasts, "Installed electrical capacity", INK, "o",
-        "A. Installed electrical capacity", (-90, 10),
+        "A. Generator size (installed capacity)", (-90, 10),
         [-80, -60, -40, -20, 0],
     )
     contrast_panel(

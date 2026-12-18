@@ -487,13 +487,10 @@ with utilization. For example, a facility with a generator size of 14 kW per
 t/day, a capacity factor of 0.6, and utilization of 0.5 generates $0.024 \times
 14 \times 0.6 / 0.5 = 0.403$ MWh/t. Halving the generator size halves that
 figure. If utilization halves while the capacity factor stays the same, the
-figure doubles, because the generator then produces the same electricity from
-half the tonnes. In the records, lower utilization usually goes with a lower
-capacity factor, so the two are read together. Gross MWh/t is a combined ratio
-of gross output, not a measure of efficiency or of net export. The identity is
-arithmetic. It shows how the parts combine, but it does not show what causes
-what: throughput, capacity factor, maintenance, and waste composition may all
-be determined together within a year.
+figure doubles. This is arithmetic, not a physical claim: the same electricity
+is divided by half the tonnes. In the records, lower utilization usually goes
+with a lower capacity factor, so the two are read together. Gross MWh/t is a
+combined ratio of gross output, not a measure of efficiency or of net export.
 
 The sample for RQ2 requires installed capacity, throughput, and gross output
 all above zero. A record is excluded if gross MWh/t is outside 0.01-0.80,
@@ -516,11 +513,12 @@ technology group, and fiscal year. Because processing capacity is held fixed,
 its cohort differences are differences in generator size. The second explains
 capacity factor by the same variables plus utilization, so it compares cohorts
 that use the same share of their processing capacity. Both are linear
-regressions (ordinary least squares) fitted to all records together. Their
+regressions (ordinary least squares) with the outcome in logarithms, so cohort
+differences read as percentages. Both are fitted to all records together. Their
 standard errors are clustered by lineage, which allows for repeated records
 from the same facility (Wooldridge, 2010). Facilities started in 2010 or later
-are the reference cohort. Appendix A gives the full specifications, with a
-third model of gross generation.
+are the reference cohort, with which every other cohort is compared. Appendix A
+gives the full specifications, with a third model of gross generation.
 
 The start year is the year a facility reports as its start. It is not a
 verified date of generator installation. Within any fiscal year, start-year
@@ -544,13 +542,12 @@ its parts. Its capacity-factor differences are therefore not those of the
 Section 3.5.2 model. Section 4.3 reports both.
 
 Eight robustness checks repeat the decomposition with alternative samples,
-bounds, and time periods (Appendix Table A.2). One of them excludes the
-lineages whose reported start year moves to a different cohort during the study
-period. Appendix B.3 reports comparisons within asset episodes and rank
-persistence: the correlation between a lineage's rank within one fiscal year
-and its rank in the next. A final check uses the reported heating value of the
-waste. It splits each cohort gap into a part from the energy content of the
-waste and a part from its conversion to gross electricity.
+bounds, and time periods (Appendix Table A.2). Appendix B.3 reports comparisons
+within asset episodes and rank persistence: the correlation between a lineage's
+rank within one fiscal year and its rank in the next. A final check uses the
+reported heating value of the waste. It splits each cohort gap into a part from
+the energy content of the waste and a part from its conversion to gross
+electricity.
 
 # 4. Results
 
@@ -661,54 +658,60 @@ cohort.
 | 2010 or later | 1,148 | 20.59 | 0.664 | 0.684 | 0.475 |
 | All cohorts | 6,511 | 14.0 | 0.607 | 0.609 | 0.327 |
 
-The regression models confirm the pattern (Figure 2). They compare each cohort
-with the 2010-or-later cohort and adjust for processing capacity, technology,
-furnace count, and fiscal year. Generator size is 79.1% lower for facilities
-started before 1990 (95% confidence interval, CI, 75.3%-82.3% lower), 58.6%
-lower for 1990-1999 (53.2%-63.5%), and 23.5% lower for 2000-2009 (16.7%-29.6%).
-Installed electrical capacity also rises more than in proportion to processing
-capacity. A facility with 1% more processing capacity has about 1.5% more
-installed electrical capacity (elasticity 1.532, 95% CI 1.447-1.617).
+The regression models confirm the pattern. They compare each cohort with the
+2010-or-later cohort and adjust for processing capacity, technology, furnace
+count, and fiscal year. Generator size is 79.1% lower for facilities started
+before 1990 (95% confidence interval, CI, 75.3%-82.3% lower), 58.6% lower for
+1990-1999 (53.2%-63.5%), and 23.5% lower for 2000-2009 (16.7%-29.6%). Installed
+electrical capacity also rises more than in proportion to processing capacity.
+A facility with 1% more processing capacity has about 1.5% more installed
+electrical capacity (elasticity 1.532, 95% CI 1.447-1.617).
 
-Capacity factor needs more care, because the answer depends on what is held
-fixed. Two things move it in opposite directions. For a given heat input from
-the waste, a smaller generator runs closer to its rated maximum, which raises
-capacity factor. Lower utilization goes with a lower capacity factor in the
-capacity-factor model. The older cohorts have both smaller generators and lower
-utilization (Table 5). Table 6 therefore sets three comparisons side by side.
+Capacity factor needs more care, because the size of the difference depends on
+what is held fixed. Two things move it in opposite directions. With the same
+heat from the waste, a smaller generator runs closer to the maximum output it
+is built for, which raises capacity factor. Lower utilization goes with a lower
+capacity factor in the capacity-factor model. The older cohorts have both
+smaller generators and lower utilization (Table 5). Table 6 therefore sets
+three comparisons side by side.
 
 **Table 6. Capacity factor by start-year cohort under three comparisons**
 
 | Cohort | Median capacity factor | Same processing capacity, technology, and year | Also the same utilization |
 |:--|--:|--:|--:|
-| Before 1990 | 0.619 | 1.6% higher | 35.3% higher |
-| 1990-1999 | 0.625 | 2.1% higher | 22.0% higher |
-| 2000-2009 | 0.561 | 9.0% lower | 1.5% higher |
+| Before 1990 | 0.619 | +1.6% (-6.9% to +10.8%) | +35.3% (+24.6% to +46.8%) |
+| 1990-1999 | 0.625 | +2.1% (-5.0% to +9.6%) | +22.0% (+14.4% to +30.0%) |
+| 2000-2009 | 0.561 | -9.0% (-14.3% to -3.3%) | +1.5% (-4.1% to +7.4%) |
 | 2010 or later | 0.664 | reference | reference |
 
-*Note.* The last two columns are differences from the 2010-or-later cohort,
-calculated from unrounded estimates. Both come from regressions of log capacity
-factor on start-year cohort, processing capacity, technology, furnace count,
-and fiscal year. The last column adds utilization (Appendix Table A.1).
+*Note.* The last two columns are percentage differences from the 2010-or-later
+cohort, with 95% CIs in parentheses, calculated from unrounded estimates. Both
+come from regressions of log capacity factor on start-year cohort, processing
+capacity, technology, furnace count, and fiscal year. The last column adds
+utilization (Appendix Table A.1).
 
 The medians are lower in every older cohort, but they do not compare like with
 like. The cohorts differ in facility size, technology, and the years in which
 they are observed. The middle column removes those differences. The two oldest
-cohorts are then within about 2% of the newest, and both CIs include zero (6.9%
-lower to 10.8% higher, and 5.0% lower to 9.6% higher). The 2000s cohort is 9.0%
-lower (95% CI 3.3%-14.3% lower). The last column also holds utilization fixed.
-At the same utilization, capacity factors are 35.3% higher for the pre-1990
-cohort (95% CI 24.6%-46.8%) and 22.0% higher for the 1990s cohort
-(14.4%-30.0%). The 2000s cohort then does not differ: its estimate is 1.5%
-higher, with a CI from 4.1% lower to 7.4% higher.
+cohorts are then within about 2% of the newest, and both CIs include zero, so
+neither differs clearly from it. The 2000s cohort is 9.0% lower (95% CI
+3.3%-14.3% lower). The last column also holds utilization fixed. At the same
+utilization, capacity factors are 35.3% higher for the pre-1990 cohort (95% CI
+24.6%-46.8%) and 22.0% higher for the 1990s cohort (14.4%-30.0%). The 2000s
+cohort then does not differ: its estimate is 1.5% higher, with a CI from 4.1%
+lower to 7.4% higher. The two columns differ because the older cohorts run at
+lower utilization, which goes with a lower capacity factor. In the two oldest
+cohorts that roughly offsets the higher capacity factor of a smaller generator.
 
-The answer to RQ2 on capacity factor is therefore the same under both adjusted
-comparisons for the two oldest cohorts: their generators are not used less than
-those of the newest cohort. The 2000s cohort's generators are used somewhat
-less unless utilization is held fixed. In every cohort and under both
-comparisons, the capacity-factor difference is smaller than the generator-size
-difference. The higher values at equal utilization partly reflect the smaller
-generators and do not by themselves show better operation.
+The answer to RQ2 on capacity factor is therefore the same verdict under both
+adjusted comparisons for the two oldest cohorts, and only the size of the
+difference changes. Their generators are not used less than those of the newest
+cohort, and are used more fully at equal utilization. The 2000s cohort's
+generators are used somewhat less unless utilization is held fixed. In every
+cohort and under both comparisons, the capacity-factor difference is smaller
+than the generator-size difference. The higher values at equal utilization
+partly reflect the smaller generators and do not by themselves show better
+operation.
 
 The decomposition puts the three parts together (Table 7). Each part is a
 difference in logarithms from the 2010-or-later cohort, with processing
@@ -729,13 +732,14 @@ capacity-factor column is the middle column of Table 6 in logarithms.
 Generator size is the largest part of the gap for every older cohort. For the
 pre-1990 and 1990s cohorts it is larger than the whole gap, at 125% and 128% of
 the total, because utilization works in the opposite direction. Older cohorts
-run at lower utilization. With the same generator output, fewer tonnes of waste
-mean more MWh per tonne, which offsets part of their generator-size gap. In
-these two cohorts the capacity-factor part is near zero. For the 2000s cohort,
-generator size is 98% of the gap, and its lower capacity factor (-0.094) and
-lower utilization (shown as +0.089) nearly cancel.
+run at lower utilization. As arithmetic, the same generator output divided by
+fewer tonnes gives more MWh per tonne, which offsets part of their
+generator-size gap. In these two cohorts the capacity-factor part is near zero.
+For the 2000s cohort, generator size is 98% of the gap, and its lower capacity
+factor (-0.094) and lower utilization (shown as +0.089) nearly cancel. Figure 2
+shows the model results and the decomposition together.
 
-![Figure 2. Differences between start-year cohorts in the 6,511 records from 493 lineages that pass the engineering checks. Older cohorts have much smaller generators (Panel A), and generator size is the largest part of each gap in gross MWh/t (Panel C). Panels A and B show adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity and, at equal utilization, in capacity factor. Panel C splits each cohort's difference in log gross MWh/t into generator size, capacity factor, and utilization, and the short vertical mark is the total gap. Its capacity-factor part does not hold utilization fixed, so it differs from Panel B (Table 6). Utilization is shown with its sign reversed, as in Table 7, and a log difference of -0.69 is a halving. Bars are 95% confidence intervals clustered by lineage. A smaller generator runs closer to its rated maximum, so the higher capacity factors in Panel B do not show better operation.](../../figures/thesis_cohort_components.png)
+![Figure 2. Differences between start-year cohorts in the 6,511 records from 493 lineages that pass the engineering checks. Older cohorts have smaller generators, by 23.5% to 79.1% (Panel A), and generator size is the largest part of each gap in gross MWh/t (Panel C). Panel A shows adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity at the same processing capacity, which is generator size. Panel B shows the same for capacity factor at equal utilization. Panel C splits each cohort's difference in log gross MWh/t into generator size, capacity factor, and utilization, and the short vertical mark is the total gap. Its capacity-factor part does not hold utilization fixed, so it differs from Panel B (Table 6). Utilization is shown with its sign reversed, as in Table 7, and a log difference of -0.69 is a halving. Bars are 95% confidence intervals clustered by lineage. A smaller generator runs closer to its maximum output, so the higher capacity factors in Panel B do not show better operation.](../../figures/thesis_cohort_components.png)
 
 The ordering holds in all eight robustness checks: generator size is the
 largest part of every gap (Appendix Table A.2). The gaps are also not explained
@@ -768,7 +772,7 @@ supports.
 |:--|:--|:--|
 | “Only about 41% generate, so electricity recovery reaches little waste.” | Facilities with electricity output handle 80.1% of recorded throughput, and facilities with a generator hold 70.5% of processing capacity. | The facility count is incomplete. Generation is concentrated in the larger or more heavily used facilities. |
 | “The 19.5-point rise means that many existing facilities added generators.” | The rise is 2.2 points among the 732 lineages observed in both years. | Most of the rise reflects a change in the recorded fleet: appearing and disappearing records supply 17.3 of the 19.5 points. They are not verified openings or closures. |
-| “Newer cohorts produce more per tonne because they are operated better.” | Older cohorts have much smaller installed capacity after adjustment, but their capacity factors are not uniformly lower after the same adjustment. Generator size is the largest part of each gap in log gross MWh/t. | The gap lies mainly in what is installed, not in how it is used. A larger generator is a difference in design, which these data cannot separate from higher design efficiency. The decomposition is descriptive, not causal. |
+| “Newer cohorts produce more per tonne because they are operated better.” | After adjustment, older cohorts have 23.5% to 79.1% less installed capacity. After the same adjustment, capacity factors in the two oldest cohorts match the newest, and the 2000s cohort is 9.0% lower. Generator size is the largest part of each gap in log gross MWh/t. | The gap lies mainly in what is installed, not in how it is used. A larger generator is a difference in design, which these data cannot separate from higher design efficiency. The decomposition is descriptive, not causal. |
 
 **RQ1: coverage depends on what is counted.** In FY2024, 41.1% of records
 report a generator, yet facilities with electricity output handle 80.1% of
@@ -780,14 +784,14 @@ both years. The rise is consistent with generators arriving with new or rebuilt
 facilities and rarely being added to existing equipment.
 
 **RQ2: cohorts differ in what is installed more than in how it is used.** Older
-start-year cohorts have much smaller installed electrical capacity after
-adjustment. Their capacity factors are not uniformly lower after the same
-adjustment: the two oldest cohorts match the newest, and the 2000s cohort is
-9.0% lower. Under the same adjustments, generator size is the largest part of
-every older cohort's gap in gross MWh/t. Gross MWh/t should therefore not be
-read as a single score of operating efficiency. The evidence separates design
-from operation. It does not show that newer facilities are no more efficient,
-because a larger generator for the same waste is itself a design improvement.
+start-year cohorts have 23.5% to 79.1% less installed electrical capacity after
+adjustment. After the same adjustment, capacity factors in the two oldest
+cohorts match the newest, and the 2000s cohort is 9.0% lower. Under the same
+adjustments, generator size is the largest part of every older cohort's gap in
+gross MWh/t. Gross MWh/t should therefore not be read as a single score of
+operating efficiency. The evidence separates design from operation. It does not
+show that newer facilities are no more efficient, because a larger generator
+for the same waste is itself a design improvement.
 
 The two answers form one diagnosis. RQ1 shows where electricity recovery sits
 within the fleet, and RQ2 describes the differences among the facilities that
@@ -963,9 +967,10 @@ Two further findings describe how the fleet reached this point. Facility
 coverage rose by 19.5 points from FY2005, but by only 2.2 points among lineages
 observed in both years, which is consistent with a change in the composition of
 the recorded fleet. Among the facilities that generate, older start-year
-cohorts have much smaller generators. After adjusting for facility size,
-technology, and year, their capacity factors are not uniformly lower, and
-generator size is the largest part of their gaps in gross MWh/t.
+cohorts have smaller generators, by 23.5% to 79.1% after adjusting for facility
+size, technology, and year. After the same adjustment, capacity factors in the
+two oldest cohorts match the newest, and the 2000s cohort is 9.0% lower.
+Generator size is the largest part of every older cohort's gap in gross MWh/t.
 
 Together the findings suggest that electricity recovery is shaped mainly when a
 facility is built or rebuilt. Monitoring should therefore report coverage by
@@ -1329,7 +1334,8 @@ and log installed capacity.
 | Log gross generation (MWh) | Log annual throughput | 0.638 | 0.052 | 0.536 to 0.740 | 0.914 |
 | Log gross generation (MWh) | Log installed capacity | 0.576 | 0.038 | 0.502 to 0.650 | 0.914 |
 
-Table A.1 reports every focal coefficient used for the RQ2 interpretation.
+Table A.1 reports the focal coefficients of the three models used for the RQ2
+interpretation. The decomposition's coefficients are in Tables 6 and 7.
 Furnace-group, facility-group, furnace-count, fiscal-year, and intercept
 coefficients are nuisance adjustments rather than results of this thesis. Section
 3.5 defines the models and variables; Table 7 and Appendix Table A.1 report
@@ -1342,8 +1348,7 @@ gives the total gap from the 2010-or-later cohort and, in parentheses, the
 generator-size part. The checks split the study period, weight each lineage
 equally, drop the lineages with a narrow-margin link, drop the lineages whose
 cohort changes, keep only the lineages still in the sample in FY2024, and apply
-the conservative and broad bounds of Appendix B.2. Generator size is the
-largest part in every row. The gaps are smaller in FY2005-FY2014, when the
+the conservative and broad bounds of Appendix B.2. Generator size is the largest part in every row. The capacity-factor and utilization parts are not printed; in every row each is smaller in size than the generator-size part. The gaps are smaller in FY2005-FY2014, when the
 2010-or-later cohort has only 102 records.
 
 **Table A.2. Cohort gaps in log gross MWh/t under each check, with the generator-size part in parentheses**
