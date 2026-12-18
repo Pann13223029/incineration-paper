@@ -277,3 +277,20 @@ Not applied: cutting "not a measure of efficiency or of net export" from
 Section 3.5.1, because the caveat rule keeps it once in the Methodology; and
 adding the middle comparison to Panel B of Figure 2, which Table 6 and
 Panel C already show. Main text after the polish: 7,970 words.
+
+A fifth fresh reader then read the polished version (commit `cd41e5c`).
+Verdict: "mostly". All nine recall answers were graded correct, every
+arithmetic and numbering check passed, and the other sections agreed with
+Section 4.3. It withheld "yes" for one real defect outside the capacity-factor
+passage: Section 4.3 said "the older cohorts shrink over the period", but
+Appendix Table A.4 shows that only the pre-1990 cohort shrinks (66 records to
+22); the 1990s cohort is flat and the 2000s cohort grows. The sentence now
+names the pre-1990 cohort.
+
+Small wording changes made with it: the answer sentence leads with the
+verdict; "every older cohort"; the Figure 2 caption says "do not by themselves
+show better operation"; the Introduction says use differences are "smaller
+than the differences in generator size"; Appendix A.2 drops a leftover
+sentence, names the third model, and notes that main-text percentages come
+from unrounded coefficients. These changes have not been read by another
+fresh reader. Main text: 7,971 words.
