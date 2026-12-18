@@ -1501,9 +1501,9 @@ Table C.1 sets the closest studies beside this thesis (Section 2.5).
 
 | Study | Unit and period | Main outcome | How facilities are followed | What this thesis does differently |
 |:--|:--|:--|:--|:--|
-| Cui et al. (2026) | 975 Chinese facilities and 2,151 incinerators; 2023 operations and scenarios to 2035 | Efficiency hierarchy and optimization | Facility and line database; facility histories are not the aim | Locates the hierarchy in Japan without an optimization frontier |
+| Cui et al. (2026) | 975 Chinese facilities and 2,151 incinerators; 2023 operations and scenarios to 2035 | Efficiency hierarchy and optimization | Facility and line database; facility histories are not the aim | Locates the hierarchy in Japan without an optimization model |
 | Liu et al. (2025) | Chinese urban waste-energy-carbon systems | Effectiveness versus expansion | City systems, not linked facilities | Separates the spread of generators from the waste covered |
 | Han et al. (2025) | Chinese incineration configurations and recovery outcomes | Pollutant control and resource recovery | Comparison of configurations | Keeps electricity results apart from pollutant and life-cycle outcomes, which are not observed |
 | Sasao (2018) | Repeated observations of Japanese incinerators | Policy, technology, heat, and electricity | Repeated facilities; code breaks not addressed | Links lineages across the code breaks |
 | Shino (2019) | 22 Tokyo incinerators, FY2012-FY2017 | Gross thermal efficiency and its factors; generation per waste input | Operating facilities followed by year | Decomposes gross MWh/t for the national fleet, where thermal data are incomplete |
-| Chen et al. (2012); Yeh (2020) | Operating incineration facilities | Technical performance across activities; sources of revenue inefficiency | Persistent facility differences within performance samples | Uses observable components, because consistent frontier inputs are unavailable |
+| Chen et al. (2012); Yeh (2020) | Operating incineration facilities | Technical performance across activities; sources of revenue inefficiency | Persistent facility differences within performance samples | Uses observable components, because the inputs for benchmarking are unavailable |

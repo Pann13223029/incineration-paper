@@ -118,13 +118,15 @@ unless the contrast is the finding.
 | lineage | a facility's linked records over time; defined once as "stable administrative lineage" | facility history, site |
 | generator size | installed electrical capacity relative to processing capacity; defined once as "generator design intensity" | sizing, design intensity, installed sizing |
 | capacity factor | annual use of installed capacity; defined once as a proxy | annual use, capacity-factor proxy |
-| utilization | throughput relative to design capacity | waste loading (keep only in Table 4's column head) |
-| coverage | share by facilities, tonnes, or design capacity | participation, prevalence |
+| utilization | throughput relative to processing capacity | waste loading |
+| processing capacity | the waste a facility is designed to process, in t/day | design capacity, waste-processing design capacity |
+| gross MWh/t | electricity generated per tonne of waste | gross intensity, generation per tonne |
+| coverage | share by facilities, tonnes, or processing capacity | participation, prevalence |
 | start-year cohort | group by reported start year | vintage, reported facility start-year cohort (after first use) |
 
-**Numbers.** Shares to one decimal (41.1%). Point changes to two decimals in
-Section 4.1 and Table 3, where the decomposition is reported, and one decimal
-elsewhere (19.5 and 2.2 points). Each headline number appears in the Abstract,
+**Numbers.** Shares to one decimal (41.1%). Point changes to one decimal (19.5
+and 2.2 points), except the one sentence in Section 4.2 that reports the exact
+decomposition (19.50 = 2.19 + 9.02 + 8.29). Each headline number appears in the Abstract,
 once in Results, at most once in the Discussion, and once in the Conclusion.
 
 **Tense.** Present for what this thesis shows and what tables and figures
