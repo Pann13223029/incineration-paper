@@ -196,7 +196,7 @@ def build() -> None:
             "ps.fonttype": 42,
         }
     )
-    fig, axes = plt.subplots(3, 1, figsize=(4.5, 5.75), dpi=200)
+    fig, axes = plt.subplots(3, 1, figsize=(4.5, 5.95), dpi=200)
     contrast_panel(
         axes[0], contrasts, "Installed electrical capacity", INK, "o",
         "A. Installed electrical capacity", (-90, 10),
@@ -214,7 +214,7 @@ def build() -> None:
         handles,
         labels,
         loc="lower center",
-        bbox_to_anchor=(0.62, 0.035),
+        bbox_to_anchor=(0.655, 0.02),
         ncol=2,
         frameon=False,
         fontsize=6.5,
@@ -222,7 +222,7 @@ def build() -> None:
         columnspacing=0.8,
         borderaxespad=0,
     )
-    fig.subplots_adjust(left=0.34, right=0.97, top=0.93, bottom=0.14, hspace=0.72)
+    fig.subplots_adjust(left=0.34, right=0.97, top=0.94, bottom=0.165, hspace=0.72)
     fig.savefig(PNG_OUT, dpi=300, facecolor="white")
     fig.savefig(PDF_OUT, facecolor="white", bbox_inches=None)
     plt.close(fig)

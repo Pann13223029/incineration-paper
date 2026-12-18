@@ -1779,7 +1779,7 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             )
             and contains_context_number(
                 text,
-                r"(?:waste-processing )?design capacity",
+                r"(?:waste-processing )?(?:design|processing)\s+capacity",
                 fleet["installed_design_capacity_share_pct"],
                 (1,),
             ),
@@ -2073,7 +2073,7 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             key,
             contains_context_number(
                 text,
-                r"installed electrical capacity|installed[- ]kW",
+                r"installed\s+electrical\s+capacity|installed[- ]kW",
                 revision["installed_capacity_elasticity"],
                 (3,),
             )
