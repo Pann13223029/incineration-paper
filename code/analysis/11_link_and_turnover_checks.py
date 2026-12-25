@@ -22,9 +22,11 @@ reported start year is itself one of the linking fields, so part 2 supports the
 turnover reading but does not verify a physical opening or closure.
 
 4. Checks on the readings: other end years for the split, continuing facilities
-   that began to generate, small facilities above and below 70 t/day, and pairs
-   of appearing and disappearing lineages that look like missed links. The last
-   check changes no link; it only shows how the coverage split would move.
+   that gained or lost a generator, new facilities in their first operating
+   record, small facilities above and below 70 t/day, records with impossible
+   output, and pairs of appearing and disappearing lineages that look like
+   missed links. The last check changes no link; it only shows how the coverage
+   split would move.
 
 Outputs: output/national_link_split.csv, output/national_turnover_split.csv,
 output/national_split_windows.csv, output/link_and_turnover_counts.csv,
@@ -39,6 +41,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import linear_sum_assignment
 
 from panel_utils import (
     CAPACITY_FACTOR_CEIL,
@@ -60,6 +63,7 @@ REPORT_MD = OUT / "link_and_turnover_checks.md"
 
 FIRST_YEAR, LAST_YEAR = 2005, 2024
 MINIMUM_T_DAY = 100  # the minimum scale in the 1997 consolidation notice
+TARGET_T_DAY = 300  # the target scale in the same notice
 COHORT_EDGES = [-np.inf, 1989, 1999, 2009, np.inf]
 COHORTS = ["Before 1990", "1990-1999", "2000-2009", "2010 or later"]
 FACTORS = ["throughput_coverage", "generator_size", "capacity_factor", "utilization_inverse"]
@@ -98,6 +102,8 @@ def national_levels(frame: pd.DataFrame, rule: str, year: int | tuple[int, ...])
     levels = {
         "records": len(generating),
         "gross_generation_gwh": output / 1e3,
+        "mean_generator_kw": installed / len(generating),
+        "mean_facility_t_day": capacity / len(generating),
         "total_waste_million_t": total_waste / 1e6,
         "mwh_per_t_all_waste": output / total_waste,
         "throughput_coverage": waste / total_waste,
@@ -179,6 +185,14 @@ def turnover_split(frame: pd.DataFrame) -> pd.DataFrame:
         disappearing = old["other_weight"] * (old["stay"] - old["other"])
         if not np.isclose(continuing + appearing + disappearing, change, rtol=0, atol=1e-12):
             raise ValueError(f"The endpoint groups do not sum to the change in {quantity}")
+        # The same change under two other published reference points: the first
+        # year's ratio (Foster, Haltiwanger & Krizan) and the mean of both years
+        # (Griliches & Regev). Appearing minus disappearing records.
+        def share_against(reference: float) -> float:
+            return 100 * (
+                new["other_weight"] * (new["other"] - reference)
+                - old["other_weight"] * (old["other"] - reference)
+            ) / change
         rows.append(
             {
                 "quantity": quantity,
@@ -191,6 +205,8 @@ def turnover_split(frame: pd.DataFrame) -> pd.DataFrame:
                 "appearing_part": appearing,
                 "disappearing_part": disappearing,
                 "turnover_share_pct": 100 * (appearing + disappearing) / change,
+                "turnover_share_first_year_reference_pct": share_against(old["all"]),
+                "turnover_share_average_reference_pct": share_against((old["all"] + new["all"]) / 2),
             }
         )
     return pd.DataFrame(rows)
@@ -330,6 +346,40 @@ def facility_coverage_parts(first: pd.DataFrame, last: pd.DataFrame) -> dict[str
     }
 
 
+def first_operating_records(frame: pd.DataFrame) -> pd.DataFrame:
+    """First record with waste throughput of each asset episode at 100 t/day or more.
+
+    An asset episode is one lineage under one reported start year, so a facility
+    rebuilt inside a lineage counts again. Kept are episodes with a start year of
+    2005 or later whose first operating record lies within one year of it. The
+    start year is a calendar year, so a facility opened in January to March first
+    appears one fiscal year earlier. A later first record could miss a generator
+    added in between.
+    """
+    active = frame[frame["processes_waste"] & frame["capacity_t_day"].ge(MINIMUM_T_DAY) & frame["year_started"].ge(FIRST_YEAR)]
+    first = active.sort_values("fiscal_year").drop_duplicates("asset_episode_id")
+    return first[(first["fiscal_year"] - first["year_started"]).between(-1, 1)]
+
+
+def same_municipality_scenario(first: pd.DataFrame, last: pd.DataFrame) -> dict[str, str]:
+    """Pair each appearing lineage with a disappearing one in the same municipality.
+
+    An upper scenario, not a set of links: it treats every pair as one rebuilt
+    site. Pairs are one to one and minimize the total difference in capacity.
+    """
+    appearing, left = last.loc[last.index.difference(first.index)], first.loc[first.index.difference(last.index)]
+    names: dict[str, str] = {}
+    for code, new in appearing.groupby("muni_code"):
+        old = left[left["muni_code"].eq(code)]
+        if old.empty:
+            continue
+        gap = np.abs(np.subtract.outer(np.log(new["capacity_t_day"].clip(lower=1).fillna(1).to_numpy()),
+                                       np.log(old["capacity_t_day"].clip(lower=1).fillna(1).to_numpy())))
+        for i, j in zip(*linear_sum_assignment(gap)):
+            names[new.index[i]] = old.index[j]
+    return names
+
+
 def further_counts(frame: pd.DataFrame) -> pd.DataFrame:
     first, last = (frame[frame["fiscal_year"].eq(year)].set_index("stable_site_id") for year in (FIRST_YEAR, LAST_YEAR))
     both = first.index.intersection(last.index)
@@ -341,15 +391,36 @@ def further_counts(frame: pd.DataFrame) -> pd.DataFrame:
     middle, small = new[new["capacity_t_day"].between(70, MINIMUM_T_DAY, inclusive="left")], new[new["capacity_t_day"].lt(70)]
     old = active[active["capacity_t_day"].ge(MINIMUM_T_DAY) & active["year_started"].lt(2000) & ~active["generates"]]
     other = last.loc[last.index.difference(first.index)].loc[lambda x: x["year_started"].lt(FIRST_YEAR)]
+    gained, lost = ~before["has_generator"] & after["has_generator"], before["has_generator"] & ~after["has_generator"]
+    appearing_generators = last.loc[last.index.difference(first.index)].loc[lambda x: x["has_generator"]]
+    left_codes = set(first.loc[first.index.difference(last.index), "muni_code"])
+    opened = first_operating_records(frame)
+    large = active[active["capacity_t_day"].ge(TARGET_T_DAY) & active["year_started"].ge(1990)]
+    generators = last[last["has_generator"]]
+    # Output more than ten times what the installed generator could produce in a year.
+    impossible = frame[frame["has_generator"] & frame["output_mwh"].gt(10 * 8.76 * frame["installed_kw"])]
+    # The step from the bounds of Table 9 to every check of the RQ2 sample.
+    bounded = first[first["generates_within_bounds"]]
+    utilization = bounded["waste_t"] / (365 * bounded["capacity_t_day"])
+    late_start, over_used = bounded["year_started"].gt(FIRST_YEAR), utilization.gt(1.20)
     pairs = possible_missed_links(frame)
     placebo = max(len(possible_missed_links(frame, shift)) for shift in (-3, -2, 2, 3))
     names = dict(zip(pairs["stable_site_id"], pairs["stable_site_id_before"]))
     joined = last.reset_index()
     joined["stable_site_id"] = joined["stable_site_id"].replace(names)
     parts = facility_coverage_parts(first.reset_index(), joined)
+    rebuilt = same_municipality_scenario(first, last)
+    scenario = last.reset_index()
+    scenario["stable_site_id"] = scenario["stable_site_id"].replace(rebuilt)
+    scenario_parts = facility_coverage_parts(first.reset_index(), scenario)
+    ordered = frame.sort_values("fiscal_year").groupby("stable_site_id")["has_generator"]
+    without = ~ordered.first()
+    fy2008 = frame[frame["fiscal_year"].eq(2008)]
     rows = [
         ("continuing_100t_generate_later", int((idle & after["generates"]).sum()), int(idle.sum())),
         ("continuing_100t_generate_later_with_later_start_year", int((idle & after["generates"] & later).sum()), int((idle & after["generates"]).sum())),
+        ("continuing_100t_generate_later_without_later_start_year", int((idle & after["generates"] & ~later).sum()), int((idle & ~later).sum())),
+        ("lineages_first_without_generator_later_with", int((without & ordered.any()).sum()), int(without.sum())),
         ("started_2010_70_to_99t_generating", int(middle["generates"].sum()), len(middle)),
         ("started_2010_under_70t_generating", int(small["generates"].sum()), len(small)),
         ("old_100t_not_generating_under_200t", int(old["capacity_t_day"].lt(200).sum()), len(old)),
@@ -357,6 +428,22 @@ def further_counts(frame: pd.DataFrame) -> pd.DataFrame:
         ("possible_missed_links_municipality_code_changed", int(pairs["muni_code"].ne(pairs["muni_code_before"]).sum()), len(pairs)),
         ("possible_missed_links_placebo_maximum", placebo, len(pairs)),
         *((f"rejoined_{name}", value, np.nan) for name, value in parts.items()),
+        ("same_municipality_scenario_pairs", len(rebuilt), len(last.index.difference(first.index))),
+        ("same_municipality_scenario_both_points", scenario_parts["both_points"], np.nan),
+        ("continuing_gained_generator", int(gained.sum()), len(both)),
+        ("continuing_gained_generator_with_later_start_year", int((gained & later).sum()), int(gained.sum())),
+        ("continuing_lost_generator", int(lost.sum()), len(both)),
+        ("continuing_lost_generator_idle_in_last_year", int((lost & ~after["processes_waste"]).sum()), int(lost.sum())),
+        ("appearing_generators_municipality_code_disappeared", int(appearing_generators["muni_code"].isin(left_codes).sum()), len(appearing_generators)),
+        ("first_operating_record_with_generator", int(opened["has_generator"].sum()), len(opened)),
+        ("started_1990_300t_generating", int(large["generates"].sum()), len(large)),
+        ("generators_1950_to_1999_kw", int(generators["installed_kw"].between(1950, 2000, inclusive="left").sum()), len(generators)),
+        ("impossible_output_records", len(impossible), len(frame)),
+        *((f"impossible_output_records_fy{year}", int(count), len(impossible)) for year, count in impossible["fiscal_year"].value_counts().sort_index().items()),
+        ("fy2008_generation_gwh_all_entries", float(fy2008["output_mwh"].sum() / 1000), np.nan),
+        ("fy2008_generation_gwh_possible_entries", float(fy2008["output_mwh"].drop(impossible.index, errors="ignore").sum() / 1000), np.nan),
+        ("fy2005_bounded_records_start_after_year", int(late_start.sum()), len(bounded)),
+        ("fy2005_bounded_records_utilization_above_bound", int((over_used & ~late_start).sum()), len(bounded)),
     ]
     return pd.DataFrame(rows, columns=["measure", "value", "of"])
 

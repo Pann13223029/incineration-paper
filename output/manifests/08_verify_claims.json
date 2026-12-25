@@ -16,10 +16,10 @@
     "code/analysis/06a_data_quality_sensitivity.py": "dc15dc8ff043f9fee1d1ba0767de23d36e4d0e1610eb3a751e2dbb3aa19c2d3d",
     "code/analysis/06b_identifier_gap_audit.py": "ae0dd194a3d4315158ee475f36410def68673325cb3251b4651e985d37c2133e",
     "code/analysis/07_rebuild_analysis.py": "43d0d4b232b847d4188669c201604dbc505d18aebeb00787b04b8ebc1564a416",
-    "code/analysis/08_verify_claims.py": "bda561172c5b42a005866c7559cf1b09e42fe3768dbc78bfeb9fbd63ad19aedb",
+    "code/analysis/08_verify_claims.py": "c71e7804d23db63d05c94090e94183500c87545ed1bd3966caa80a9b5bfee504",
     "code/analysis/09_examiner_sensitivities.py": "10a3966c30020c0429894864003e29d4b09a9d5bb8fbb3e4244e68f24f70a40f",
-    "code/analysis/10_review_sensitivities.py": "a2cfc00d6b91aff82b4165e8aba7b5ea8bb21d628ee17d123594c15c262d1b67",
-    "code/analysis/11_link_and_turnover_checks.py": "3ceb8a01017267b2d958ae0e50c9096f82f05c4f56db8956ba0132f54c8bb1c8",
+    "code/analysis/10_review_sensitivities.py": "5a708b33218484218e6e95d2ae2ae53aff5af7c4b82e39f418e902f933fabf01",
+    "code/analysis/11_link_and_turnover_checks.py": "2d4c1c61edf29d0bc80a8c69629a9f4d8966db1729f4d66589b5e7eee267d2d6",
     "code/analysis/identity_utils.py": "f7853f17e05df2d88ac7ce49c63e4c88e69ebb7ee33f5ab235f42e61cf8733a5",
     "code/analysis/panel_utils.py": "33ed5175aac38448cb5892a59bd944f249a25fdf909f2e57e204c7b39d001944",
     "code/analysis/rare_event_utils.py": "45212374aa5c9567ff5156aea066b055bf5946fa3d90ddaab8366bc86617d0b0"
@@ -75,18 +75,18 @@
     "output/identifier_gap_bridges.csv": "116fcf99c88f690ae3ff88d02204e69d65fc6f874a1fc51c0a273cba4a87c45a",
     "output/identifier_overlap_by_year.csv": "e290548149783fde484a3639ce510d5f784a308d48a24b2d2fac4a37d72fe59d",
     "output/identity_low_margin_links.csv": "b43cf8948793ba607faf5f9a1e971d36177a11919032f6c2c077a6fa03fd213f",
-    "output/manifests/02_parse_facility_panel.json": "e90373a9afddde978dc480047ad4a402ce722e874fc77425dff28a52556a162f",
-    "output/manifests/02a_build_facility_identity.json": "2edfbd01fafb0cd7271135158e71545799f8c5f9f9847bd06f986c6521b439b0",
-    "output/manifests/02b_build_raw_data_manifest.json": "ff4a4b3b34ef1d3588e2d5ae9b804f20931998984a7406666641ea22473c0154",
-    "output/manifests/02c_build_linkage_validation_packet.json": "47e4901f6c61ab96aa339d68101edd4dfb154345c24a227d1237c07afb754b53",
-    "output/manifests/04_eda_facility.json": "ace6aff9e02348d2f02b1914a2f5b94b0c474f47f6c16deb0a1c2dd6cb99eeb9",
-    "output/manifests/05_fleet_decomposition.json": "b79b21e40da44cc7d0926c59830ba30c2e893081867a83f37a42fd5f051f1119",
-    "output/manifests/05_panel_regression.json": "30e5bfc63e8d6f2e448d0eebeb59ad7450600d006d33e3f384b5fa7f2845b42d",
-    "output/manifests/05a_power_adoption.json": "0ac4442d8228706125a5c8bc7f38143912da3c025431ffb6ae35b9cb9fa56cc4",
-    "output/manifests/05b_scientific_revision.json": "df6b6b16694c9e9538e70c26f024b336d10c17960ce2f1250ccd8a5522a71307",
-    "output/manifests/06_robustness.json": "39bd9433f759556adcad2d66f9766bcae63494681b9baa881dc6e644d9cd7c6d",
-    "output/manifests/06a_data_quality_sensitivity.json": "97c320451ab941b694b6ad9b420e69a0feba7e4e0a423baa3ca8dc0f4b434055",
-    "output/manifests/06b_identifier_gap_audit.json": "b79f842326b77476e8bc1b397348f9543b503941f296cd3820a5f1b0808e26e0",
+    "output/manifests/02_parse_facility_panel.json": "4c7a6df7ea3b2099540cf150a2a21a3d1bf5c557022d83db3d9014967a9ca341",
+    "output/manifests/02a_build_facility_identity.json": "60f47b39c4908c40629df281e19ca4e57241bb36513c083d4e56b802a8f762cc",
+    "output/manifests/02b_build_raw_data_manifest.json": "d8603a4408fbd34976a718736a894f0e0b1990238247de5b4a31bf0ec42d8e27",
+    "output/manifests/02c_build_linkage_validation_packet.json": "aa0297708b04278d7b13d9d18923bbd072fc4b2ebd71dba1311e84ff594ad6ff",
+    "output/manifests/04_eda_facility.json": "f18e8df87e27ce5d1912dcc307f9b8d4cdf9639d70704a75861709b13258a4c9",
+    "output/manifests/05_fleet_decomposition.json": "5b89c217f98286a36ae934b42e39749ac95672d483c2505f6d4e43c21df8a745",
+    "output/manifests/05_panel_regression.json": "46d54c0e02aaa3ce53917909fe089cfec06fa1d0768b5881b56a31c09b2cb5cf",
+    "output/manifests/05a_power_adoption.json": "f800adbbb5d372399c702b29f086ae7fbf6ca20693a00946dfada7fb46c5bc47",
+    "output/manifests/05b_scientific_revision.json": "8c7d2fd1f6d3fe1623b710003920be930d311e3a76906a544f9ca12885c6135f",
+    "output/manifests/06_robustness.json": "79438a870bd98d3c001ebc44a73bfdbcaa30616681820f6f1b574097faeddc7d",
+    "output/manifests/06a_data_quality_sensitivity.json": "7b340c403b89e1c6d1be147769cd8f53579ec4959a12e2178989407539123a8d",
+    "output/manifests/06b_identifier_gap_audit.json": "70b3bc2db57872f484d4f9d31b80d79c3a7fc93341e509f12d784932de70be08",
     "output/post_adoption_bridge.csv": "59b4862c0b9eea757413b7141d442b61c81c6795d2cc37a6058ffce6b4a8cc1b",
     "output/post_adoption_trajectories.csv": "3a1dc2c2c25fd30df6ecb111e3c3f2186299de800a55192b3576e89d37e6cedc",
     "output/raw_data_manifest.csv": "71d7b057c190eb5c92d64ffe93de36221e75cd80b0ede2fcea24ec0f8487acb4",
@@ -100,10 +100,10 @@
     "output/robustness_component_results.csv": "c67a57c13c7794045c43c99645d26171333819b91f2a03eef3bc71442a3832dc",
     "paper/manuscript/paper.md": "8064c4f52c79fd217dd09a55556f11b808797a362cb60850b27093e051de74cf",
     "paper/manuscript/paper.tex": "aee4335cbe671065de15762b44e8f2f569e945ee81dc773b3ef3109847bff232",
-    "paper/manuscript/professor/paper.md": "26c896c0f1832141b234b50b04b66f17c0cac581c72a3998e36f0076b73113d6",
-    "paper/manuscript/professor/paper.tex": "7fff594ba8674377527584fe8ac53b5d07010f8e18500cf9c2ba4653e3fc9e71",
+    "paper/manuscript/professor/paper.md": "d74ce35338c86fffd66e46cb36d4eb75178c8ddf1362f6182a6e71eb74022375",
+    "paper/manuscript/professor/paper.tex": "963a6b51c0682378e05064be08dcba5da6dd0c7783aa17b91cfa1ac96ea68363",
     "paper/notes/positioning/professor-comparator-method-lineage.md": "ece40025f07d87d4ca0f9d29a2e43f028a0ab19095a78e662edd048e6a96bb1d",
-    "paper/submission/graduation-research-ii/assignment-thesis.md": "ddb83ea2f4e69eb942ae23062d5cc9a5e6731ed2c23463574a9efd426c59f6e2",
+    "paper/submission/graduation-research-ii/assignment-thesis.md": "d74ce35338c86fffd66e46cb36d4eb75178c8ddf1362f6182a6e71eb74022375",
     "paper/supplement/supplement.md": "a5734a4774e0064a80d6b1c39472d073c112a5a4ce090e8f578b1d3c3e29a3bf"
   },
   "inputs": [
@@ -175,14 +175,14 @@
     ],
     "failed_checks": 0,
     "failure_ids": [],
-    "passed_checks": 188,
+    "passed_checks": 189,
     "source_manifest_python": [
       "3.12.14"
     ]
   },
   "output_sha256": {
     "output/claim_evidence_map.md": "5eedfe1bc7f5b7ef3ac3c9b4b9129efc0711f86589c61df9ca6200fe242ed9f9",
-    "output/claim_verification.md": "14e4306c395686feef8b59862a17abf84242607ff78556067517fd35f86cf3ab"
+    "output/claim_verification.md": "4fde98b8d0112f73bc6fe0869fe57e3eb11dda0c09fb8d51c65c8d17b9383ffe"
   },
   "outputs": [
     "output/claim_verification.md",
@@ -190,6 +190,6 @@
   ],
   "python": "3.12.14",
   "script": "code/analysis/08_verify_claims.py",
-  "script_sha256": "bda561172c5b42a005866c7559cf1b09e42fe3768dbc78bfeb9fbd63ad19aedb",
+  "script_sha256": "c71e7804d23db63d05c94090e94183500c87545ed1bd3966caa80a9b5bfee504",
   "stage": "08_verify_claims"
 }

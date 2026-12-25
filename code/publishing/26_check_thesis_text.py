@@ -115,6 +115,12 @@ def prose_md(section: str) -> list[str]:
 
 def prose_tex(section: str) -> list[str]:
     section = re.sub(r"(?m)(?<!\\)%.*$", "", section)
+    # A table note sits inside its table in LaTeX and below it in Markdown.
+    section = re.sub(
+        r"\\begin\{table\}.*?\\end\{table\}",
+        lambda m: "\n\n".join(re.findall(r"\\begin\{tabnote\}(.*?)\\end\{tabnote\}", m.group(0), re.S)),
+        section, flags=re.S,
+    )
     for env in ("figure", "table", "longtable", "equation", "align", "tabularx", "tabular", "center"):
         section = re.sub(rf"\\begin\{{{env}\*?\}}.*?\\end\{{{env}\*?\}}", "", section, flags=re.S)
     section = re.sub(r"\\begingroup.*?\\endgroup", "", section, flags=re.S)

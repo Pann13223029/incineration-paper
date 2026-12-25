@@ -32,6 +32,12 @@ simulations.
 | 13 | `06b_identifier_gap_audit.py` | Audit official-code gaps, code-regime resets, and restored lineage continuity. |
 | 14 | `08_verify_claims.py` | Verify registered paper-facing claims and stale-language guards. |
 
+`10_review_sensitivities.py` runs on its own, before `08_verify_claims.py`. It
+writes the thesis sensitivity tables, including the capacity-factor comparison
+without start-year records (`output/review_capacity_factor_comparison.csv`,
+`output/review_start_year_counts.csv`). `publishing/thesis_word_layout.py` sets
+the styles, tables, contents list, and page numbers of the Word thesis.
+
 The numbering is historical; the order in `07_rebuild_analysis.py` is authoritative.
 `03_grid_emission_factors.py` remains available only as a noncanonical contextual
 stage and is not evidence for the current paper.

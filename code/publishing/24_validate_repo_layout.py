@@ -249,7 +249,7 @@ def check_professor_thesis_format() -> tuple[list[str], dict[str, int]]:
 
     try:
         main = manuscript.split("\n# 1. Introduction", 1)[1].split(
-            "\n# Acknowledgements", 1
+            "\n# Acknowledgments", 1
         )[0]
     except IndexError:
         return [

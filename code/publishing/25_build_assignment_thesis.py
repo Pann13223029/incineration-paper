@@ -19,6 +19,8 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
+import thesis_word_layout
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = ROOT / "paper" / "manuscript" / "professor"
@@ -145,7 +147,6 @@ def validate_review_numbers(label: str, text: str) -> None:
         expected.append(f"{float(row['median_t_day']):g}")
         if row["group"] in ("Lineages in FY2005 only", "Lineages in FY2024 only"):
             expected.append(f"{float(row['share_100_t_day_or_more_pct']):.1f}%")
-            expected.append(f"{float(row['continuous_operation_pct']):.1f}%")
     missing = sorted({value for value in expected if value not in flat})
     if missing:
         raise SystemExit(f"{label}: review-check numbers do not match output/review_*.csv: {missing}")
@@ -184,7 +185,6 @@ def build_docx() -> None:
         raise SystemExit(f"Moodle template not found: {TEMPLATE_DOCX}")
     command = [
         pandoc_binary(),
-        str(OUT_MD),
         "--from=markdown+tex_math_dollars+tex_math_single_backslash+raw_tex",
         "--to=docx",
         "--standalone",
@@ -194,8 +194,10 @@ def build_docx() -> None:
         f"--resource-path={OUT_DIR}:{ROOT / 'paper' / 'figures'}",
         f"--output={OUT_DOCX}",
     ]
-    subprocess.run(command, cwd=OUT_DIR, check=True)
+    text = thesis_word_layout.en_dashes(OUT_MD.read_text(encoding="utf-8"))
+    subprocess.run(command, cwd=OUT_DIR, check=True, input=text.encode("utf-8"))
     strip_docx_comments(OUT_DOCX)
+    thesis_word_layout.finish(OUT_DOCX)
 
 
 def keep_xml_prefixes(payload: bytes) -> None:

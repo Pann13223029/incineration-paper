@@ -136,8 +136,8 @@
   <h2 class="in">Two questions, two findings</h2>
   <div class="body">
     <div class="grid in" style="grid-template-columns: 1fr 1fr;">
-      <div class="rule"><p class="muted small">Coverage</p><div class="big num accent"><span data-count="41">41</span>%</div><p style="margin-top:8px">of facilities burn <b data-count="80">80</b>% of the waste</p></div>
-      <div class="rule"><p class="muted small">Generator size</p><div class="big num"><span data-count="-79">-79</span>% kW</div><p style="margin-top:8px">pre-1990 facilities; their generators are not used less</p></div>
+      <div class="rule"><p class="muted small">Coverage</p><div class="big num accent"><span data-count="41">41</span>%</div><p style="margin-top:8px">of facilities have a generator, and those that generate burn <b data-count="80">80</b>% of the waste</p></div>
+      <div class="rule"><p class="muted small">Generator size</p><div class="big num"><span data-count="-79">-79</span>% kW</div><p style="margin-top:8px">pre-1990 facilities; their generators are used about as fully or somewhat less</p></div>
     </div>
     <p class="statement in">Together: electricity per tonne of all waste almost doubled since FY2005.</p>
   </div>
@@ -145,12 +145,12 @@
 
 <!-- 3 Puzzle -->
 <section class="slide">
-  <h2 class="in">41% of incinerators generate electricity. Is that low?</h2>
+  <h2 class="in">41% of incinerators have a generator. Is that low?</h2>
   <div class="body">
     <div class="grid in" style="grid-template-columns: repeat(3, 1fr); justify-items: center; text-align: center;">
       <div><div class="ring" style="--to:41.1;--c:var(--soft);--j:0"><span>41%</span></div><p style="margin-top:16px"><b>of facilities</b></p></div>
       <div><div class="ring" style="--to:80.1;--j:1"><span>80%</span></div><p style="margin-top:16px"><b>of waste</b></p></div>
-      <div><div class="ring" style="--to:70.5;--j:2"><span>70%</span></div><p style="margin-top:16px"><b>of capacity</b></p></div>
+      <div><div class="ring" style="--to:70.5;--j:2"><span>70.5%</span></div><p style="margin-top:16px"><b>of capacity</b></p></div>
     </div>
     <p class="statement in">It depends on the denominator. The big facilities are the ones that generate.</p>
   </div>
@@ -158,11 +158,11 @@
 
 <!-- 4 Why it matters -->
 <section class="slide">
-  <h2 class="in">Why this paper matters</h2>
+  <h2 class="in">Why this thesis matters</h2>
   <div class="body">
     <div class="grid in tall-rows" style="grid-template-columns: 240px 1fr; row-gap: 0;">
       <h3 class="rule" style="font-size:24px">The gap</h3>
-      <div class="rule"><p>Japan reports a facility count, and studies look at one group of facilities at a time.</p><p class="muted small" style="margin-top:6px">Nobody had linked 20 years of records across the ID breaks.</p></div>
+      <div class="rule"><p>Japan reports a facility count, and studies look at one group of facilities at a time.</p><p class="muted small" style="margin-top:6px">I found no study that links 20 years of records across the ID breaks.</p></div>
       <h3 class="hair" style="font-size:24px">What this adds</h3>
       <div class="hair"><p>One linked national panel, read two ways: coverage and generator size.</p><p class="muted small" style="margin-top:6px">It shows which number answers which question.</p></div>
       <h3 class="hair" style="font-size:24px">Who it helps</h3>
@@ -237,7 +237,7 @@
       <div class="hair"><b>Shino 2019</b><br><span class="muted small">Tokyo</span></div><div class="hair">Electricity per tonne</div><div class="hair arrow">→</div><div class="hair accent"><b>Splits it into three parts</b></div>
       <div class="hair"><b>Cui et al. 2026</b><br><span class="muted small">China</span></div><div class="hair">Efficiency hierarchy by size</div><div class="hair arrow">→</div><div class="hair accent"><b>Finds the hierarchy in coverage</b></div>
       <div class="hair"><b>Liu et al. 2025</b><br><span class="muted small">China</span></div><div class="hair">Expansion vs effectiveness</div><div class="hair arrow">→</div><div class="hair accent"><b>Separates the spread of generators from the waste covered</b></div>
-      <div class="hair"><b>Chen et al. 2012; Yeh 2020</b><br><span class="muted small">Taiwan</span></div><div class="hair">Cost-based frontier (DEA)</div><div class="hair arrow">→</div><div class="hair accent"><b>Observable parts, no cost data</b></div>
+      <div class="hair"><b>Chen et al. 2012; Yeh 2020</b><br><span class="muted small">Taiwan</span></div><div class="hair">Efficiency frontier (DEA)</div><div class="hair arrow">→</div><div class="hair accent"><b>Observable parts; benchmarking inputs not reported</b></div>
     </div>
   </div>
 </section>
@@ -307,13 +307,13 @@
   <div class="body">
     <p class="in" style="font-size:39px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap">MWh/t = 0.024 × <span class="accent">Generator size</span> × Capacity factor ÷ <span class="muted">Utilization</span></p>
     <div class="grid in" style="grid-template-columns: repeat(3, 1fr);">
-      <div class="rule" style="border-color:var(--accent)"><h3 class="accent">Generator size</h3><p class="muted small">kW per t/day, set when the facility is built</p></div>
+      <div class="rule" style="border-color:var(--accent)"><h3 class="accent">Generator size</h3><p class="muted small">kW per t/day, mostly settled when the facility is built</p></div>
       <div class="rule"><h3>Capacity factor</h3><p class="muted small">how fully the generator is used over the year</p></div>
       <div class="rule"><h3>Utilization</h3><p class="muted small">how fully the processing capacity is used</p></div>
     </div>
     <div class="grid in" style="grid-template-columns: auto auto 1fr; align-items: baseline; gap: 56px;">
-      <div><div class="huge num accent" data-count="0.48" data-decimals="2">0.48</div><p class="muted small">MWh/t, facilities from 2010</p></div>
-      <div><div class="huge num" style="color:var(--soft)" data-count="0.15" data-decimals="2">0.15</div><p class="muted small">MWh/t, facilities before 1990</p></div>
+      <div><div class="huge num accent" data-count="0.48" data-decimals="2">0.48</div><p class="muted small">median MWh/t, facilities from 2010</p></div>
+      <div><div class="huge num" style="color:var(--soft)" data-count="0.15" data-decimals="2">0.15</div><p class="muted small">median MWh/t, facilities before 1990</p></div>
       <p class="muted" style="align-self:center">Which part explains the gap?</p>
     </div>
   </div>
@@ -321,15 +321,15 @@
 
 <!-- 14 RQ2 result -->
 <section class="slide">
-  <h2 class="in">Older facilities have smaller generators; the two oldest use them no less</h2>
+  <h2 class="in">Older facilities have smaller generators, used about as fully or somewhat less</h2>
   <div class="body">
     <div class="in">
       <div style="display:grid;grid-template-columns:170px 1fr 230px 230px;font-size:18px;font-weight:600;padding-bottom:8px;align-items:end">
-        <div></div><div class="accent" style="text-align:right;padding-right:14px">Generator size</div><div class="muted" style="padding-left:28px">Capacity factor,<br>same adjustment</div><div class="muted" style="padding-left:28px">Capacity factor,<br>at equal utilization</div>
+        <div></div><div class="accent" style="text-align:right;padding-right:14px">Generator size</div><div class="muted" style="padding-left:28px">Capacity factor,<br>all records</div><div class="muted" style="padding-left:28px">Capacity factor,<br>without start-year records</div>
       </div>
-      <div class="div-row cf-row"><div style="font-size:21px">Before 1990</div><div class="div-left"><i style="width:79.1%;--j:0">-79.1%</i></div><div class="cf" style="color:var(--soft)">+1.6%</div><div class="cf">+35.3%</div></div>
-      <div class="div-row cf-row"><div style="font-size:21px">1990s</div><div class="div-left"><i style="width:58.6%;--j:1">-58.6%</i></div><div class="cf" style="color:var(--soft)">+2.1%</div><div class="cf">+22.0%</div></div>
-      <div class="div-row cf-row"><div style="font-size:21px">2000s</div><div class="div-left"><i style="width:23.5%;--j:2">-23.5%</i></div><div class="cf">-9.0%</div><div class="cf" style="color:var(--soft)">+1.5%</div></div>
+      <div class="div-row cf-row"><div style="font-size:21px">Before 1990</div><div class="div-left"><i style="width:79.1%;--j:0">-79.1%</i></div><div class="cf" style="color:var(--soft)">+1.6%</div><div class="cf" style="color:var(--soft)">-7.8%</div></div>
+      <div class="div-row cf-row"><div style="font-size:21px">1990s</div><div class="div-left"><i style="width:58.6%;--j:1">-58.6%</i></div><div class="cf" style="color:var(--soft)">+2.1%</div><div class="cf">-7.0%</div></div>
+      <div class="div-row cf-row"><div style="font-size:21px">2000s</div><div class="div-left"><i style="width:23.5%;--j:2">-23.5%</i></div><div class="cf">-9.0%</div><div class="cf">-16.1%</div></div>
       <p class="small muted" style="margin:10px 0 0 170px">Compared with facilities started in 2010 or later, at the same size, technology and year.<br>Grey: the 95% interval includes zero.</p>
     </div>
     <p class="statement in">Generator size is the largest part of every gap. Here, cohort also means facility age.</p>
@@ -343,17 +343,17 @@
     <div class="grid in" style="grid-template-columns: 1fr 1.25fr; align-items: center;">
       <div>
         <div style="display:flex;align-items:baseline;gap:24px"><div class="huge num" style="color:var(--soft)">0.17</div><div class="big muted">to</div><div class="huge num accent" data-count="0.34" data-decimals="2">0.34</div></div>
-        <p class="muted small">MWh per tonne of all recorded waste, FY2005 to FY2024</p>
+        <p class="muted small">MWh per tonne of all recorded waste, FY2005 to FY2024. The Ministry publishes this measure; the split is new.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <p class="muted small">Share of the rise</p>
         <div class="hrow" style="grid-template-columns:200px 1fr 60px"><div>Wider coverage</div><div class="hbar" style="width:86%;--j:0"></div><div class="num accent">43%</div></div>
-        <div class="hrow" style="grid-template-columns:200px 1fr 60px"><div>Bigger generators</div><div class="hbar" style="width:83%;--j:1"></div><div class="num accent">41%</div></div>
+        <div class="hrow" style="grid-template-columns:200px 1fr 60px"><div style="line-height:1.2">Larger generators for their size</div><div class="hbar" style="width:83%;--j:1"></div><div class="num accent">41%</div></div>
         <div class="hrow" style="grid-template-columns:200px 1fr 60px"><div>Lower utilization</div><div class="hbar" style="width:43%;background:var(--soft);--j:2"></div><div class="num">22%</div></div>
         <div class="hrow" style="grid-template-columns:200px 1fr 60px"><div>Capacity factor</div><div class="muted small">slightly lower</div><div class="num">-6%</div></div>
       </div>
     </div>
-    <p class="statement in">Both answers meet here: a larger share of the waste reaches generators, and the generators are bigger. Fuller use contributed little.</p>
+    <p class="statement in">Both answers meet here: a larger share of the waste reaches generators, and the generators are larger for the size of the facility. Fuller use did not add to the rise.</p>
   </div>
 </section>
 
@@ -404,8 +404,8 @@
     <div class="in tall-rows" style="display:grid;grid-template-columns:380px 1fr;font-size:26px;--row:34px">
       <div class="rule"><p style="font-size:30px;font-weight:600">Few facilities, most trash</p></div>
       <div class="rule"><p>4 in 10 facilities have generators, but they burn 8 in 10 tonnes.</p></div>
-      <div class="hair" style="padding-top:22px"><p style="font-size:30px;font-weight:600">Old is not lazy</p></div>
-      <div class="hair" style="padding-top:22px"><p>The oldest facilities have smaller generators, and those generators are not used less.</p></div>
+      <div class="hair" style="padding-top:22px"><p style="font-size:30px;font-weight:600">Old means small, not idle</p></div>
+      <div class="hair" style="padding-top:22px"><p>The oldest facilities have much smaller generators, used about as fully as new ones or somewhat less.</p></div>
       <div class="hair" style="padding-top:22px"><p style="font-size:30px;font-weight:600">Twice the electricity</p></div>
       <div class="hair" style="padding-top:22px"><p>Each tonne of trash now gives almost twice the electricity it gave in 2005.</p></div>
     </div>
@@ -420,7 +420,7 @@
     <div class="grid in" style="grid-template-columns: repeat(3, 1fr);">
       <div class="rule"><h3>Count waste</h3><p class="muted small">not just facilities</p></div>
       <div class="rule"><h3>Follow the same facilities</h3><p class="muted small">not just the yearly totals</p></div>
-      <div class="rule"><h3>Size is built in</h3><p class="muted small">generator size is set at construction</p></div>
+      <div class="rule"><h3>Size is built in</h3><p class="muted small">generator size appears to be settled mainly at construction</p></div>
     </div>
   </div>
 </section>
@@ -435,8 +435,8 @@
         <div class="check"><b>✓</b>Analysis for both questions</div>
         <div class="check"><b>✓</b>Entry question cut, on your advice</div>
         <div class="check"><b>✓</b>APU template, criteria and AI declaration</div>
-        <div class="check"><b>✓</b>Main text about 8,700 words</div>
-        <div class="check"><b>✓</b>All 42 references verified</div>
+        <div class="check"><b>✓</b>Main text about 9,200 words</div>
+        <div class="check"><b>✓</b>All 45 references verified</div>
         <div class="check"><b>✓</b>Mock examination, reader tests and accuracy audit; fixes applied</div>
         <div class="check"><b>✓</b>Section 5.2 added; whole thesis revised for plain language</div>
         <div class="check open"><b>…</b>Second-reviewer link check</div>
@@ -453,7 +453,7 @@
     <div class="grid in" style="grid-template-columns: repeat(3, 1fr); row-gap: 34px;">
       <div class="rule"><div class="big num accent">1</div><p style="margin-top:8px">Is the AI declaration's wording and placement acceptable?</p></div>
       <div class="rule"><div class="big num accent">2</div><p style="margin-top:8px">Is 5.2 right to use the consolidation notices as context?</p></div>
-      <div class="rule"><div class="big num accent">3</div><p style="margin-top:8px">Is a second-reviewer check of 51 links enough?</p></div>
+      <div class="rule"><div class="big num accent">3</div><p style="margin-top:8px">Is a second-reviewer check of these 51 links enough?</p></div>
       <div class="hair"><div class="big num accent">4</div><p style="margin-top:8px">Is one scope line on entry enough?</p></div>
       <div class="hair"><div class="big num accent">5</div><p style="margin-top:8px">Is the new title acceptable, and does changing it need approval?</p></div>
     </div>
@@ -482,11 +482,11 @@
   <div class="body">
     <div class="in tall-rows" style="display:grid;grid-template-columns:440px 1fr;column-gap:40px;font-size:23px">
       <div class="rule"><b>Could record linking be wrong?</b></div>
-      <div class="rule muted">Possible. 16 links are uncertain, and the generator results hold without them. A second reviewer will check the 51 riskiest links.</div>
+      <div class="rule muted">Possible. 16 links are uncertain, and the generator results hold without them. A second reviewer will check 51 links: all 16 uncertain ones and 35 around first generation.</div>
       <div class="hair"><b>Isn't the RQ2 split circular?</b></div>
       <div class="hair muted">It is an exact identity, like index decomposition in energy studies. The evidence is the separate kW and capacity-factor models.</div>
-      <div class="hair"><b>Why is capacity factor higher for old facilities?</b></div>
-      <div class="hair muted">Only at equal utilization, and partly mechanically: for the same output, a smaller generator has a higher capacity factor. After the same adjustment as generator size, the two oldest groups match the newest.</div>
+      <div class="hair"><b>Why show capacity factor two ways?</b></div>
+      <div class="hair muted">A facility's first year is often only part of a year, and 148 of the 181 start-year records are in the newest group. They pull that group down, so the second column leaves them out.</div>
     </div>
   </div>
 </section>
@@ -521,8 +521,8 @@
   <h2 class="in">Figure 2. Old vs new facilities</h2>
   <div class="body">
     <div class="res in" style="grid-template-columns: 470px 1fr; gap: 56px;">
-      <img style="max-height:500px" src="../../figures/thesis_cohort_components.png" alt="Cohort differences in installed capacity, capacity factor, and component accounting">
-      <div class="note"><h3>What it shows</h3><p>How facilities started in each decade differ from facilities started in 2010 or later, at the same size, technology and year.</p><h3>How to read it</h3><p>Panel A: older facilities have much smaller generators. Panel B: at equal utilization, their capacity factor is not lower. Panel C: generator size (circles) is the largest part of the total gap (dashes).</p></div>
+      <img style="max-height:500px" src="../../figures/thesis_cohort_components.png" alt="Cohort differences in installed capacity, in capacity factor with and without start-year records, and in the parts of the MWh/t gap">
+      <div class="note"><h3>What it shows</h3><p>How facilities started in each decade differ from facilities started in 2010 or later, at the same size, technology and year.</p><h3>How to read it</h3><p>Panel A: older facilities have much smaller generators. Panel B: their capacity factor is about the same or somewhat lower, on all records (open) and without start-year records (filled). Panel C: generator size (circles) is the largest part of the total gap (vertical marks).</p></div>
     </div>
   </div>
 </section>

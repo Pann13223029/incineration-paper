@@ -11,6 +11,8 @@ Each ratio is taken over quantities summed across the generating records of the 
 |:----------------------------------------------|:----------------------|----------:|-----------:|--------:|--------------------------:|
 | Records within bounds                         | records               |  267.0000 |   404.0000 |  1.5131 |                  nan      |
 | Records within bounds                         | gross_generation_gwh  | 6806.2470 | 10439.0424 |  1.5337 |                  nan      |
+| Records within bounds                         | mean_generator_kw     | 5234.5543 |  5532.8812 |  1.0570 |                  nan      |
+| Records within bounds                         | mean_facility_t_day   |  376.6625 |   300.4225 |  0.7976 |                  nan      |
 | Records within bounds                         | total_waste_million_t |   39.7916 |    30.8407 |  0.7751 |                  nan      |
 | Records within bounds                         | mwh_per_t_all_waste   |    0.1710 |     0.3385 |  1.9789 |                  100.0000 |
 | Records within bounds                         | throughput_coverage   |    0.5935 |     0.7967 |  1.3423 |                   43.1358 |
@@ -21,6 +23,8 @@ Each ratio is taken over quantities summed across the generating records of the 
 | Records within bounds                         | utilization_inverse   |    1.5543 |     1.8029 |  1.1600 |                   21.7442 |
 | All records with output                       | records               |  274.0000 |   410.0000 |  1.4964 |                  nan      |
 | All records with output                       | gross_generation_gwh  | 7090.4710 | 10457.4904 |  1.4749 |                  nan      |
+| All records with output                       | mean_generator_kw     | 5303.3431 |  5454.8390 |  1.0286 |                  nan      |
+| All records with output                       | mean_facility_t_day   |  374.5325 |   297.7920 |  0.7951 |                  nan      |
 | All records with output                       | total_waste_million_t |   39.7916 |    30.8407 |  0.7751 |                  nan      |
 | All records with output                       | mwh_per_t_all_waste   |    0.1782 |     0.3391 |  1.9029 |                  100.0000 |
 | All records with output                       | throughput_coverage   |    0.6048 |     0.8010 |  1.3245 |                   43.6787 |
@@ -31,6 +35,8 @@ Each ratio is taken over quantities summed across the generating records of the 
 | All records with output                       | utilization_inverse   |    1.5565 |     1.8040 |  1.1590 |                   22.9322 |
 | Lineages in both years, records within bounds | records               |  206.0000 |   229.0000 |  1.1117 |                  nan      |
 | Lineages in both years, records within bounds | gross_generation_gwh  | 5424.6350 |  5669.9991 |  1.0452 |                  nan      |
+| Lineages in both years, records within bounds | mean_generator_kw     | 5512.4951 |  5691.2489 |  1.0324 |                  nan      |
+| Lineages in both years, records within bounds | mean_facility_t_day   |  366.8495 |   347.8122 |  0.9481 |                  nan      |
 | Lineages in both years, records within bounds | total_waste_million_t |   26.8931 |    20.4621 |  0.7609 |                  nan      |
 | Lineages in both years, records within bounds | mwh_per_t_all_waste   |    0.2017 |     0.2771 |  1.3737 |                  100.0000 |
 | Lineages in both years, records within bounds | throughput_coverage   |    0.6678 |     0.7355 |  1.1015 |                   30.4408 |
@@ -42,11 +48,11 @@ Each ratio is taken over quantities summed across the generating records of the 
 
 Changes split by endpoint group (Melitz-Polanec), for generating records within bounds:
 
-| quantity            |   change |   both_years_fy2005 |   both_years_fy2024 |   fy2005_only |   fy2024_only |   both_years_part |   appearing_part |   disappearing_part |   turnover_share_pct |
-|:--------------------|---------:|--------------------:|--------------------:|--------------:|--------------:|------------------:|-----------------:|--------------------:|---------------------:|
-| mwh_per_t_all_waste |   0.1674 |              0.2017 |              0.2771 |        0.1071 |        0.4595 |            0.0754 |           0.0614 |              0.0307 |              54.9757 |
-| throughput_coverage |   0.2032 |              0.6678 |              0.7355 |        0.4388 |        0.9174 |            0.0678 |           0.0612 |              0.0742 |              66.6478 |
-| generator_size      |   4.5198 |             15.0266 |             16.3630 |       10.4830 |       22.3382 |            1.3364 |           2.0540 |              1.1294 |              70.4321 |
+| quantity            |   change |   both_years_fy2005 |   both_years_fy2024 |   fy2005_only |   fy2024_only |   both_years_part |   appearing_part |   disappearing_part |   turnover_share_pct |   turnover_share_first_year_reference_pct |   turnover_share_average_reference_pct |
+|:--------------------|---------:|--------------------:|--------------------:|--------------:|--------------:|------------------:|-----------------:|--------------------:|---------------------:|------------------------------------------:|---------------------------------------:|
+| mwh_per_t_all_waste |   0.1674 |              0.2017 |              0.2771 |        0.1071 |        0.4595 |            0.0754 |           0.0614 |              0.0307 |              54.9757 |                                   70.3540 |                                69.7354 |
+| throughput_coverage |   0.2032 |              0.6678 |              0.7355 |        0.4388 |        0.9174 |            0.0678 |           0.0612 |              0.0742 |              66.6478 |                                   78.3236 |                                77.7050 |
+| generator_size      |   4.5198 |             15.0266 |             16.3630 |       10.4830 |       22.3382 |            1.3364 |           2.0540 |              1.1294 |              70.4321 |                                   82.9748 |                                78.2153 |
 
 ## 2. Start-year evidence on appearing and disappearing records
 
@@ -103,19 +109,38 @@ Supporting counts. Possible missed links agree on prefecture, start year and fur
 processing capacity within 2%, and are one to four years apart. They have not been reviewed and are
 not used in any other result.
 
-| measure                                              |   value |     of |
-|:-----------------------------------------------------|--------:|-------:|
-| continuing_100t_generate_later                       |   22.00 | 152.00 |
-| continuing_100t_generate_later_with_later_start_year |    9.00 |  22.00 |
-| started_2010_70_to_99t_generating                    |   24.00 |  27.00 |
-| started_2010_under_70t_generating                    |    2.00 |  64.00 |
-| old_100t_not_generating_under_200t                   |  111.00 | 145.00 |
-| possible_missed_links_of_earlier_start_years         |   33.00 |  48.00 |
-| possible_missed_links_municipality_code_changed      |   25.00 |  33.00 |
-| possible_missed_links_placebo_maximum                |    2.00 |  33.00 |
-| rejoined_both                                        |  765.00 | nan    |
-| rejoined_appearing                                   |  249.00 | nan    |
-| rejoined_disappearing                                |  553.00 | nan    |
-| rejoined_both_points                                 |    2.35 | nan    |
-| rejoined_appearing_points                            |    9.23 | nan    |
-| rejoined_disappearing_points                         |    7.92 | nan    |
+| measure                                                 |    value |       of |
+|:--------------------------------------------------------|---------:|---------:|
+| continuing_100t_generate_later                          |    22.00 |   152.00 |
+| continuing_100t_generate_later_with_later_start_year    |     9.00 |    22.00 |
+| continuing_100t_generate_later_without_later_start_year |    13.00 |   140.00 |
+| lineages_first_without_generator_later_with             |    55.00 |  1223.00 |
+| started_2010_70_to_99t_generating                       |    24.00 |    27.00 |
+| started_2010_under_70t_generating                       |     2.00 |    64.00 |
+| old_100t_not_generating_under_200t                      |   111.00 |   145.00 |
+| possible_missed_links_of_earlier_start_years            |    33.00 |    48.00 |
+| possible_missed_links_municipality_code_changed         |    25.00 |    33.00 |
+| possible_missed_links_placebo_maximum                   |     2.00 |    33.00 |
+| rejoined_both                                           |   765.00 |   nan    |
+| rejoined_appearing                                      |   249.00 |   nan    |
+| rejoined_disappearing                                   |   553.00 |   nan    |
+| rejoined_both_points                                    |     2.35 |   nan    |
+| rejoined_appearing_points                               |     9.23 |   nan    |
+| rejoined_disappearing_points                            |     7.92 |   nan    |
+| same_municipality_scenario_pairs                        |   138.00 |   282.00 |
+| same_municipality_scenario_both_points                  |     9.89 |   nan    |
+| continuing_gained_generator                             |    29.00 |   732.00 |
+| continuing_gained_generator_with_later_start_year       |    11.00 |    29.00 |
+| continuing_lost_generator                               |    13.00 |   732.00 |
+| continuing_lost_generator_idle_in_last_year             |    11.00 |    13.00 |
+| appearing_generators_municipality_code_disappeared      |    98.00 |   182.00 |
+| first_operating_record_with_generator                   |   171.00 |   175.00 |
+| started_1990_300t_generating                            |   152.00 |   152.00 |
+| generators_1950_to_1999_kw                              |    28.00 |   417.00 |
+| impossible_output_records                               |    11.00 | 23593.00 |
+| impossible_output_records_fy2008                        |     2.00 |    11.00 |
+| impossible_output_records_fy2019                        |     9.00 |    11.00 |
+| fy2008_generation_gwh_all_entries                       | 53224.85 |   nan    |
+| fy2008_generation_gwh_possible_entries                  |  6924.16 |   nan    |
+| fy2005_bounded_records_start_after_year                 |     3.00 |   267.00 |
+| fy2005_bounded_records_utilization_above_bound          |     4.00 |   267.00 |

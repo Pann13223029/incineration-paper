@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three checks raised in the December 2026 full read of the thesis.
+"""Checks raised in the December 2026 full reads of the thesis.
 
 1. Cohort gaps under each robustness check. Appendix B.3 says the component
    conclusions are stable but shows one example coefficient. This table gives
@@ -11,14 +11,19 @@
    the reported lower heating value (divided by 3.6), so the cohort gap in log
    gross MWh/t splits exactly into a conversion-ratio part and a heating-value
    part on the records that report a plausible heating value.
+4. Start-year records. An annual ratio assumes a full year of operation, but a
+   facility's first year is often partial. The capacity-factor differences are
+   compared with and without records from the reported start year, with the
+   counts that show why this matters most for the newest cohort.
 
 No canonical stage or sample definition is changed. The script reuses the
 shared control design (05_panel_regression.common_design) and the bound sets
 and estimator of 06_robustness.
 
 Outputs: output/review_cohort_gap_robustness.csv,
-output/review_endpoint_group_sizes.csv, output/review_thermal_check.csv and
-output/review_sensitivities.md.
+output/review_endpoint_group_sizes.csv, output/review_thermal_check.csv,
+output/review_capacity_factor_comparison.csv, output/review_start_year_counts.csv
+and output/review_sensitivities.md.
 """
 
 from __future__ import annotations
@@ -42,6 +47,8 @@ OUT = Path(OUTPUT_DIR)
 ROBUSTNESS_CSV = OUT / "review_cohort_gap_robustness.csv"
 SIZES_CSV = OUT / "review_endpoint_group_sizes.csv"
 THERMAL_CSV = OUT / "review_thermal_check.csv"
+CAPACITY_FACTOR_CSV = OUT / "review_capacity_factor_comparison.csv"
+START_YEAR_CSV = OUT / "review_start_year_counts.csv"
 REPORT_MD = OUT / "review_sensitivities.md"
 
 COHORTS = ["Before 1990", "1990-1999", "2000-2009"]
@@ -75,6 +82,18 @@ def cohort_gaps(outcome: pd.Series, frame: pd.DataFrame, weights=None) -> dict[s
     }
 
 
+def without_start_year(main: pd.DataFrame) -> pd.DataFrame:
+    """Drop the records from a facility's own reported start year."""
+    return main[main["fiscal_year"].ne(main["year_started"])].copy()
+
+
+def is_last_operating_year(main: pd.DataFrame, panel: pd.DataFrame) -> pd.Series:
+    """Mark the last fiscal year with waste throughput of lineages that stopped before FY2024."""
+    operated = panel[pd.to_numeric(panel["throughput_t_year"], errors="coerce").gt(0)]
+    last = operated.groupby("stable_site_id")["fiscal_year"].max()
+    return main["fiscal_year"].eq(main["analysis_facility_id"].map(last)) & main["fiscal_year"].lt(2024)
+
+
 # ---------------------------------------------------------------- 1. robustness
 def robustness_table(panel: pd.DataFrame) -> pd.DataFrame:
     main = build_regression_frame(panel)
@@ -98,6 +117,7 @@ def robustness_table(panel: pd.DataFrame) -> pd.DataFrame:
          main[~main["analysis_facility_id"].isin(switching)].copy(), False),
         ("Only lineages still in the sample in FY2024",
          main[main["analysis_facility_id"].isin(in_2024)].copy(), False),
+        ("Without start-year records", without_start_year(main), False),
         ("Conservative engineering bounds", bounded("Conservative engineering bounds"), False),
         ("Broad engineering bounds", bounded("Broad engineering bounds"), False),
     ]
@@ -259,14 +279,73 @@ def thermal_check(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict
     return pd.DataFrame(rows), medians, facts
 
 
+# ------------------------------------------------------- 4. start-year records
+def capacity_factor_comparison(panel: pd.DataFrame) -> pd.DataFrame:
+    """Capacity-factor differences at the same size, technology and year."""
+    main = build_regression_frame(panel)
+    rows = []
+    settled = without_start_year(main)
+    samples = (
+        ("All records", main),
+        ("Without start-year records", settled),
+        ("Without start-year and last-year records", settled[~is_last_operating_year(settled, panel)].copy()),
+    )
+    for label, frame in samples:
+        for cohort, (estimate, se) in cohort_gaps(frame["log_electrical_capacity_factor"], frame).items():
+            rows.append({
+                "sample": label,
+                "records": int(len(frame)),
+                "lineages": int(frame["analysis_facility_id"].nunique()),
+                "cohort": cohort,
+                "estimate": estimate,
+                "standard_error": se,
+                "ci_low": estimate - 1.96 * se,
+                "ci_high": estimate + 1.96 * se,
+            })
+    return pd.DataFrame(rows)
+
+
+def start_year_counts(panel: pd.DataFrame) -> pd.DataFrame:
+    main = build_regression_frame(panel)
+    years_since_start = main["fiscal_year"] - main["year_started"]
+    newest = main["reported_start_year_cohort"].astype(str).eq("2010 or later")
+    first = years_since_start.eq(0)
+    factor = main["electrical_capacity_factor"]
+    # Generator size inside the lineages seen in both endpoint years, where the
+    # start year moved by less than five years (a later one suggests rebuilding).
+    ends = {year: main[main["fiscal_year"].eq(year)].set_index("analysis_facility_id") for year in (2005, 2024)}
+    both = ends[2005].index.intersection(ends[2024].index)
+    old, new = ends[2005].loc[both], ends[2024].loc[both]
+    same = (new["year_started"] - old["year_started"]).abs().lt(5)
+    size = "generator_design_intensity_kw_per_t_day"
+    change = new.loc[same, size] / old.loc[same, size] - 1
+    rows = [
+        ("start_year_records", int(first.sum()), len(main)),
+        ("start_year_records_newest_cohort", int((first & newest).sum()), int(first.sum())),
+        ("last_operating_year_records", int(is_last_operating_year(main, panel).sum()), len(main)),
+        ("newest_start_year_records_fy2005_to_fy2014", int((newest & first & main["fiscal_year"].le(2014)).sum()),
+         int((newest & main["fiscal_year"].le(2014)).sum())),
+        ("newest_median_capacity_factor_start_year", float(factor[newest & first].median()), int((newest & first).sum())),
+        ("newest_median_capacity_factor_year_after", float(factor[newest & years_since_start.eq(1)].median()),
+         int((newest & years_since_start.eq(1)).sum())),
+        ("same_start_median_generator_size_change_pct", 100 * float(change.median()), int(same.sum())),
+        ("same_start_generator_size_changed_over_5pct", int(change.abs().gt(0.05).sum()), int(same.sum())),
+        ("same_start_generator_size_up_over_5pct", int(change.gt(0.05).sum()), int(same.sum())),
+    ]
+    return pd.DataFrame(rows, columns=["measure", "value", "of"])
+
+
 def main() -> int:
     panel = load_panel()
     robustness = robustness_table(panel)
     sizes = endpoint_sizes(panel)
     thermal, medians, facts = thermal_check(panel)
+    comparison, start_counts = capacity_factor_comparison(panel), start_year_counts(panel)
     robustness.to_csv(ROBUSTNESS_CSV, index=False, float_format="%.6g")
     sizes.to_csv(SIZES_CSV, index=False, float_format="%.6g")
     thermal.to_csv(THERMAL_CSV, index=False, float_format="%.6g")
+    comparison.to_csv(CAPACITY_FACTOR_CSV, index=False, float_format="%.6g")
+    start_counts.to_csv(START_YEAR_CSV, index=False, float_format="%.6g")
 
     lines = [
         "# Review Sensitivity Checks (December 2026)",
@@ -378,9 +457,24 @@ def main() -> int:
         "The two parts sum exactly to the gap. The heating value is the municipality's reported",
         "figure; FY2005-FY2006 values are converted from kcal/kg by a median rule in the parser,",
         "so the second sample drops those years.",
+        "",
+        "## 4. Capacity factor with and without start-year and last-year records",
+        "",
+        "An annual ratio assumes a full year of operation. Each cell is the difference from the",
+        "2010-or-later cohort at the same processing capacity, furnace count, technology and year,",
+        "with its 95% confidence interval.",
+        "",
+        "| Sample | Records | Lineages | Before 1990 | 1990-1999 | 2000-2009 |",
+        "|:--|--:|--:|:--|:--|:--|",
     ]
+    percent = lambda value: 100 * np.expm1(value)  # noqa: E731
+    for sample, block in comparison.groupby("sample", sort=False):
+        cells = [f"{percent(row.estimate):+.1f}% ({percent(row.ci_low):+.1f} to {percent(row.ci_high):+.1f})" for row in block.itertuples()]
+        lines.append(f"| {sample} | {block['records'].iloc[0]:,} | {block['lineages'].iloc[0]:,} | " + " | ".join(cells) + " |")
+    lines += ["", start_counts.to_markdown(index=False, floatfmt=".3f")]
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {ROBUSTNESS_CSV.name}, {SIZES_CSV.name}, {THERMAL_CSV.name}, {REPORT_MD.name}")
+    print(f"Wrote {ROBUSTNESS_CSV.name}, {SIZES_CSV.name}, {THERMAL_CSV.name}, "
+          f"{CAPACITY_FACTOR_CSV.name}, {START_YEAR_CSV.name}, {REPORT_MD.name}")
     return 0
 
 

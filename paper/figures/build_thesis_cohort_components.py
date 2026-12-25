@@ -18,6 +18,7 @@ FIGURE_DIR = Path(__file__).resolve().parent
 CONTRAST_PATH = ROOT / "output" / "figure3_adjusted_components.csv"
 DECOMPOSITION_PATH = ROOT / "output" / "common_control_component_decomposition.csv"
 INTERVALS_PATH = ROOT / "output" / "component_intervals.csv"
+FACTOR_PATH = ROOT / "output" / "review_capacity_factor_comparison.csv"
 PNG_OUT = FIGURE_DIR / "thesis_cohort_components.png"
 PDF_OUT = FIGURE_DIR / "thesis_cohort_components.pdf"
 
@@ -32,8 +33,8 @@ COHORT_LABELS = ("Before 1990", "1990-1999", "2000-2009", "2010 or later\n(refer
 DECOMPOSITION_ORDER = ("Before 1990", "1990-1999", "2000-2009")
 
 
-def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    if not all(path.exists() for path in (CONTRAST_PATH, DECOMPOSITION_PATH, INTERVALS_PATH)):
+def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    if not all(path.exists() for path in (CONTRAST_PATH, DECOMPOSITION_PATH, INTERVALS_PATH, FACTOR_PATH)):
         raise SystemExit("Run the component and examiner analyses before the thesis cohort figure.")
     contrasts = pd.read_csv(CONTRAST_PATH)
     decomposition = pd.read_csv(DECOMPOSITION_PATH)
@@ -67,7 +68,16 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     )
     if len(merged) != 12 or (merged["estimate"] - merged["reported"]).abs().max() > 1e-5:
         raise ValueError("Component intervals do not match the common-control decomposition.")
-    return contrasts, decomposition, intervals
+    factor = pd.read_csv(FACTOR_PATH)
+    factor = factor[factor["sample"].isin(["All records", "Without start-year records"])]
+    if sorted(factor.groupby("sample").size()) != [3, 3]:
+        raise ValueError("Expected three cohort rows for each capacity-factor sample.")
+    # The all-records rows must be the capacity-factor part of the decomposition.
+    same = factor[factor["sample"].eq("All records")].set_index("cohort")["estimate"]
+    part = decomposition.set_index("cohort")["log_capacity_factor_component"]
+    if (same - part).abs().max() > 1e-5:
+        raise ValueError("Capacity-factor comparison does not match the decomposition.")
+    return contrasts, decomposition, intervals, factor
 
 
 def style_contrast_axis(ax: plt.Axes) -> None:
@@ -76,8 +86,8 @@ def style_contrast_axis(ax: plt.Axes) -> None:
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_color(INK)
     ax.spines["bottom"].set_linewidth(0.7)
-    ax.tick_params(axis="x", colors=INK, labelsize=7.1, length=3)
-    ax.tick_params(axis="y", colors=INK, labelsize=7.4, length=0, pad=5)
+    ax.tick_params(axis="x", colors=INK, labelsize=8.0, length=3)
+    ax.tick_params(axis="y", colors=INK, labelsize=8.2, length=0, pad=5)
     ax.grid(axis="x", color=GRID, linewidth=0.65)
     ax.axvline(0, color=INK, linewidth=0.9, linestyle=(0, (3, 2)))
     ax.set_axisbelow(True)
@@ -118,8 +128,42 @@ def contrast_panel(
     ax.set_yticks(y, COHORT_LABELS)
     ax.set_xlim(*xlim)
     ax.set_xticks(ticks)
-    ax.set_title(title, loc="left", fontsize=8.2, fontweight="bold", pad=5)
-    ax.set_xlabel("Adjusted difference from 2010-or-later cohort (%)", fontsize=7.3)
+    ax.set_title(title, loc="left", fontsize=8.8, fontweight="bold", pad=5)
+    ax.set_xlabel("Difference from 2010-or-later cohort (%)", fontsize=8.2)
+
+
+def capacity_factor_panel(ax: plt.Axes, data: pd.DataFrame) -> None:
+    y = np.arange(len(COHORT_ORDER) - 1, 0, -1, dtype=float)
+    style_contrast_axis(ax)
+    for sample, label, fill, offset in (
+        ("All records", "All records", "white", 0.16),
+        ("Without start-year records", "Without start-year records", MID, -0.16),
+    ):
+        rows = data[data["sample"].eq(sample)].set_index("cohort").loc[list(DECOMPOSITION_ORDER)]
+        estimates, lows, highs = (100 * np.expm1(rows[name].to_numpy(float)) for name in ("estimate", "ci_low", "ci_high"))
+        ax.errorbar(
+            estimates,
+            y + offset,
+            xerr=np.vstack([estimates - lows, highs - estimates]),
+            fmt="s",
+            color=MID,
+            markerfacecolor=fill,
+            markeredgewidth=1.0,
+            markersize=4.5,
+            elinewidth=1.0,
+            capsize=2.1,
+            label=label,
+            zorder=3,
+        )
+    ax.plot([0], [0], marker="s", color=MID, markerfacecolor="white", markersize=4.5, linestyle="none", zorder=3)
+    ax.set_yticks(np.arange(len(COHORT_ORDER) - 1, -1, -1, dtype=float), COHORT_LABELS)
+    ax.set_ylim(-0.4, 3.45)
+    # Same width in points as Panel A, so the two gaps can be compared by eye.
+    ax.set_xlim(-90, 14)
+    ax.set_xticks([-80, -60, -40, -20, 0])
+    ax.set_title("B. Capacity factor", loc="left", fontsize=8.8, fontweight="bold", pad=5)
+    ax.set_xlabel("Difference from 2010-or-later cohort (%)", fontsize=8.2)
+    ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.62), frameon=True, framealpha=1, edgecolor="none", fontsize=8.0, handletextpad=0.4, borderaxespad=0.1)
 
 
 def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFrame) -> None:
@@ -128,7 +172,7 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFram
     columns = (
         ("log_design_component", "Generator size", INK, "o", -0.18),
         ("log_capacity_factor_component", "Capacity factor", MID, "s", 0.0),
-        ("negative_log_utilization_component", "Utilization", LIGHT, "^", 0.18),
+        ("negative_log_utilization_component", "Utilization (sign reversed)", LIGHT, "^", 0.18),
     )
     style_contrast_axis(ax)
     for column, label, color, marker, offset in columns:
@@ -177,36 +221,32 @@ def decomposition_panel(ax: plt.Axes, data: pd.DataFrame, intervals: pd.DataFram
     ax.set_title(
         "C. Parts of the gap in log gross MWh/t",
         loc="left",
-        fontsize=8.2,
+        fontsize=8.8,
         fontweight="bold",
         pad=5,
     )
-    ax.set_xlabel("Log difference from 2010-or-later cohort", fontsize=7.3)
+    ax.set_xlabel("Log difference from 2010-or-later cohort", fontsize=8.2)
 
 
 def build() -> None:
-    contrasts, decomposition, intervals = load_data()
+    contrasts, decomposition, intervals, factor = load_data()
     plt.rcParams.update(
         {
             "font.family": "DejaVu Serif",
-            "font.size": 8.0,
+            "font.size": 8.4,
             "axes.labelcolor": INK,
             "text.color": INK,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
         }
     )
-    fig, axes = plt.subplots(3, 1, figsize=(4.5, 5.95), dpi=200)
+    fig, axes = plt.subplots(3, 1, figsize=(5.4, 6.6), dpi=200)
     contrast_panel(
         axes[0], contrasts, "Installed electrical capacity", INK, "o",
-        "A. Generator size (installed capacity)", (-90, 10),
+        "A. Generator size", (-90, 14),
         [-80, -60, -40, -20, 0],
     )
-    contrast_panel(
-        axes[1], contrasts, "Electrical capacity factor", MID, "s",
-        "B. Capacity factor at equal utilization", (-15, 55),
-        [-10, 0, 10, 20, 30, 40, 50],
-    )
+    capacity_factor_panel(axes[1], factor)
     decomposition_panel(axes[2], decomposition, intervals)
 
     handles, labels = axes[2].get_legend_handles_labels()
@@ -214,15 +254,15 @@ def build() -> None:
         handles,
         labels,
         loc="lower center",
-        bbox_to_anchor=(0.655, 0.02),
+        bbox_to_anchor=(0.6, 0.012),
         ncol=2,
         frameon=False,
-        fontsize=6.5,
+        fontsize=8.0,
         handletextpad=0.35,
         columnspacing=0.8,
         borderaxespad=0,
     )
-    fig.subplots_adjust(left=0.34, right=0.97, top=0.94, bottom=0.165, hspace=0.72)
+    fig.subplots_adjust(left=0.235, right=0.975, top=0.955, bottom=0.145, hspace=0.62)
     fig.savefig(PNG_OUT, dpi=300, facecolor="white")
     fig.savefig(PDF_OUT, facecolor="white", bbox_inches=None)
     plt.close(fig)

@@ -121,16 +121,17 @@ def build() -> None:
             xy=(2024, final),
             xytext=(2024.65, final + label_offset),
             color=color,
-            fontsize=7.1,
+            fontsize=8.0,
             ha="left",
             va="center",
             clip_on=False,
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0},
             arrowprops={"arrowstyle": "-", "color": color, "linewidth": 0.7},
         )
 
     ax.set_xlabel("Fiscal year", fontsize=8.2)
     ax.set_ylabel("Share of fleet total (%)", fontsize=8.2)
-    ax.set_xlim(2005, 2030)
+    ax.set_xlim(2004.5, 2030.6)
     ax.set_ylim(0, 100)
     ax.set_xticks([2005, 2010, 2015, 2020, 2024])
     ax.set_yticks([0, 20, 40, 60, 80, 100])
