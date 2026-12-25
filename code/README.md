@@ -23,13 +23,14 @@ simulations.
 | 4 | `02c_build_linkage_validation_packet.py` | Build the blinded clerical-review packet and separate answer key. |
 | 5 | `04_eda_facility.py` | Build descriptive summaries and audit model-frame inputs. |
 | 6 | `05_fleet_decomposition.py` | Separate participation, throughput and design-capacity coverage, conditional intensity, and endpoint composition. |
-| 7 | `05a_power_adoption.py` | Retain the higher-dimensional sparse-entry specification and pathway outputs as sensitivities. |
-| 8 | `05_panel_regression.py` | Build component frames and legacy component sensitivities. |
-| 9 | `05b_scientific_revision.py` | Fit revision-frozen entry models, 1,999 bootstraps, support-aware risks, collinearity and event diagnostics, raw-kW models, and the shared-control component decomposition. |
-| 10 | `06_robustness.py` | Test component results across windows, weights, bounds, and within-episode designs. |
-| 11 | `06a_data_quality_sensitivity.py` | Audit sample flow, ages, engineering bounds, heating values, and duplicates. |
-| 12 | `06b_identifier_gap_audit.py` | Audit official-code gaps, code-regime resets, and restored lineage continuity. |
-| 13 | `08_verify_claims.py` | Verify registered paper-facing claims and stale-language guards. |
+| 7 | `11_link_and_turnover_checks.py` | Split national electricity per tonne of all waste into coverage, generator size, capacity factor, and utilization; report start-year evidence on appearing and disappearing lineages and generation by size and start year. |
+| 8 | `05a_power_adoption.py` | Retain the higher-dimensional sparse-entry specification and pathway outputs as sensitivities. |
+| 9 | `05_panel_regression.py` | Build component frames and legacy component sensitivities. |
+| 10 | `05b_scientific_revision.py` | Fit revision-frozen entry models, 1,999 bootstraps, support-aware risks, collinearity and event diagnostics, raw-kW models, and the shared-control component decomposition. |
+| 11 | `06_robustness.py` | Test component results across windows, weights, bounds, and within-episode designs. |
+| 12 | `06a_data_quality_sensitivity.py` | Audit sample flow, ages, engineering bounds, heating values, and duplicates. |
+| 13 | `06b_identifier_gap_audit.py` | Audit official-code gaps, code-regime resets, and restored lineage continuity. |
+| 14 | `08_verify_claims.py` | Verify registered paper-facing claims and stale-language guards. |
 
 The numbering is historical; the order in `07_rebuild_analysis.py` is authoritative.
 `03_grid_emission_factors.py` remains available only as a noncanonical contextual

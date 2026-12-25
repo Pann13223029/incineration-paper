@@ -15,10 +15,11 @@
     "code/analysis/06_robustness.py": "7f544051cf31c14e4bf066a7c235b999ae8dfc6693704ca0d59496bf660b2569",
     "code/analysis/06a_data_quality_sensitivity.py": "dc15dc8ff043f9fee1d1ba0767de23d36e4d0e1610eb3a751e2dbb3aa19c2d3d",
     "code/analysis/06b_identifier_gap_audit.py": "ae0dd194a3d4315158ee475f36410def68673325cb3251b4651e985d37c2133e",
-    "code/analysis/07_rebuild_analysis.py": "c0bc62d97ebb3d1850937664237824806e1b2b1bbc827d192ff54ecaa69e9212",
-    "code/analysis/08_verify_claims.py": "4643b1bd972e61b2a01225dcf04e7f1b93b302d086d0052ad7b3ac7a3069934a",
+    "code/analysis/07_rebuild_analysis.py": "43d0d4b232b847d4188669c201604dbc505d18aebeb00787b04b8ebc1564a416",
+    "code/analysis/08_verify_claims.py": "bda561172c5b42a005866c7559cf1b09e42fe3768dbc78bfeb9fbd63ad19aedb",
     "code/analysis/09_examiner_sensitivities.py": "10a3966c30020c0429894864003e29d4b09a9d5bb8fbb3e4244e68f24f70a40f",
     "code/analysis/10_review_sensitivities.py": "a2cfc00d6b91aff82b4165e8aba7b5ea8bb21d628ee17d123594c15c262d1b67",
+    "code/analysis/11_link_and_turnover_checks.py": "3ceb8a01017267b2d958ae0e50c9096f82f05c4f56db8956ba0132f54c8bb1c8",
     "code/analysis/identity_utils.py": "f7853f17e05df2d88ac7ce49c63e4c88e69ebb7ee33f5ab235f42e61cf8733a5",
     "code/analysis/panel_utils.py": "33ed5175aac38448cb5892a59bd944f249a25fdf909f2e57e204c7b39d001944",
     "code/analysis/rare_event_utils.py": "45212374aa5c9567ff5156aea066b055bf5946fa3d90ddaab8366bc86617d0b0"

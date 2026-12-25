@@ -1,0 +1,31 @@
+sample,quantity,fy2005,fy2024,ratio,share_of_log_change_pct
+Records within bounds,records,267,404,1.513108614,
+Records within bounds,gross_generation_gwh,6806.247,10439.04237,1.533744275,
+Records within bounds,total_waste_million_t,39.79158697,30.84069618,0.7750556973,
+Records within bounds,mwh_per_t_all_waste,0.1710473876,0.3384827083,1.978882653,100
+Records within bounds,throughput_coverage,0.5935268938,0.7967158779,1.342341663,43.13577089
+Records within bounds,mwh_per_t_generating,0.2881880997,0.4248474489,1.474201917,56.86422911
+Records within bounds,generator_size,13.89719884,18.4169985,1.325230985,41.25617851
+Records within bounds,capacity_factor,0.5559204219,0.5331186119,0.9589836797,-6.1361518
+Records within bounds,utilization,0.6433911726,0.5546524354,0.8620765392,
+Records within bounds,utilization_inverse,1.554264408,1.802930874,1.159989809,21.7442024
+All records with output,records,274,410,1.496350365,
+All records with output,gross_generation_gwh,7090.471,10457.49037,1.474865403,
+All records with output,total_waste_million_t,39.79158697,30.84069618,0.7750556973,
+All records with output,mwh_per_t_all_waste,0.178190204,0.3390808789,1.902915375,100
+All records with output,throughput_coverage,0.6047542671,0.8009872796,1.324483882,43.6786583
+All records with output,mwh_per_t_generating,0.2946489405,0.423328669,1.436722183,56.3213417
+All records with output,generator_size,14.15990154,18.31761739,1.293626042,40.0146589
+All records with output,capacity_factor,0.5570198785,0.5337741917,0.9582677608,-6.625566329
+All records with output,utilization,0.6424469708,0.5543194477,0.862825218,
+All records with output,utilization_inverse,1.556548704,1.804013921,1.158983279,22.93224913
+"Lineages in both years, records within bounds",records,206,229,1.111650485,
+"Lineages in both years, records within bounds",gross_generation_gwh,5424.635,5669.999106,1.04523145,
+"Lineages in both years, records within bounds",total_waste_million_t,26.89310001,20.46210144,0.7608680826,
+"Lineages in both years, records within bounds",mwh_per_t_all_waste,0.2017110336,0.2770975954,1.373735439,100
+"Lineages in both years, records within bounds",throughput_coverage,0.6677591651,0.7355271431,1.101485658,30.44082828
+"Lineages in both years, records within bounds",mwh_per_t_generating,0.3020715314,0.3767333375,1.24716598,69.55917172
+"Lineages in both years, records within bounds",generator_size,15.02658427,16.36299263,1.08893627,26.83221977
+"Lineages in both years, records within bounds",capacity_factor,0.5453194339,0.4966332836,0.9107199427,-29.45195038
+"Lineages in both years, records within bounds",utilization,0.6510475229,0.5176971157,0.795175617,
+"Lineages in both years, records within bounds",utilization_inverse,1.535986183,1.931631391,1.257583833,72.17890232

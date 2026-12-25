@@ -1,0 +1,6 @@
+measure,count,total,share_pct
+Appearing lineages with a start year of 2005 or later,234,282,82.9787234
+Appearing lineages with a generator and a start year of 2005 or later,167,182,91.75824176
+Baseline: lineages in both years with a start year of 2005 or later,66,732,9.016393443
+Disappearing lineages with no throughput in their last record,359,586,61.26279863
+Baseline: FY2005-FY2023 records of lineages in both years with no throughput,1231,13884,8.866320945

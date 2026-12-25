@@ -1663,7 +1663,7 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
     # Prose is matched with line breaks collapsed; table rows keep their lines.
     prose = re.sub(r"\s+", " ", text)
 
-    # Table 6: capacity factor with and without utilization held fixed.
+    # Table 7: capacity factor with and without utilization held fixed.
     intervals = pd.read_csv(OUTPUT_DIR / "component_intervals.csv")
     same_adjustment = intervals[
         intervals["component"].eq("log_capacity_factor_component")
@@ -1681,7 +1681,7 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         (
             "assignment_capacity_factor_comparisons",
             all(cell in prose for cell in cells),
-            "Table 6 reports each capacity-factor difference with its interval: "
+            "Table 7 reports each capacity-factor difference with its interval: "
             + "; ".join(cells)
             + ".",
         )
@@ -1698,7 +1698,7 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         )
     )
 
-    # Table 5 medians, the record counts behind them, and the heating-value counts.
+    # Table 6 medians, the record counts behind them, and the heating-value counts.
     sample = build_regression_frame()
     table_rows = []
     for cohort in [*cohorts, "2010 or later"]:
@@ -1720,7 +1720,7 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         (
             "assignment_cohort_medians",
             all(re.search(pattern, text) is not None for pattern in row_patterns),
-            "Table 5 reports records and the medians of generator size, capacity factor, "
+            "Table 6 reports records and the medians of generator size, capacity factor, "
             "utilization and gross MWh/t for each cohort: "
             + "; ".join(" / ".join(values) for values in table_rows)
             + ".",
@@ -1754,6 +1754,173 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             and "each is smaller in size than the generator-size part" in prose,
             f"Generator size is the largest part in {largest} of {len(robustness)} "
             "robustness rows, as the appendix states.",
+        )
+    )
+    # Table 9: the national split that joins the two questions.
+    def table_row(values: list[str]) -> bool:
+        pattern = r"\|\s*" + r"\s*\|\s*".join(re.escape(value) for value in values) + r"\s*\|"
+        return re.search(pattern, text) is not None
+
+    split = pd.read_csv(OUTPUT_DIR / "national_link_split.csv")
+    bounded = split[split["sample"].eq("Records within bounds")].set_index("quantity")
+    every = split[split["sample"].eq("All records with output")].set_index("quantity")
+
+    def split_row(quantity: str, places: int, factor: str | None = None) -> list[str]:
+        row, change = bounded.loc[quantity], bounded.loc[factor or quantity]
+        scale, unit = (100.0, "%") if quantity == "throughput_coverage" else (1.0, "")
+        return [
+            f"{scale * row['fy2005']:.{places}f}{unit}",
+            f"{scale * row['fy2024']:.{places}f}{unit}",
+            f"{change['ratio']:.2f}",
+            f"{change['share_of_log_change_pct']:.1f}%",
+        ]
+
+    by_group = pd.read_csv(OUTPUT_DIR / "national_turnover_split.csv").set_index("quantity")
+    whole = by_group.loc["mwh_per_t_all_waste"]
+    staying = split[split["sample"].str.startswith("Lineages in both years")].set_index("quantity")
+
+    split_rows = [
+        split_row("throughput_coverage", 1),
+        split_row("generator_size", 2),
+        split_row("capacity_factor", 3),
+        split_row("utilization", 3, "utilization_inverse"),
+        split_row("mwh_per_t_all_waste", 3),
+    ]
+    two_factors = float(
+        bounded.loc[["throughput_coverage", "generator_size"], "share_of_log_change_pct"].sum()
+    )
+    windows = pd.read_csv(OUTPUT_DIR / "national_split_windows.csv", dtype={"start": str})
+    averaged = next(windows[windows["start"].eq("2005-2007")].itertuples(index=False))
+    single = windows[windows["start"].isin(["2006", "2007", "2008", "2009", "2010"])]
+    growth = {"waste": bounded.loc["throughput_coverage", "ratio"] * bounded.loc["total_waste_million_t", "ratio"]}
+    growth["processing_capacity"] = growth["waste"] * bounded.loc["utilization_inverse", "ratio"]
+    phrases = [
+        f"{bounded.loc['records', 'fy2005']:.0f} in FY2005 and {bounded.loc['records', 'fy2024']:.0f} in FY2024",
+        f"from {bounded.loc['gross_generation_gwh', 'fy2005'] / 1e3:.1f} to "
+        f"{bounded.loc['gross_generation_gwh', 'fy2024'] / 1e3:.1f} million MWh",
+        f"Gross generation rose by {100 * (bounded.loc['gross_generation_gwh', 'ratio'] - 1):.0f}%",
+        f"from {bounded.loc['total_waste_million_t', 'fy2005']:.1f} to "
+        f"{bounded.loc['total_waste_million_t', 'fy2024']:.1f} million tonnes",
+        f"make up {two_factors:.0f}% of the rise",
+        f"Lower utilization adds {bounded.loc['utilization_inverse', 'share_of_log_change_pct']:.0f}%",
+        f"grew by {100 * (growth['processing_capacity'] - 1):.0f}% while the waste they handled grew by "
+        f"{100 * (growth['waste'] - 1):.0f}%",
+        f"coverage is {averaged.throughput_coverage_share_pct:.1f}% of the rise, generator size "
+        f"{averaged.generator_size_share_pct:.1f}%, utilization {averaged.utilization_inverse_share_pct:.1f}%, "
+        f"and capacity factor {averaged.capacity_factor_share_pct:.1f}%",
+        f"the ratio is {averaged.ratio:.2f}",
+        f"coverage is {single.throughput_coverage_share_pct.min():.1f}% to {single.throughput_coverage_share_pct.max():.1f}% "
+        f"of the rise to FY2024 and generator size {single.generator_size_share_pct.min():.1f}% to "
+        f"{single.generator_size_share_pct.max():.1f}%",
+        f"from {single.capacity_factor_share_pct.min():.1f}% to {single.capacity_factor_share_pct.max():.1f}%",
+        f"attributes {by_group.loc['throughput_coverage', 'turnover_share_pct']:.0f}% of the rise in throughput coverage "
+        f"and {by_group.loc['generator_size', 'turnover_share_pct']:.0f}% of the rise in generator size",
+        f"For the national figure as a whole the share is {whole['turnover_share_pct']:.0f}%",
+        f"generated {whole['fy2005_only']:.3f} MWh per tonne of waste, against {whole['fy2024_only']:.3f}",
+        f"rose from {whole['both_years_fy2005']:.3f} to {whole['both_years_fy2024']:.3f}, mainly because their waste fell by "
+        f"{100 * (1 - staying.loc['total_waste_million_t', 'ratio']):.0f}% while their generation rose by "
+        f"{100 * (staying.loc['gross_generation_gwh', 'ratio'] - 1):.0f}%",
+        f"({every.loc['records', 'fy2005']:.0f} and {every.loc['records', 'fy2024']:.0f}) gives "
+        f"{every.loc['mwh_per_t_all_waste', 'fy2005']:.3f} and {every.loc['mwh_per_t_all_waste', 'fy2024']:.3f}, "
+        f"a ratio of {every.loc['mwh_per_t_all_waste', 'ratio']:.2f}",
+        f"Coverage is then {every.loc['throughput_coverage', 'share_of_log_change_pct']:.1f}% of the rise, "
+        f"generator size {every.loc['generator_size', 'share_of_log_change_pct']:.1f}%, "
+        f"utilization {every.loc['utilization_inverse', 'share_of_log_change_pct']:.1f}%, "
+        f"and capacity factor {every.loc['capacity_factor', 'share_of_log_change_pct']:.1f}%",
+    ]
+    guards.append(
+        (
+            "assignment_national_split",
+            all(table_row(values) for values in split_rows)
+            and all(phrase in prose for phrase in phrases)
+            and (bounded.loc["total_waste_million_t", "ratio"] < 0.8) == ("fell by more than a fifth" in prose),
+            "Table 9 and its text report the national split: "
+            + "; ".join(" / ".join(values) for values in split_rows)
+            + "; " + "; ".join(phrases) + ".",
+        )
+    )
+
+    # Section 4.2: start-year evidence on appearing and disappearing lineages.
+    evidence = pd.read_csv(OUTPUT_DIR / "turnover_start_year_evidence.csv")
+    appearing, with_generator, both_years, stopped, earlier = evidence.itertuples(index=False)
+    counts = pd.read_csv(OUTPUT_DIR / "link_and_turnover_counts.csv").set_index("measure")
+    missed = counts.loc["possible_missed_links_of_earlier_start_years"]
+    if counts.loc["possible_missed_links_placebo_maximum", "value"] > 2:
+        raise ValueError("Appendix B.3 says the shifted search finds at most two pairs")
+    stage = pd.read_csv(OUTPUT_DIR / "fleet_turnover_decomposition.csv")
+    stage = stage[stage["analysis_group"].eq("Endpoint-common lineages")].set_index("fiscal_year")
+    continuing_points = stage.loc[2024, "installed_capacity_share_pct"] - stage.loc[2005, "installed_capacity_share_pct"]
+    phrases = [
+        f"Of the {appearing.total} lineages observed in FY2024 but not FY2005, "
+        f"{appearing.count} ({appearing.share_pct:.1f}%) report a start year of 2005 or later, "
+        f"including {with_generator.count} of the {with_generator.total} with a generator",
+        f"as at the {both_years.total} lineages observed in both years, where only {both_years.count} "
+        f"({both_years.share_pct:.1f}%) report 2005 or later",
+        f"Of the {stopped.total} disappearing lineages, {stopped.count} ({stopped.share_pct:.1f}%) report no throughput "
+        f"in their last record, against {earlier.share_pct:.1f}% of the earlier records of lineages observed in both years",
+        f"Of the other {missed['of']:.0f} appearing lineages, {missed['value']:.0f} closely match a disappearing lineage",
+        f"from {continuing_points:.2f} to {counts.loc['rejoined_both_points', 'value']:.2f} points",
+        f"The search finds {missed['value']:.0f} pairs. In {counts.loc['possible_missed_links_municipality_code_changed', 'value']:.0f} of them",
+        f"gives {counts.loc['rejoined_both', 'value']:.0f} lineages in both years, {counts.loc['rejoined_appearing', 'value']:.0f} "
+        f"appearing, and {counts.loc['rejoined_disappearing', 'value']:.0f} disappearing",
+        f"splits into {counts.loc['rejoined_both_points', 'value']:.2f}, {counts.loc['rejoined_appearing_points', 'value']:.2f}, "
+        f"and {counts.loc['rejoined_disappearing_points', 'value']:.2f} points",
+    ]
+    guards.append(
+        (
+            "assignment_turnover_start_years",
+            all(phrase in prose for phrase in phrases),
+            "Report the start-year evidence with its baselines: " + "; ".join(phrases) + ".",
+        )
+    )
+
+    # Table 5: generation by processing capacity and start year.
+    cells = pd.read_csv(OUTPUT_DIR / "generation_by_size_and_start_year.csv")
+    last, first = (cells[cells["fiscal_year"].eq(year)] for year in (2024, 2005))
+    size_rows = [
+        [
+            row.start_year_group,
+            f"{row.records}",
+            f"{row.generating}",
+            f"{row.generating_pct:.1f}%",
+            f"{row.waste_without_generation_t / 1e6:.2f}",
+            f"{row.share_of_all_waste_pct:.1f}%",
+        ]
+        for row in last.itertuples()
+    ]
+    is_large = lambda table: table[table["size_group"].eq("100 t/day or more")].set_index("start_year_group")  # noqa: E731
+    large, large_first = is_large(last), is_large(first)
+    old = large.loc[["Before 1990", "1990-1999"]]
+    shift = (large["generating_pct"] - large_first["generating_pct"]).abs().max()
+    phrases = [
+        f"{large.loc['2010 or later', 'generating_pct']:.1f}%, or {large.loc['2010 or later', 'generating']} of "
+        f"{large.loc['2010 or later', 'records']},",
+        f"{large_first.loc['Before 1990', 'generating_pct']:.1f}% of the pre-1990 group, "
+        f"{large_first.loc['1990-1999', 'generating_pct']:.1f}% of the 1990s group, and "
+        f"{large_first.loc['2000-2009', 'generating_pct']:.1f}% of the 2000s group",
+        f"The {old['not_generating'].sum()} such facilities that started before 2000",
+        f"{counts.loc['old_100t_not_generating_under_200t', 'value']:.0f} of the "
+        f"{counts.loc['old_100t_not_generating_under_200t', 'of']:.0f} are below 200 t/day",
+        f"Of the {counts.loc['continuing_100t_generate_later', 'of']:.0f} lineages of this size that processed waste without "
+        f"generating in FY2005 and still operated in FY2024, only {counts.loc['continuing_100t_generate_later', 'value']:.0f} "
+        "generate in FY2024",
+        f"{counts.loc['started_2010_70_to_99t_generating', 'value']:.0f} of "
+        f"{counts.loc['started_2010_70_to_99t_generating', 'of']:.0f} at 70-99 t/day generate, against "
+        f"{counts.loc['started_2010_under_70t_generating', 'value']:.0f} of "
+        f"{counts.loc['started_2010_under_70t_generating', 'of']:.0f} below 70 t/day",
+        f"processed {old['waste_without_generation_t'].sum() / 1e6:.2f} million tonnes",
+        f"{old['share_of_waste_without_generation_pct'].sum():.1f}% of the waste without generation and "
+        f"{old['share_of_all_waste_pct'].sum():.1f}% of all waste",
+    ]
+    guards.append(
+        (
+            "assignment_generation_by_size_and_start",
+            all(table_row(values) for values in size_rows)
+            and all(phrase in prose for phrase in phrases)
+            and (shift < 7.0) == ("The older groups looked much the same in FY2005" in prose),
+            "Table 5 reports generation by processing capacity and start year: "
+            + "; ".join(" / ".join(values) for values in size_rows)
+            + "; " + "; ".join(phrases) + ".",
         )
     )
     return guards

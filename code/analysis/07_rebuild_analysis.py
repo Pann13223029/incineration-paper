@@ -19,6 +19,7 @@ STAGES = [
     "02c_build_linkage_validation_packet.py",
     "04_eda_facility.py",
     "05_fleet_decomposition.py",
+    "11_link_and_turnover_checks.py",
     "05a_power_adoption.py",
     "05_panel_regression.py",
     "05b_scientific_revision.py",

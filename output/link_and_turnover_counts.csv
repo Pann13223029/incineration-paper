@@ -1,0 +1,15 @@
+measure,value,of
+continuing_100t_generate_later,22,152
+continuing_100t_generate_later_with_later_start_year,9,22
+started_2010_70_to_99t_generating,24,27
+started_2010_under_70t_generating,2,64
+old_100t_not_generating_under_200t,111,145
+possible_missed_links_of_earlier_start_years,33,48
+possible_missed_links_municipality_code_changed,25,33
+possible_missed_links_placebo_maximum,2,33
+rejoined_both,765,
+rejoined_appearing,249,
+rejoined_disappearing,553,
+rejoined_both_points,2.352941176,
+rejoined_appearing_points,9.228835518,
+rejoined_disappearing_points,7.918811429,

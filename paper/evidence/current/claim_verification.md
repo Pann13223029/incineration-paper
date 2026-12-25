@@ -4,7 +4,7 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 
 ## Result: PASS
 
-- Passed checks: 185
+- Passed checks: 188
 - Failed checks: 0
 
 ## Canonical Evidence
@@ -30,7 +30,7 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 
 ## Passed Checks
 
-- `evidence_integrity::core_manifest_python` [n/a]: Core manifest Python versions: 3.12.12
+- `evidence_integrity::core_manifest_python` [n/a]: Core manifest Python versions: 3.12.14
 - `evidence_integrity::canonical_stage_hashes` [n/a]: All canonical stage script, analysis-code, input, and output hashes match.
 - `evidence_integrity::raw_workbook_hashes` [n/a]: Recomputed SHA-256 for 20 workbooks; mismatches: none
 - `evidence_integrity::raw_schema_grain` [n/a]: Schema-map duplicate year-fields: 0; fields per year: [19]
@@ -45,6 +45,7 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 - `evidence_integrity::fleet_decomposition_identity` [n/a]: Maximum fleet decomposition identity error: 0.000e+00
 - `evidence_integrity::fy2024_segment_totals` [n/a]: FY2024 segment rows sum to 1014; facility shares sum to 100.000000%; positive-throughput rows total 879.
 - `evidence_integrity::fleet_turnover_composition` [n/a]: All-record installed-capacity prevalence changes by 19.5006 points; endpoint-common/same-episode changes are 2.1858/0.8850 points.
+- `evidence_integrity::fleet_composition_decomposition` [n/a]: Continuing 2.19 + appearing 9.02 + disappearing 8.29 = 19.50 points.
 - `evidence_integrity::fleet_manifest_sync` [n/a]: FY2024 fleet CSV and stage manifest headline metrics agree.
 - `evidence_integrity::adoption_capacity_quartile_counts` [n/a]: Exact-frame capacity-quartile rows/events: {'Q1 smallest': {'risk_rows': 3854, 'events': 1}, 'Q2': {'risk_rows': 4175, 'events': 2}, 'Q3': {'risk_rows': 3702, 'events': 9}, 'Q4 largest': {'risk_rows': 3423, 'events': 23}}
 - `evidence_integrity::firth_method_and_sample_sync` [n/a]: Firth samples are 15154/1137/35 broad and 13072/1019/33 prior-operation and 15095/1135/24 same-episode and 15107/1130/35 identity-certain rows/lineages/events.
@@ -74,7 +75,17 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 - `document_presence::professor_manuscript_md_present` [paper/manuscript/professor/paper.md]: Required document exists.
 - `document_presence::professor_manuscript_tex_present` [paper/manuscript/professor/paper.tex]: Required document exists.
 - `document_presence::supplement_present` [paper/supplement/supplement.md]: Required document exists.
+- `document_presence::assignment_thesis_md_present` [paper/submission/graduation-research-ii/assignment-thesis.md]: Required document exists.
 - `document_presence::professor_lineage_present` [paper/notes/positioning/professor-comparator-method-lineage.md]: Optional lineage checked when present.
+- `required_claim::assignment_fleet_composition_split` [paper/submission/graduation-research-ii/assignment-thesis.md]: Report the exact split of the all-record change: 2.19 continuing, 9.02 appearing and 8.29 disappearing points (Melitz and Polanec, 2015).
+- `required_claim::assignment_capacity_factor_comparisons` [paper/submission/graduation-research-ii/assignment-thesis.md]: Table 7 reports each capacity-factor difference with its interval: +1.6% (-6.9% to +10.8%); +35.3% (+24.6% to +46.8%); +2.1% (-5.0% to +9.6%); +22.0% (+14.4% to +30.0%); -9.0% (-14.3% to -3.3%); +1.5% (-4.1% to +7.4%).
+- `required_claim::assignment_generator_size_range` [paper/submission/graduation-research-ii/assignment-thesis.md]: Report the adjusted installed-capacity difference as 23.5% to 79.1% lower.
+- `required_claim::assignment_cohort_medians` [paper/submission/graduation-research-ii/assignment-thesis.md]: Table 6 reports records and the medians of generator size, capacity factor, utilization and gross MWh/t for each cohort: 869 / 5.33 / 0.619 / 0.536 / 0.145; 2,051 / 10.83 / 0.625 / 0.576 / 0.283; 2,443 / 15.83 / 0.561 / 0.619 / 0.348; 1,148 / 20.59 / 0.664 / 0.684 / 0.475.
+- `required_claim::assignment_heating_value_counts` [paper/submission/graduation-research-ii/assignment-thesis.md]: Report 102 records without a heating value and 603 outside the range.
+- `required_claim::assignment_generator_size_largest_part` [paper/submission/graduation-research-ii/assignment-thesis.md]: Generator size is the largest part in 27 of 27 robustness rows, as the appendix states.
+- `required_claim::assignment_national_split` [paper/submission/graduation-research-ii/assignment-thesis.md]: Table 9 and its text report the national split: 59.4% / 79.7% / 1.34 / 43.1%; 13.90 / 18.42 / 1.33 / 41.3%; 0.556 / 0.533 / 0.96 / -6.1%; 0.643 / 0.555 / 1.16 / 21.7%; 0.171 / 0.338 / 1.98 / 100.0%; 267 in FY2005 and 404 in FY2024; from 6.8 to 10.4 million MWh; Gross generation rose by 53%; from 39.8 to 30.8 million tonnes; make up 84% of the rise; Lower utilization adds 22%; grew by 21% while the waste they handled grew by 4%; coverage is 41.6% of the rise, generator size 40.2%, utilization 18.0%, and capacity factor 0.2%; the ratio is 1.83; coverage is 40.8% to 43.0% of the rise to FY2024 and generator size 35.1% to 39.8%; from -3.8% to 16.4%; attributes 67% of the rise in throughput coverage and 70% of the rise in generator size; For the national figure as a whole the share is 55%; generated 0.107 MWh per tonne of waste, against 0.460; rose from 0.202 to 0.277, mainly because their waste fell by 24% while their generation rose by 5%; (274 and 410) gives 0.178 and 0.339, a ratio of 1.90; Coverage is then 43.7% of the rise, generator size 40.0%, utilization 22.9%, and capacity factor -6.6%.
+- `required_claim::assignment_turnover_start_years` [paper/submission/graduation-research-ii/assignment-thesis.md]: Report the start-year evidence with its baselines: Of the 282 lineages observed in FY2024 but not FY2005, 234 (83.0%) report a start year of 2005 or later, including 167 of the 182 with a generator; as at the 732 lineages observed in both years, where only 66 (9.0%) report 2005 or later; Of the 586 disappearing lineages, 359 (61.3%) report no throughput in their last record, against 8.9% of the earlier records of lineages observed in both years; Of the other 48 appearing lineages, 33 closely match a disappearing lineage; from 2.19 to 2.35 points; The search finds 33 pairs. In 25 of them; gives 765 lineages in both years, 249 appearing, and 553 disappearing; splits into 2.35, 9.23, and 7.92 points.
+- `required_claim::assignment_generation_by_size_and_start` [paper/submission/graduation-research-ii/assignment-thesis.md]: Table 5 reports generation by processing capacity and start year: Before 1990 / 47 / 1 / 2.1% / 0.43 / 1.4%; 1990-1999 / 145 / 2 / 1.4% / 0.94 / 3.1%; 2000-2009 / 62 / 7 / 11.3% / 0.50 / 1.6%; 2010 or later / 91 / 26 / 28.6% / 0.44 / 1.4%; Before 1990 / 82 / 22 / 26.8% / 1.50 / 4.9%; 1990-1999 / 185 / 100 / 54.1% / 2.03 / 6.6%; 2000-2009 / 132 / 118 / 89.4% / 0.28 / 0.9%; 2010 or later / 135 / 134 / 99.3% / 0.02 / 0.1%; 99.3%, or 134 of 135,; 29.2% of the pre-1990 group, 47.5% of the 1990s group, and 83.3% of the 2000s group; The 145 such facilities that started before 2000; 111 of the 145 are below 200 t/day; Of the 152 lineages of this size that processed waste without generating in FY2005 and still operated in FY2024, only 22 generate in FY2024; 24 of 27 at 70-99 t/day generate, against 2 of 64 below 70 t/day; processed 3.53 million tonnes; 57.5% of the waste without generation and 11.4% of all waste.
 - `required_claim::stable_site_identity` [paper/manuscript/paper.md]: Explain administrative-lineage identity and report 1,690 lineages and 1,767 asset episodes.
 - `required_claim::official_code_break` [paper/manuscript/paper.md]: Disclose the FY2019-FY2020 official-code regime break and explain why official codes are not longitudinal identities.
 - `required_claim::official_code_gap_bridge` [paper/manuscript/paper.md]: Report the FY2009-FY2013 bridge exactly: 882 overlapping official codes and 1,135 linked administrative lineages.
@@ -111,42 +122,24 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 - `required_claim::fy2024_count_volume` [paper/manuscript/professor/paper.md]: Report the FY2024 count-volume contrast: 41.1% facilities, 80.1% throughput, and 70.5% design capacity.
 - `required_claim::fleet_endpoint_composition` [paper/manuscript/professor/paper.md]: Distinguish the all-record endpoint increase (19.50 points) from the 732 endpoint-common-lineage increase (2.19 points), without interpreting endpoint-only records as physical openings or closures.
 - `required_claim::fy2024_matched_state_facility_matrix` [paper/manuscript/professor/paper.md]: Report the matched FY2024 installed/output by all/active matrix: 41.1/46.4% installed and 40.4/46.6% output.
-- `required_claim::firth_method_and_frames` [paper/manuscript/professor/paper.md]: Name Firth/Jeffreys-prior bias reduction and report broad frame 15,154/1,137/35 plus prior-operation frame 13,072/1,019/33 and same-episode sensitivity 15,095/1,135/24; identity-certain sensitivity 15,107/1,130/35, with 1999 lineage bootstraps for the reduced model.
-- `required_claim::revised_entry_scale_and_influence` [paper/manuscript/professor/paper.md]: Report reduced-model scale OR=6.72 (CI 4.31-12.46), event-attack range 6.12-7.30, and exact-event composition.
-- `required_claim::entry_capacity_support` [paper/manuscript/professor/paper.md]: Disclose 300 t/day as an upper-tail contrast and report denser-support standardized predictions at 24, 60, and 120 t/day.
-- `required_claim::entry_temporal_collinearity` [paper/manuscript/professor/paper.md]: Report temporal collinearity and avoid separate interpretation of calendar and elapsed-risk coefficients.
-- `required_claim::revised_entry_extended_robustness` [paper/manuscript/professor/paper.md]: Report alternative-form and leave-one-prefecture OR ranges plus the 30-event two-prior-year reporting-state sensitivity.
-- `required_claim::entry_state_semantic_boundary` [paper/manuscript/professor/paper.md]: Disclose blank/zero-capacity positive-output exceptions and avoid equating a blank field with verified physical absence.
-- `required_claim::entry_standardized_absolute_risk` [paper/manuscript/professor/paper.md]: Translate the primary odds ratio into standardized annual risk: 2.53 and 16.66 entries per 1,000 facility-years at 100 and 300 t/day.
-- `required_claim::entry_flexible_temporal_sensitivity` [paper/manuscript/professor/paper.md]: Surface the flexible calendar/duration sensitivity: OR 6.13 (CI 3.92-11.21).
-- `required_claim::adoption_capacity_quartile_counts` [paper/manuscript/professor/paper.md]: Report exact capacity-quartile risk rows: 3,854, 4,175, 3,702, and 3,423.
 - `required_claim::engineering_components` [paper/manuscript/professor/paper.md]: Separate generator design intensity from electrical capacity factor and report 6,511 engineering-valid rows across 493 stable administrative lineages.
 - `required_claim::capacity_factor_proxy_exceptions` [paper/manuscript/professor/paper.md]: Disclose that only 5 retained capacity-factor rows exceed 1.00, explain the 1.20 administrative bound, and report the conservative-bound stability check.
 - `required_claim::raw_installed_capacity_contrasts` [paper/manuscript/professor/paper.md]: Report the raw installed-kW elasticity and the adjusted installed-capacity and capacity-factor cohort contrasts.
 - `required_claim::common_control_component_decomposition` [paper/manuscript/professor/paper.md]: Report the shared-control pre-1990 component identity and distinguish conditional accounting attribution from causal mediation.
 - `required_claim::sizing_diagnostic_conclusion` [paper/manuscript/professor/paper.md]: State that the sizing-adjusted age coefficient is -0.0020 (p=0.2977) and that R-squared changes from 0.4737 to 0.8131.
-- `required_claim::post_entry_pathway_results` [paper/manuscript/professor/paper.md]: Report event-time-one pathway counts and ranks from the generated trajectory table.
+- `required_claim::entry_scope_note` [paper/manuscript/professor/paper.md]: State that first reported generation at an existing facility is not modeled.
 - `required_claim::stable_site_identity` [paper/manuscript/professor/paper.tex]: Explain administrative-lineage identity and report 1,690 lineages and 1,767 asset episodes.
 - `required_claim::official_code_break` [paper/manuscript/professor/paper.tex]: Disclose the FY2019-FY2020 official-code regime break and explain why official codes are not longitudinal identities.
 - `required_claim::official_code_gap_bridge` [paper/manuscript/professor/paper.tex]: Report the FY2009-FY2013 bridge exactly: 882 overlapping official codes and 1,135 linked administrative lineages.
 - `required_claim::fy2024_count_volume` [paper/manuscript/professor/paper.tex]: Report the FY2024 count-volume contrast: 41.1% facilities, 80.1% throughput, and 70.5% design capacity.
 - `required_claim::fleet_endpoint_composition` [paper/manuscript/professor/paper.tex]: Distinguish the all-record endpoint increase (19.50 points) from the 732 endpoint-common-lineage increase (2.19 points), without interpreting endpoint-only records as physical openings or closures.
 - `required_claim::fy2024_matched_state_facility_matrix` [paper/manuscript/professor/paper.tex]: Report the matched FY2024 installed/output by all/active matrix: 41.1/46.4% installed and 40.4/46.6% output.
-- `required_claim::firth_method_and_frames` [paper/manuscript/professor/paper.tex]: Name Firth/Jeffreys-prior bias reduction and report broad frame 15,154/1,137/35 plus prior-operation frame 13,072/1,019/33 and same-episode sensitivity 15,095/1,135/24; identity-certain sensitivity 15,107/1,130/35, with 1999 lineage bootstraps for the reduced model.
-- `required_claim::revised_entry_scale_and_influence` [paper/manuscript/professor/paper.tex]: Report reduced-model scale OR=6.72 (CI 4.31-12.46), event-attack range 6.12-7.30, and exact-event composition.
-- `required_claim::entry_capacity_support` [paper/manuscript/professor/paper.tex]: Disclose 300 t/day as an upper-tail contrast and report denser-support standardized predictions at 24, 60, and 120 t/day.
-- `required_claim::entry_temporal_collinearity` [paper/manuscript/professor/paper.tex]: Report temporal collinearity and avoid separate interpretation of calendar and elapsed-risk coefficients.
-- `required_claim::revised_entry_extended_robustness` [paper/manuscript/professor/paper.tex]: Report alternative-form and leave-one-prefecture OR ranges plus the 30-event two-prior-year reporting-state sensitivity.
-- `required_claim::entry_state_semantic_boundary` [paper/manuscript/professor/paper.tex]: Disclose blank/zero-capacity positive-output exceptions and avoid equating a blank field with verified physical absence.
-- `required_claim::entry_standardized_absolute_risk` [paper/manuscript/professor/paper.tex]: Translate the primary odds ratio into standardized annual risk: 2.53 and 16.66 entries per 1,000 facility-years at 100 and 300 t/day.
-- `required_claim::entry_flexible_temporal_sensitivity` [paper/manuscript/professor/paper.tex]: Surface the flexible calendar/duration sensitivity: OR 6.13 (CI 3.92-11.21).
-- `required_claim::adoption_capacity_quartile_counts` [paper/manuscript/professor/paper.tex]: Report exact capacity-quartile risk rows: 3,854, 4,175, 3,702, and 3,423.
 - `required_claim::engineering_components` [paper/manuscript/professor/paper.tex]: Separate generator design intensity from electrical capacity factor and report 6,511 engineering-valid rows across 493 stable administrative lineages.
 - `required_claim::capacity_factor_proxy_exceptions` [paper/manuscript/professor/paper.tex]: Disclose that only 5 retained capacity-factor rows exceed 1.00, explain the 1.20 administrative bound, and report the conservative-bound stability check.
 - `required_claim::raw_installed_capacity_contrasts` [paper/manuscript/professor/paper.tex]: Report the raw installed-kW elasticity and the adjusted installed-capacity and capacity-factor cohort contrasts.
 - `required_claim::common_control_component_decomposition` [paper/manuscript/professor/paper.tex]: Report the shared-control pre-1990 component identity and distinguish conditional accounting attribution from causal mediation.
 - `required_claim::sizing_diagnostic_conclusion` [paper/manuscript/professor/paper.tex]: State that the sizing-adjusted age coefficient is -0.0020 (p=0.2977) and that R-squared changes from 0.4737 to 0.8131.
-- `required_claim::post_entry_pathway_results` [paper/manuscript/professor/paper.tex]: Report event-time-one pathway counts and ranks from the generated trajectory table.
+- `required_claim::entry_scope_note` [paper/manuscript/professor/paper.tex]: State that first reported generation at an existing facility is not modeled.
 - `required_claim::supplement_identity_audit` [paper/supplement/supplement.md]: Document identity audit counts, including official/stable FY2019-FY2020 overlaps 0/1,064 and duplicate lineage-years.
 - `required_claim::supplement_raw_provenance` [paper/supplement/supplement.md]: Reference SHA-256 raw-file provenance, explicitly unavailable retrieval timestamps, and workbook schema/header mappings.
 - `required_claim::supplement_firth_inference` [paper/supplement/supplement.md]: Document the five-parameter Firth model, 1999 cluster bootstraps, scale OR 6.72, continuous age, and event influence.
@@ -205,6 +198,16 @@ This report verifies generated evidence first, then checks the manuscript, LaTeX
 - `stale_phrase::overstated_design_vintage_claim` [paper/supplement/supplement.md]: Reported start-year cohorts cannot establish a verified physical design-vintage hierarchy.
 - `high_risk_claim::official_code_as_stable_id` [paper/supplement/supplement.md]: Official facility codes cannot be asserted as stable longitudinal IDs.
 - `high_risk_claim::causal_regression_interpretation` [paper/supplement/supplement.md]: Observational regression terms must not be presented as causal effects.
+- `stale_phrase::panel_exit_claim` [paper/submission/graduation-research-ii/assignment-thesis.md]: Panel-exit evidence is invalid after the official-code regime break and must not remain.
+- `stale_phrase::active_conversion_frame` [paper/submission/graduation-research-ii/assignment-thesis.md]: The old active-conversion frame is replaced by the prior-operation sensitivity.
+- `stale_phrase::coded_longitudinal_frame` [paper/submission/graduation-research-ii/assignment-thesis.md]: Officially coded rows must not be framed as stable longitudinal units.
+- `stale_phrase::stale_exact_event_count` [paper/submission/graduation-research-ii/assignment-thesis.md]: The superseded exact-code hazard sample must be removed.
+- `stale_phrase::stale_active_sample` [paper/submission/graduation-research-ii/assignment-thesis.md]: The superseded active-conversion sample must be removed.
+- `stale_phrase::threshold_dependent_same_episode_claim` [paper/submission/graduation-research-ii/assignment-thesis.md]: The sparse same-episode result must be described as continuity-sensitive, not classified by a fragile threshold.
+- `stale_phrase::unsupported_predeclared_language` [paper/submission/graduation-research-ii/assignment-thesis.md]: Analysis bounds and sensitivities were specified but not preregistered as predeclared choices.
+- `stale_phrase::overstated_design_vintage_claim` [paper/submission/graduation-research-ii/assignment-thesis.md]: Reported start-year cohorts cannot establish a verified physical design-vintage hierarchy.
+- `high_risk_claim::official_code_as_stable_id` [paper/submission/graduation-research-ii/assignment-thesis.md]: Official facility codes cannot be asserted as stable longitudinal IDs.
+- `high_risk_claim::causal_regression_interpretation` [paper/submission/graduation-research-ii/assignment-thesis.md]: Observational regression terms must not be presented as causal effects.
 - `stale_phrase::panel_exit_claim` [paper/notes/positioning/professor-comparator-method-lineage.md]: Panel-exit evidence is invalid after the official-code regime break and must not remain.
 - `stale_phrase::active_conversion_frame` [paper/notes/positioning/professor-comparator-method-lineage.md]: The old active-conversion frame is replaced by the prior-operation sensitivity.
 - `stale_phrase::coded_longitudinal_frame` [paper/notes/positioning/professor-comparator-method-lineage.md]: Officially coded rows must not be framed as stable longitudinal units.

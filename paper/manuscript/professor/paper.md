@@ -13,25 +13,24 @@ date: "11 December 2026"
 # Abstract
 
 The share of incineration facilities that generate electricity is widely
-quoted, but a count of facilities does not show how much waste they handle or
-why their output differs. This thesis examines both for Japan's municipal
-incinerators from fiscal year (FY) 2005 to FY2024. In FY2024, 41.1% of facility
-records reported a generator, yet facilities that generated electricity handled
-80.1% of recorded waste, and facilities with a generator held 70.5% of
-processing capacity. The count therefore hides the volume. The share of records
-with a generator rose by 19.5 percentage points from FY2005, but by only 2.2
-points among the 732 facilities observed in both years. Records that appear or
-disappear account for the rest. Among facilities that generate, those started
-before 1990 have 79.1% less installed generating capacity than those started in
-2010 or later, after adjusting for facility size, technology, and year. After
-the same adjustment their generators are not used less, and in every older
-group generator size is the largest part of the gap in electricity generated
-per tonne. Electricity recovery therefore appears to be shaped mainly when a
-facility is built or rebuilt. The evidence is 23,593 annual records, linked
-into 1,690 administrative lineages because facility codes change during the
-period. The results are descriptive. Start-year differences combine design
-standards, aging, and survival, and no physical project or causal effect is
-identified.
+quoted, but a count does not show how much waste they handle or why their
+output differs. This thesis examines both for Japan's municipal incinerators
+from fiscal year (FY) 2005 to FY2024, using 23,593 records linked over time
+into 1,690 facility lineages. In FY2024, 41.1% of facility records reported a
+generator, yet facilities that generated electricity handled 80.1% of recorded
+waste, and facilities with a generator held 70.5% of processing capacity. The
+count therefore hides the volume. The share of records with a generator rose by
+19.5 percentage points from FY2005, but by only 2.2 points among the 732
+lineages observed in both years. Among facilities that generate, those started
+before 1990 have 79.1% less generating capacity than those started in 2010 or
+later, after adjusting for facility size, technology, and year. Their
+generators are not used less. Gross electricity per tonne of all waste almost
+doubled, as generation rose by 53% and waste fell by 22%. Wider coverage and
+larger generators each account for about two-fifths of the rise. Of the
+facilities of 100 tonnes per day or more started since 2010, 134 of 135
+generate. Whether a facility generates therefore appears to be settled mainly
+when it is built or rebuilt. The results are descriptive and identify no causal
+effect. Start-year differences combine design standards, aging, and survival.
 
 **Keywords:** municipal solid waste, incineration, waste-to-energy, Japan,
 generator sizing, capacity factor
@@ -55,11 +54,7 @@ power-generation equipment (Ministry of the Environment Japan, 2026). A count
 gives a small facility that runs for part of the day the same weight as a large
 facility that runs continuously, although the two handle very different amounts
 of waste. It shows how widely generators are installed, but not how much waste
-the generating facilities handle or how much processing capacity they hold. In
-the data analyzed in this thesis, 41.1% of facility records reported a
-generator in FY2024, yet the facilities that generated electricity handled
-80.1% of the waste. (Section 3.4 explains the small difference from the
-Ministry's figure.)
+the generating facilities handle or how much processing capacity they hold.
 
 A second problem is following the same facility over time. The Ministry's
 annual workbooks have no identifier that lasts the whole period: facility codes
@@ -84,9 +79,8 @@ here called a stable administrative lineage, before making any comparison over
 time. The second is to measure coverage by facilities, by tonnes of waste, and
 by processing capacity. The third is to separate gross MWh/t into generator
 size, capacity factor, and utilization. The aim is descriptive and diagnostic.
-The contribution is a diagnosis in two parts. Coverage separates the number of
-facilities with generators from the waste they handle. Generator sizing
-separates what is installed from how much it is used.
+The contribution is a diagnosis in two parts, coverage and generator size,
+which one national figure then joins.
 
 ## 1.1 Research questions and scope
 
@@ -114,21 +108,21 @@ tonne differs. A start-year cohort is a group of facilities that began
 operating in the same period: before 1990, the 1990s, the 2000s, or 2010 and
 later.
 
-First reported generation at an existing facility is not modeled. Over the
-twenty years, only 55 lineages first observed without generation later reported
-it. The comparison of the first and last years in Section 4.2 shows that such
-conversions added little to the national rise. It is left for future work.
+First reported generation at an existing facility is not modeled, because only
+55 lineages first observed without generation later reported it.
 
 **What the thesis finds.** The count hides the volume. In FY2024 about four in
 ten facility records report a generator, but the facilities that generate
 handle about eight in ten tonnes of waste (Figure 1). This does not mean that
 eight in ten tonnes become electricity. It means that most waste passes through
-a facility that generates. Two further findings support the first. The rise in
-the facility share since FY2005 came mainly from change in which facilities are
-in the records, and little of it from existing facilities adding generators.
-Among facilities that generate, older ones produce less electricity per tonne
-mainly because their generators are smaller. Differences in how fully the
-generators are used are smaller than the differences in generator size.
+a facility that generates. Three further findings follow. The rise in the
+facility share since FY2005 came mainly from change in which facilities are in
+the records, and little of it from existing facilities adding generators. Among
+facilities that generate, older ones produce less electricity per tonne mainly
+because their generators are smaller. In the two oldest groups the generators
+are not used less. Finally, the fleet generated almost twice as much
+electricity per tonne of all waste in FY2024 as in FY2005, and wider coverage
+and larger generators contributed about equally.
 
 ![Figure 1. Coverage of electricity recovery at Japanese municipal incinerators, FY2005-FY2024, measured three ways. "Facilities" is the share of records reporting installed electrical capacity. "Throughput" is the share of annual waste processed at records reporting electricity output. "Capacity" is the share of processing capacity at records reporting installed electrical capacity. About four in ten records report a generator, but facilities that generate handle about eight in ten tonnes of waste. The throughput line shows waste handled at generating facilities, not waste converted to electricity.](../../figures/figure1_two_part_framework.png)
 
@@ -142,9 +136,8 @@ in its place within the waste hierarchy. Section 5.3 returns to each point.
 
 Section 2 reviews earlier research and identifies the gap. Section 3 describes
 the data and methods. Section 4 reports the results. Section 5 discusses them,
-and Section 6 concludes. Appendix A gives the model definitions and coefficient
-tables. Appendix B documents the linking algorithm, the engineering bounds, and
-additional diagnostics. Appendix C compares the closest studies.
+and Section 6 concludes. The appendices give the formulas and coefficients (A),
+the linking algorithm and further checks (B), and the closest studies (C).
 
 # 2. Literature Review
 
@@ -174,14 +167,13 @@ the quantity of residual waste before it reaches an incinerator (Sakai et al.,
 2008).
 
 Second, energy policy changed after the Fukushima Daiichi accident in March
-2011, but the workbooks cannot attribute any change to it. The feed-in tariff
-(FIT) began in July 2012 (Agency for Natural Resources and Energy, 2017) and
-bought surplus electricity from waste incineration (Japan Environmental
-Sanitation Center, 2014; Sasao, 2018). In FY2014 the Ministry also subsidized
-high-efficiency waste-heat recovery, although only private operators were
-eligible (Ministry of the Environment Japan, 2014). The workbooks do not record
-which facilities received grant support or FIT accreditation, so the thesis
-does not estimate a Fukushima or FIT effect.
+2011. The feed-in tariff (FIT) began in July 2012 (Agency for Natural Resources
+and Energy, 2017) and bought surplus electricity from waste incineration (Japan
+Environmental Sanitation Center, 2014; Sasao, 2018). In FY2014 the Ministry
+also subsidized high-efficiency waste-heat recovery, although only private
+operators were eligible (Ministry of the Environment Japan, 2014). The
+workbooks do not record which facilities received grant support or FIT
+accreditation, so the thesis does not estimate a Fukushima or FIT effect.
 
 Third, facility scale has been a policy target since 1997. In that year the
 Ministry of Health and Welfare asked every prefecture to group municipalities
@@ -213,10 +205,10 @@ technically possible recovery options for a small Japanese facility.
 Other research on Japanese incineration covers heat supply and its local limits
 (Tabata & Tsai, 2016), planning across an urban waste-management network (Sun
 et al., 2018), and long-run decarbonization scenarios (Yamada et al., 2023).
-Together these sources lead to an expectation: newer facilities should carry
-larger generators relative to their processing capacity, because design
-standards rose. RQ2 examines whether cohorts differ there or in how fully the
-generators are used.
+Together these sources lead to an expectation: newer facilities should have
+larger generators relative to their processing capacity, because a higher
+efficiency standard means more electricity to generate from each tonne. RQ2
+examines whether cohorts differ there or in how fully the generators are used.
 
 ## 2.3 Measuring coverage, performance, and efficiency
 
@@ -236,12 +228,6 @@ give a complete and consistent series for net export, internal electricity use,
 useful heat, the energy content of the waste, steam conditions, operating cost,
 or emissions. Gross MWh/t can therefore be observed, but it is not a
 thermal-conversion efficiency.
-
-The choice of measure also changes how far energy recovery appears to reach. A
-share of facilities weights a small and a large facility equally, while shares
-of throughput and of processing capacity weight each facility by its size. Used
-together, they show whether generation is spread across facilities or
-concentrated where most waste is processed.
 
 ## 2.4 Infrastructure persistence and record linkage
 
@@ -267,10 +253,9 @@ concentrated in large facilities and consolidation removes small ones, coverage
 can rise through turnover with little change inside continuing facilities.
 
 Whether it did can only be answered by following the same facilities across
-years, and how facilities are identified affects the answer. A national
-recoding mistaken for replacement would show openings and closures that did not
-happen. Forcing all records with the same site name into one facility would
-hide real replacement.
+years, and how facilities are identified affects the answer. Mistaking a
+national recoding for replacement would show openings and closures that did not
+happen.
 
 Record-linkage research treats this risk formally. In the probabilistic
 framework of Fellegi and Sunter (1969), each pair of records is classed as a
@@ -313,9 +298,9 @@ MWh/t between start-year cohorts reflect generator size or annual use.
 Within the literature reviewed here, these two questions have not been
 connected for Japan over FY2005-FY2024. Doing so needs lineages linked across
 the coding breaks, coverage measures defined on the same records, and an exact
-identity that splits gross MWh/t into its parts. This is not a claim from a
-systematic review. The methods themselves are not new, and the contribution is
-the combined diagnosis.
+identity that splits gross MWh/t into its parts and joins the two answers. This
+is not a claim from a systematic review. The methods themselves are not new,
+and the contribution is the combined diagnosis.
 
 # 3. Methodology
 
@@ -358,9 +343,8 @@ FY2005-FY2017, which is one reason the thesis analyzes gross generation.
 Reading the workbooks gives 23,599 rows. Six rows exactly duplicate another row
 and are removed before linking, which leaves 23,593 records, each describing
 one facility in one fiscal year. Facility age is the fiscal year minus the
-reported start year. The source age is missing for 36 records and negative for
-355, where the reported start year is later than the fiscal year. Negative ages
-are treated as missing in any analysis that uses age.
+reported start year. Where the reported start year is later than the fiscal
+year (355 records), age is treated as missing.
 
 ## 3.2 Linking records into stable administrative lineages
 
@@ -371,9 +355,8 @@ it does not mean that the whole fleet was replaced.
 
 The thesis therefore links records with its own procedure. A *stable
 administrative lineage* is a sequence of annual records judged to describe the
-same continuing facility. It is an administrative link. It does not claim that
-the owner, buildings, or equipment stayed the same, and it is not a verified
-physical site.
+same continuing facility. It does not claim that the owner, buildings, or
+equipment stayed the same.
 
 The procedure is deterministic. It standardizes names and identifiers and compares records only within the
 same prefecture, using name, municipality, start year, capacity, furnace
@@ -438,6 +421,14 @@ that disappear. A record can appear or disappear because of reporting or
 linking as well as construction or closure, so these groups are not treated as
 verified openings or closures. Appendix A gives the formulas.
 
+Two further checks use the reported start year. The first counts the appearing
+lineages that report a start year within the study period, and the disappearing
+lineages that had stopped processing waste by their last record. The second
+compares the share of facilities that generate by start year, above and below
+100 t/day, the minimum scale in the 1997 policy (Section 2.2). The start year
+is one of the fields used in linking, so these checks can support a reading of
+the turnover but cannot verify it.
+
 ## 3.5 RQ2: generator size, capacity factor, and utilization
 
 ### 3.5.1 Definitions and sample
@@ -500,10 +491,8 @@ moderate mismatch in reporting, and only 5 retained records have a capacity
 factor above 1. A reported age that is neither missing nor negative and a value
 for every model variable are also required. Of the 6,660 records with
 throughput and output, 149 fail at least one check, which leaves 6,511 records
-in 493 lineages. Heating value is checked for plausibility (3 to 25 megajoules
-per kilogram, MJ/kg) but is not required. Of the 6,511 records, 102 lack it and
-603 report a value outside that range. Appendix B.2 explains the bounds, and
-Appendix Table A.2 reports results under tighter and looser ones.
+in 493 lineages. Appendix B.2 explains the bounds, and Appendix Table A.2
+reports results under tighter and looser ones.
 
 ### 3.5.2 Models of generator size and capacity factor
 
@@ -549,10 +538,21 @@ reported heating value of the waste. It splits each cohort gap into a part from
 the energy content of the waste and a part from its conversion to gross
 electricity.
 
+## 3.6 Linking the two questions
+
+Gross electricity per tonne of *all* recorded waste, including the waste at
+facilities that do not generate, joins the two questions. It equals throughput
+coverage (RQ1) multiplied by gross MWh/t at the generating facilities (RQ2).
+The identity in Section 3.5.1 also holds for yearly totals, so the second term
+splits into generator size, capacity factor, and utilization. The change
+between FY2005 and FY2024 therefore divides exactly into four factors.
+Appendix A.1 gives the formula. Like the other decompositions, it shows how a
+change is made up and not what caused it.
+
 # 4. Results
 
 Sections 4.1 and 4.2 use all records, and Section 4.3 uses the records that
-pass the engineering checks (Table 2).
+pass the engineering checks (Table 2). Section 4.4 joins the two.
 
 ## 4.1 RQ1: facility counts understate the share of waste covered
 
@@ -586,19 +586,17 @@ generator. The two conditions are therefore reported separately.
 
 Counting only the 879 records with waste throughput narrows the gap between the
 facility count and the share of waste but does not remove it. Among them, 408
-report a generator, or 46.4%, and 410 report electricity output, or 46.6%. The
-result does not show that the remaining 19.9% of throughput can or should be
-equipped with generators.
+report a generator, or 46.4%, and 410 report electricity output, or 46.6%.
 
 ## 4.2 RQ1: the rise came from change in the recorded fleet
 
 Little of the 19.5-point rise in facility coverage comes from continuing
 facilities (Table 4). Among the 732 lineages observed in both FY2005 and
 FY2024, coverage rises from 29.9% to 32.1%, or 2.2 points. Two stricter groups
-show the same small change. Coverage rises by 0.9 points among the 678 lineages
-that stay in the same asset episode, and by 2.5 points among the 713 lineages
-observed in all 20 fiscal years. Of the 16 generators added on net among the
-732 lineages, 10 are in the 54 lineages that changed asset episode.
+show the same small change: 0.9 points among lineages that stay in the same
+asset episode, and 2.5 points among those observed in all 20 fiscal years. Of
+the 16 generators added on net among the 732 lineages, 10 are in the 54
+lineages that changed asset episode.
 
 **Table 4. Facility coverage in FY2005 and FY2024, by group of lineages**
 
@@ -622,7 +620,7 @@ against 64.5% of the 282 observed in FY2024 but not FY2005. The second group is
 also larger and more often runs continuously. Its median processing capacity is
 128 t/day against 50.5 t/day. In it, 61.9% of lineages have a processing
 capacity of 100 t/day or more and 80.9% report full continuous (24-hour)
-operation. In the first group both shares happen to be 35.3%.
+operation. In the first group, each share is 35.3%.
 
 An exact decomposition (Melitz & Polanec, 2015) splits the FY2005 to FY2024
 rise of 19.50 points into three parts. Lineages observed in both years
@@ -634,24 +632,70 @@ from 44.5% to 56.9%, and the share at 300 t/day or more from 15.3% to 18.3%.
 The national rise is therefore consistent with a change in the composition of
 the recorded fleet.
 
+The reported start years suggest that most of the appearing records are real
+construction or rebuilding. Of the 282 lineages observed in FY2024 but not
+FY2005, 234 (83.0%) report a start year of 2005 or later, including 167 of the
+182 with a generator. An old facility with a broken link would usually report a
+start year before 2005, as at the 732 lineages observed in both years, where
+only 66 (9.0%) report 2005 or later. Of the 586 disappearing lineages, 359
+(61.3%) report no throughput in their last record, against 8.9% of the earlier
+records of lineages observed in both years (FY2005-FY2023).
+
+Some links do appear to be missing. Of the other 48 appearing lineages, 33
+closely match a disappearing lineage (Appendix B.3). Joining them would raise
+the part from continuing lineages only from 2.19 to 2.35 points, so missed
+links of this kind do not change the result. This evidence cannot separate new
+sites from rebuilt ones or verify a closure.
+
+Whether a facility generates also depends strongly on when it started
+(Table 5). Among facilities of 100 t/day or more that processed waste in
+FY2024, 26.8% of those started before 1990 generate, against 99.3%, or 134 of
+135, of those started in 2010 or later. The older groups looked much the same
+in FY2005, when 29.2% of the pre-1990 group, 47.5% of the 1990s group, and
+83.3% of the 2000s group generated. Few existing facilities changed. Of the 152
+lineages of this size that processed waste without generating in FY2005 and
+still operated in FY2024, only 22 generate in FY2024. Below 100 t/day the
+average for new facilities hides a split. Among those started in 2010 or later,
+24 of 27 at 70-99 t/day generate, against 2 of 64 below 70 t/day.
+
+**Table 5. Records with waste throughput in FY2024, by processing capacity and start year**
+
+| Processing capacity | Start year | Records | Records that generate | Share that generate | Waste without generation (million t) | As share of all waste |
+|:--|:--|--:|--:|--:|--:|--:|
+| Under 100 t/day | Before 1990 | 47 | 1 | 2.1% | 0.43 | 1.4% |
+| | 1990-1999 | 145 | 2 | 1.4% | 0.94 | 3.1% |
+| | 2000-2009 | 62 | 7 | 11.3% | 0.50 | 1.6% |
+| | 2010 or later | 91 | 26 | 28.6% | 0.44 | 1.4% |
+| 100 t/day or more | Before 1990 | 82 | 22 | 26.8% | 1.50 | 4.9% |
+| | 1990-1999 | 185 | 100 | 54.1% | 2.03 | 6.6% |
+| | 2000-2009 | 132 | 118 | 89.4% | 0.28 | 0.9% |
+| | 2010 or later | 135 | 134 | 99.3% | 0.02 | 0.1% |
+| All records with throughput | | 879 | 410 | 46.6% | 6.14 | 19.9% |
+
+*Note.* Parts may not add to totals because of rounding.
+
+More than half of the waste processed without generation goes through older
+facilities of 100 t/day or more. The 145 such facilities that started before
+2000 processed 3.53 million tonnes. That is 57.5% of the waste without
+generation and 11.4% of all waste. Most of them are not large: 111 of the 145
+are below 200 t/day.
+
 ## 4.3 RQ2: cohorts differ mainly in generator size
 
-The RQ2 sample has 6,511 records from 493 lineages. Its median gross MWh/t is
-0.327, median generator size is 14.0 kW per t/day, median capacity factor is
-0.607, and median utilization is 0.609. The cohorts are observed over different
-years. The pre-1990 cohort falls from 66 records in FY2005 to 22 in FY2024, and
-the 2010-or-later cohort grows from 7 records in FY2010 to 156 in FY2024
-(Appendix Table A.4).
+The RQ2 sample has 6,511 records from 493 lineages. The cohorts are observed
+over different years. The pre-1990 cohort falls from 66 records in FY2005 to 22
+in FY2024, and the 2010-or-later cohort grows from 7 records in FY2010 to 156
+in FY2024 (Appendix Table A.4).
 
 Start-year cohorts differ much more in generator size than in capacity factor
-(Table 5). Median generator size rises from 5.33 kW per t/day for facilities
+(Table 6). Median generator size rises from 5.33 kW per t/day for facilities
 started before 1990 to 20.59 for those started in 2010 or later. Median gross
 MWh/t rises in parallel, from 0.145 to 0.475. Median capacity factor varies
 much less and shows no steady trend: it is lowest in the 2000s cohort (0.561)
 and highest in the newest (0.664). Median utilization is lower in each older
 cohort.
 
-**Table 5. Medians in the RQ2 sample by start-year cohort**
+**Table 6. Medians in the RQ2 sample by start-year cohort**
 
 | Cohort | Records | Generator size (kW per t/day) | Capacity factor | Utilization | Gross MWh/t |
 |:--|--:|--:|--:|--:|--:|
@@ -671,14 +715,14 @@ A facility with 1% more processing capacity has about 1.5% more installed
 electrical capacity (elasticity 1.532, 95% CI 1.447-1.617).
 
 Capacity factor needs more care, because the size of the difference depends on
-what is held fixed. Two things move it in opposite directions. With the same
-heat from the waste, a smaller generator runs closer to the maximum output it
-is built for, which raises capacity factor. Lower utilization goes with a lower
-capacity factor in the capacity-factor model. The older cohorts have both
-smaller generators and lower utilization (Table 5). Table 6 therefore sets
-three comparisons side by side.
+what is held fixed. Two things move it in opposite directions. Capacity factor
+is output divided by what the generator would produce at full rating, so for
+the same output a smaller generator has a higher capacity factor. Lower
+utilization, on the other hand, goes with a lower capacity factor. The older
+cohorts have both smaller generators and lower utilization (Table 6). Table 7
+therefore sets three comparisons side by side.
 
-**Table 6. Capacity factor by start-year cohort under three comparisons**
+**Table 7. Capacity factor by start-year cohort under three comparisons**
 
 | Cohort | Median capacity factor | Same processing capacity, technology, and year | Also the same utilization |
 |:--|--:|--:|--:|
@@ -694,36 +738,34 @@ capacity, technology, furnace count, and fiscal year. The last column adds
 utilization (Appendix Table A.1).
 
 The medians are lower in every older cohort, but they do not compare like with
-like. The cohorts differ in facility size, technology, and the years in which
-they are observed. The middle column removes those differences. The two oldest
-cohorts are then within about 2% of the newest, and both CIs include zero, so
-neither differs clearly from it. The 2000s cohort is 9.0% lower (95% CI
-3.3%-14.3% lower). The last column also holds utilization fixed. At the same
-utilization, capacity factors are 35.3% higher for the pre-1990 cohort (95% CI
-24.6%-46.8%) and 22.0% higher for the 1990s cohort (14.4%-30.0%). The 2000s
-cohort then does not differ: its estimate is 1.5% higher, with a CI from 4.1%
-lower to 7.4% higher. The two columns differ because the older cohorts run at
-lower utilization, which goes with a lower capacity factor. In the two oldest
-cohorts that roughly offsets the higher capacity factor of a smaller generator.
+like, because the cohorts differ in facility size, technology, and the years in
+which they are observed. The middle column removes those differences. The two
+oldest cohorts are then within about 2% of the newest, and both CIs include
+zero. The 2000s cohort is 9.0% lower. The last column also holds utilization
+fixed. Capacity factors are then 35.3% and 22.0% higher in the two oldest
+cohorts, and the 2000s cohort no longer differs clearly. The two columns differ
+because the older cohorts run at lower utilization, which goes with a lower
+capacity factor. In the two oldest cohorts that roughly offsets the higher
+capacity factor of a smaller generator.
 
 The answer to RQ2 on capacity factor is therefore that the two oldest cohorts'
 generators are not used less than those of the newest cohort under either
-adjusted comparison. Only the size of the difference changes, and at equal
-utilization they are used more fully. The 2000s cohort's generators are used
-somewhat less unless utilization is held fixed. In every older cohort and under
-both comparisons, the capacity-factor difference is smaller than the
-generator-size difference. The higher values at equal utilization partly
-reflect the smaller generators and do not by themselves show better operation.
+adjusted comparison. The 2000s cohort's generators are used somewhat less
+unless utilization is held fixed. In every older cohort and under both
+comparisons, the capacity-factor difference is smaller than the generator-size
+difference. The higher values at equal utilization partly reflect the smaller
+generators and do not by themselves show better operation.
 
-The decomposition puts the three parts together (Table 7). Each part is a
+The decomposition puts the three parts together (Table 8). Each part is a
 difference in logarithms from the 2010-or-later cohort, with processing
 capacity, technology, and year held fixed. The utilization column is shown with
 its sign reversed, because higher utilization lowers gross MWh/t, so the three
-columns sum exactly to the total gap. The generator-size column is the result
-above in different units: a log difference of -1.565 is 79.1% lower. The
-capacity-factor column is the middle column of Table 6 in logarithms.
+columns sum exactly to the total gap before rounding. The generator-size column
+is the result above in different units: a log difference of -1.565 is 79.1%
+lower. The capacity-factor column is the middle column of Table 7 in
+logarithms.
 
-**Table 7. Decomposition of cohort differences in log gross MWh/t**
+**Table 8. Decomposition of cohort differences in log gross MWh/t**
 
 | Cohort | Generator size | Capacity factor | Utilization (sign reversed) | Total gap | Total gap in percent |
 |:--|--:|--:|--:|--:|--:|
@@ -741,7 +783,7 @@ For the 2000s cohort, generator size is 98% of the gap, and its lower capacity
 factor (-0.094) and lower utilization (shown as +0.089) nearly cancel. Figure 2
 shows the model results and the decomposition together.
 
-![Figure 2. Differences between start-year cohorts in the 6,511 records from 493 lineages that pass the engineering checks. Older cohorts have smaller generators, by 23.5% to 79.1% (Panel A), and generator size is the largest part of each gap in gross MWh/t (Panel C). Panel A shows adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity at the same processing capacity, which is generator size. Panel B shows the same for capacity factor at equal utilization. Panel C splits each cohort's difference in log gross MWh/t into generator size, capacity factor, and utilization, and the short vertical mark is the total gap. Its capacity-factor part does not hold utilization fixed, so it differs from Panel B (Table 6). Utilization is shown with its sign reversed, as in Table 7, and a log difference of -0.69 is a halving. Bars are 95% confidence intervals clustered by lineage. A smaller generator runs closer to its maximum output, so the higher capacity factors in Panel B do not by themselves show better operation.](../../figures/thesis_cohort_components.png)
+![Figure 2. Differences between start-year cohorts in the 6,511 records from 493 lineages that pass the engineering checks. Older cohorts have smaller generators, by 23.5% to 79.1% (Panel A), and generator size is the largest part of each gap in gross MWh/t (Panel C). Panel A shows adjusted percentage differences from the 2010-or-later cohort in installed electrical capacity at the same processing capacity, which is generator size. Panel B shows the same for capacity factor at equal utilization. Panel C splits each cohort's difference in log gross MWh/t into generator size, capacity factor, and utilization, and the short vertical mark is the total gap. Its capacity-factor part does not hold utilization fixed, so it differs from Panel B (Table 7). Utilization is shown with its sign reversed, as in Table 8, and a log difference of -0.69 is a halving. Bars are 95% confidence intervals clustered by lineage. For the same output a smaller generator has a higher capacity factor, so the higher values in Panel B do not by themselves show better operation.](../../figures/thesis_cohort_components.png)
 
 The ordering holds in all eight robustness checks: generator size is the
 largest part of every gap (Appendix Table A.2). The gaps are also not explained
@@ -754,50 +796,95 @@ those records (Appendix Table A.3).
 Two further checks bear on what the cohort gaps mean. First, generator size
 hardly changes within a lineage. The correlation between a lineage's rank in
 one year and its rank in the next is 0.995 for generator size, against 0.873
-for capacity factor (Appendix B.3). The generator-size gap between cohorts is
-therefore unlikely to reflect aging. Second, the pre-1990 cohort shrinks over
-the period, so survival could matter. Keeping only the 401 lineages still in
-the sample in FY2024 leaves the gaps almost unchanged, at -1.21, -0.70, and
+for capacity factor (Appendix B.3). Installed capacity is also a rated figure,
+which does not fall as equipment wears. The generator-size gap between cohorts
+is therefore unlikely to reflect aging. Second, the pre-1990 cohort shrinks
+over the period, so survival could matter. Keeping only the 401 lineages still
+in the sample in FY2024 leaves the gaps almost unchanged, at -1.21, -0.70, and
 -0.27 (Appendix Table A.2). The check cannot cover facilities that left the
 records before FY2005.
+
+## 4.4 Both questions: electricity per tonne of all waste almost doubled
+
+The two answers meet in one national figure. In FY2005 the fleet generated
+0.171 MWh for every tonne of recorded waste, including the waste at facilities
+that do not generate. In FY2024 it generated 0.338 MWh, almost twice as much.
+Gross generation rose by 53%, from 6.8 to 10.4 million MWh, while recorded
+waste fell by more than a fifth, from 39.8 to 30.8 million tonnes. The
+generation figures use the records that pass the checks of Section 3.5.1, and
+the waste figures use all records. Table 9 divides the rise into its four
+factors.
+
+**Table 9. Gross electricity per tonne of all recorded waste, and the factors that make up its rise**
+
+| Factor | FY2005 | FY2024 | Ratio | Share of the rise |
+|:--|--:|--:|--:|--:|
+| Throughput coverage | 59.4% | 79.7% | 1.34 | 43.1% |
+| Generator size (kW per t/day) | 13.90 | 18.42 | 1.33 | 41.3% |
+| Capacity factor | 0.556 | 0.533 | 0.96 | -6.1% |
+| Utilization (ratio inverted) | 0.643 | 0.555 | 1.16 | 21.7% |
+| Gross MWh per tonne of all waste | 0.171 | 0.338 | 1.98 | 100.0% |
+
+*Note.* Each value is calculated from totals over the generating records whose
+gross MWh/t and capacity factor are within the Section 3.5.1 bounds: 267 in
+FY2005 and 404 in FY2024. Coverage is therefore slightly below the 60.5% and
+80.1% of Section 4.1. The four ratios multiply to the total before rounding.
+Capacity factor is output relative to the maximum output of the generators, and
+utilization is waste handled relative to processing capacity. The utilization
+ratio is inverted because lower utilization raises MWh per tonne. The share of
+the rise is each factor's part of the change in logarithms.
+
+Wider coverage and larger generators are the two main factors, and they
+contribute about equally. Coverage multiplies the national figure by 1.34 and
+generator size by 1.33, and together they make up 84% of the rise. Lower
+utilization adds 22%. With the same generator size and capacity factor,
+handling less waste relative to processing capacity means more electricity per
+tonne. Utilization fell because processing capacity at the generating
+facilities grew by 21% while the waste they handled grew by 4%. Fuller use of
+the generators did not add to the rise, because the capacity factor is slightly
+lower in FY2024. These shares do not depend on the two end years alone. With
+three-year averages at each end, coverage is 41.6% of the rise, generator size
+40.2%, utilization 18.0%, and capacity factor 0.2% (Appendix B.3).
+
+Both main factors rose mostly through a changing fleet. The method of
+Section 4.2 attributes 67% of the rise in throughput coverage and 70% of the
+rise in generator size to appearing and disappearing records. For the national
+figure as a whole the share is 55%, and the lineages observed in both years
+supply the other 45%. Records observed only in FY2005 generated 0.107 MWh per
+tonne of waste, against 0.460 for those observed only in FY2024. The lineages
+observed in both years rose from 0.202 to 0.277, mainly because their waste
+fell by 24% while their generation rose by 5%.
 
 # 5. Discussion
 
 ## 5.1 Answers to the research questions
 
-Table 8 sets three common readings of the fleet beside what the evidence
-supports.
-
-**Table 8. Common readings of the fleet and what the evidence supports**
-
-| Common reading | What the evidence shows | What can be concluded |
-|:--|:--|:--|
-| “Only about 41% generate, so electricity recovery reaches little waste.” | Facilities with electricity output handle 80.1% of recorded throughput, and facilities with a generator hold 70.5% of processing capacity. | The facility count is incomplete. Generation is concentrated in the larger or more heavily used facilities. |
-| “The 19.5-point rise means that many existing facilities added generators.” | The rise is 2.2 points among the 732 lineages observed in both years. | Most of the rise reflects a change in the recorded fleet: appearing and disappearing records supply 17.3 of the 19.5 points. They are not verified openings or closures. |
-| “Newer cohorts produce more per tonne because they are operated better.” | After adjustment, older cohorts have 23.5% to 79.1% less installed capacity. After the same adjustment, capacity factors in the two oldest cohorts match the newest, and the 2000s cohort is 9.0% lower. Generator size is the largest part of each gap in log gross MWh/t. | The gap lies mainly in what is installed, not in how it is used. A larger generator is a difference in design, which these data cannot separate from higher design efficiency. The decomposition is descriptive, not causal. |
-
-**RQ1: coverage depends on what is counted.** In FY2024, 41.1% of records
-report a generator, yet facilities with electricity output handle 80.1% of
-recorded throughput. Generation is therefore concentrated in the larger or more
-heavily used facilities. This does not mean that 80.1% of waste becomes
-electricity. Over time, facility coverage rises by 19.5 percentage points
-across all records but by only 2.2 points among the 732 lineages observed in
-both years. The rise is consistent with generators arriving with new or rebuilt
-facilities and rarely being added to existing equipment.
+**RQ1: coverage depends on what is counted, and it rose with a changing
+fleet.** About four in ten facility records report a generator, but the
+facilities that generate handle about eight in ten tonnes. A low facility share
+therefore does not mean that electricity recovery reaches little of the waste.
+The 19.5-point rise since FY2005 also does not mean that many existing
+facilities added generators. Appearing and disappearing records supply 17.3 of
+the 19.5 points. Most of the appearing records with a generator report a start
+year inside the period, which is consistent with generators arriving with new
+or rebuilt facilities.
 
 **RQ2: cohorts differ in what is installed more than in how it is used.** Older
-start-year cohorts have 23.5% to 79.1% less installed electrical capacity after
-adjustment. After the same adjustment, capacity factors in the two oldest
-cohorts match the newest, and the 2000s cohort is 9.0% lower. Under the same
-adjustments, generator size is the largest part of every older cohort's gap in
-gross MWh/t. Gross MWh/t should therefore not be read as a single score of
-operating efficiency. The evidence separates design from operation. It does not
-show that newer facilities are no more efficient, because a larger generator
-for the same waste is itself a design improvement.
+cohorts generate less per tonne mainly because their generators are 23.5% to
+79.1% smaller after adjustment. The generators of the two oldest cohorts are
+not used less than those of the newest. Gross MWh/t should therefore not be
+read as a single score of operating efficiency. Newer facilities may still be
+more efficient, because a larger generator for the same waste can reflect a
+more efficient design. These data cannot separate the two.
 
-The two answers form one diagnosis. RQ1 shows where electricity recovery sits
-within the fleet, and RQ2 describes the differences among the facilities that
-generate.
+**Together, the two answers account for most of one change.** Electricity per
+tonne of all waste almost doubled. A larger share of a shrinking waste stream
+went to generating facilities, and those facilities had larger generators. The
+two changes contributed about equally (Table 9). Fuller use of the generators
+contributed little. Both main factors rose mostly through appearing and
+disappearing records, which points to what is built more than to how it is run.
+The facilities observed in both years supply 45% of the national rise, mainly
+because they handled less waste. The split is descriptive, not causal.
 
 ## 5.2 Relation to prior research
 
@@ -806,32 +893,29 @@ have documented elsewhere. Cui et al. (2026) sort 975 Chinese facilities with
 2,151 incinerators into three efficiency tiers and find that 38% of facilities
 operate only for disposal. Energy efficiency, counting both electricity and
 heat, is about 36% higher in super-large incinerators (over 750 t/day) than in
-small ones (under 300 t/day). This thesis finds the Japanese counterpart in
-coverage: fewer than half of facility records report a generator, yet the
-generating facilities handle most of the waste. Sasao (2018) likewise finds
-that processing capacity raises both heat and electricity output at Japanese
-incinerators, and that 24-hour operation raises electricity output. The
-hierarchy therefore runs from how efficiently large facilities recover energy
-to whether small ones recover electricity at all.
+small ones (under 300 t/day). The Japanese counterpart is in coverage. Sasao
+(2018) likewise finds that processing capacity raises both heat and electricity
+output at Japanese incinerators, and that 24-hour operation raises electricity
+output. The hierarchy therefore runs from how efficiently large facilities
+recover energy to whether small ones recover electricity at all.
 
 Liu et al. (2025) show for China that expanding capacity reduced emissions
 relative to landfill but left facilities carbon-intensive, because plastic
-content in waste has grown and efficiency gains have been limited. The
-comparison of FY2005 and FY2024 gives a Japanese view of the same distinction
-between expansion and effectiveness: facility coverage rose substantially
-across all records but only slightly among the lineages observed in both years.
+content in waste has grown and efficiency gains have been limited. Japan
+followed a different path. Recorded waste fell by more than a fifth between
+FY2005 and FY2024, while gross electricity per tonne of all waste almost
+doubled (Section 4.4).
 
-Japanese consolidation policy is a plausible explanation for that turnover. The
-notices reviewed in Section 2.2 promoted continuous facilities of 300 t/day or
-more, with 100 t/day as the minimum (Ministry of Health and Welfare Japan,
-1997; Ministry of the Environment Japan, 2019). A further notice in 2024
-reports a fall to 1,016 incinerators by FY2022. About 60% of facilities were
-then at 100 t/day or more, and average capacity was 172 t/day (Ministry of the
-Environment Japan, 2024). It recommends 300 t/day or more where feasible.
+Japanese consolidation policy is a plausible explanation for the turnover in
+the records. The notices reviewed in Section 2.2 promoted continuous facilities
+of 300 t/day or more, with 100 t/day as the minimum (Ministry of Health and
+Welfare Japan, 1997; Ministry of the Environment Japan, 2019). A further notice
+in 2024 reports a fall to 1,016 incinerators by FY2022. About 60% of facilities
+were then at 100 t/day or more, and average capacity was 172 t/day (Ministry of
+the Environment Japan, 2024).
 
-The groups in Table 4 match this direction. The lineages observed only in
-FY2005 were mostly small and rarely had a generator, while those observed only
-in FY2024 are larger and mostly have one (Section 4.2). This is what the
+The groups in Table 4 match this direction. Small facilities without generators
+left the records and larger ones with generators appeared, which is what the
 replacement of small facilities by larger ones would produce. The movement is
 toward the 100 t/day minimum more than the 300 t/day target, because the share
 of records at 300 t/day or more rose by only three points. The records do not
@@ -846,48 +930,45 @@ efficiency depends on uncertain calorific values. There, three incinerator
 replacements raised overall gross thermal efficiency from 0.145 to 0.155, an
 increase of 6.9%.
 
-The national pattern in this thesis points the same way. Facilities started
-before 1990 have about 79% less installed generating capacity than facilities
-started in 2010 or later at the same processing capacity, yet after the same
-adjustment their capacity factors are not lower. The pattern is consistent with
-improvement coming mainly through replacement, as the changes in design
-standards reviewed in Section 2.2 would predict, and less through fuller use of
-existing generators. The comparison cannot fully separate design from aging and
-survival (Section 5.4), but its direction matches both the Tokyo case and the
-national design guidance.
+The national pattern points the same way. Appearing and disappearing records
+supply more than half of the rise in electricity per tonne of all waste, and
+the capacity factor did not rise (Section 4.4). Rising design standards
+(Section 2.2) would predict this pattern.
 
 The persistence of generator size connects these findings to the lock-in
 literature (Seto et al., 2016; Unruh, 2000). Generator size is the most stable
-part in the data. The correlation between a lineage's rank in one year and its
-rank in the next is 0.995 (Section 4.3). The 2024 notice makes the same point
-about the future. Facilities built now may operate until about 2050, so they
-should allow for future technologies such as carbon capture, utilization and
-storage (Ministry of the Environment Japan, 2024).
+part in the data (Section 4.3). The 2024 notice makes the same point about the
+future. Facilities built now may operate until about 2050, so they should allow
+for future technologies such as carbon capture, utilization and storage
+(Ministry of the Environment Japan, 2024).
 
 ## 5.3 Implications for research, practice, and society
 
 The main implication concerns timing. Generators rarely appear at continuing
-facilities, and generator size hardly changes once a facility is running. In an
-incineration-heavy system, the decisions that most shape electricity recovery
-therefore appear to be made when a facility is built or rebuilt. This reading
-rests on descriptive evidence and is not a tested effect.
+facilities, almost every facility of 100 t/day or more started since 2010 has
+one in use, and generator size hardly changes once a facility is running. In an
+incineration-heavy system, whether a facility generates, and with how large a
+generator, therefore appears to be settled mainly when it is built or rebuilt.
+This reading rests on descriptive evidence and is not a tested effect.
 
-**For research.** Earlier studies analyze system outcomes, facility
-performance, and Japanese waste-to-energy policy, but these questions do not
-use the same sample or the same comparison group. The thesis shows that the two
-questions can be studied together while their samples are kept apart, and that
-linking facility records is part of the research design.
+**For research.** Coverage and generator performance can be studied together
+while their samples are kept apart, and one identity joins the answers. Linking
+facility records across coding breaks is part of that research design.
 
 **For practice.** Monitoring should report facility, throughput, and capacity
 coverage together. The Ministry's headline count, 41.9% of incinerators with
 power-generation equipment, could be published alongside throughput coverage.
 In FY2024 the 469 facilities that processed waste without generating handled
-6.14 million tonnes, or 19.9% of recorded waste. That is the most that further
-expansion of generation could reach, not an estimate of what is feasible.
-Prefectural consolidation plans, which target continuous facilities of 300
-t/day or more, could be monitored with the same three measures. Generating
-facilities should be compared at the same generator size and start-year cohort
-before a difference in gross MWh/t is read as an operating gap.
+6.14 million tonnes, or 19.9% of recorded waste. That is the most that wider
+coverage could reach, not an estimate of what is feasible. More than half of it
+goes through the 145 non-generating facilities of 100 t/day or more that
+started before 2000 (Table 5). They are at least 25 years old, so generation
+could be considered when their renewal or merger is planned. The records do not
+show which of them will be rebuilt, merged, or closed. Prefectural
+consolidation plans, which target continuous facilities of 300 t/day or more,
+could be monitored with the same three measures. Generating facilities should
+be compared at the same generator size and start-year cohort before a
+difference in gross MWh/t is read as an operating gap.
 
 These implications are diagnostic and do not rank projects. Whether a
 municipality should build, replace, coordinate, maintain, or retire a facility
@@ -896,10 +977,8 @@ heat demand, and emissions controls.
 
 **For society.** Recovering electricity can reduce wasted combustion heat, but
 it does not make waste prevention, reuse, and recycling unnecessary. Clear
-measurement keeps a high throughput coverage from being presented as proof
-that the system is environmentally optimal. It also avoids treating every
-non-generating facility as an equally feasible opportunity, because local
-waste supply, costs, grid access, and alternative treatment are not observed.
+measurement keeps a high throughput coverage from being presented as proof that
+the system is environmentally optimal.
 
 ## 5.4 Limitations and future research
 
@@ -914,9 +993,12 @@ the study period also overlap the nationwide wave of municipal mergers known as
 the Heisei mergers. These changed municipality codes and names, so matching on
 municipality may miss or misassign some links in merged areas. A blinded packet
 for a second reviewer has been prepared, but the review has not been completed,
-so the linkage has not been validated independently. This limitation applies to
-the split of the rise in coverage. It does not apply to the annual coverage
-figures, which use no linking.
+so the linkage has not been validated independently. The reported start years
+support the reading of the turnover (Section 4.2), but they come from the same
+records. A search for missed links finds 33 likely cases, which would change
+the results little (Appendix B.3). This limitation applies to the split of the
+rise in coverage. It does not apply to the annual coverage figures, which use
+no linking.
 
 **Start-year cohorts combine design, aging, and survival.** The reported start
 year is not an equipment date. It can reflect original design, later equipment,
@@ -924,9 +1006,10 @@ reporting practice, waste, and municipal context together. The 2010-or-later
 cohort also enters the data only from FY2010, while older cohorts span more of
 the study period and the pre-1990 cohort shrinks from 66 records to 22
 (Appendix Table A.4). Fiscal-year indicators allow comparison within the years
-where cohorts overlap, but they cannot remove selective survival, unrecorded
-replacement, or cohort-specific reporting. The adjusted differences are
-therefore not measures of physical depreciation or of technology effects.
+where cohorts overlap, but they cannot remove selective survival (which also
+affects Table 5), unrecorded replacement, or cohort-specific reporting. The
+adjusted differences are therefore not measures of physical depreciation or of
+technology effects.
 
 **The results are descriptive.** Throughput, capacity factor, maintenance, and
 output are determined together within a year, and the control variables do not
@@ -961,33 +1044,33 @@ Japan's municipal incineration fleet looks different depending on what is
 measured. The facility count hides the volume. In FY2024, 41.1% of records
 report a generator, yet facilities that generate electricity handle 80.1% of
 throughput, and facilities with a generator hold 70.5% of processing capacity.
-This does not mean that 80.1% of waste becomes electricity. It means that 19.9%
-of waste is processed with no electricity recovery, which is the upper limit
-for further expansion and not an estimate of what is feasible.
+The other 19.9% of waste is processed with no electricity recovery. That is the
+most that wider coverage could reach, and more than half of it goes through
+older facilities of 100 t/day or more.
 
-Two further findings describe how the fleet reached this point. Facility
-coverage rose by 19.5 points from FY2005, but by only 2.2 points among lineages
-observed in both years, which is consistent with a change in the composition of
-the recorded fleet. Among the facilities that generate, older start-year
-cohorts have smaller generators, by 23.5% to 79.1% after adjusting for facility
-size, technology, and year. After the same adjustment, capacity factors in the
-two oldest cohorts match the newest, and the 2000s cohort is 9.0% lower.
-Generator size is the largest part of every older cohort's gap in gross MWh/t.
+Three further findings describe how the fleet reached this point. First,
+facility coverage rose by 19.5 points from FY2005, but by only 2.2 points among
+lineages observed in both years. Most of the rise therefore came from a change
+in the recorded fleet. Second, among the facilities that generate, older
+start-year cohorts have generators 23.5% to 79.1% smaller after adjustment.
+Generator size is the largest part of every older cohort's gap in gross MWh/t,
+and the two oldest cohorts do not use their generators less. Third, electricity
+per tonne of all waste almost doubled, and wider coverage and larger generators
+account for about equal parts of the rise.
 
-Together the findings suggest that electricity recovery is shaped mainly when a
-facility is built or rebuilt. Monitoring should therefore report coverage by
-facilities, by throughput, and by capacity together, and plans for replacement
-and consolidation are where electricity recovery is most likely to change. The
-contribution is this combined diagnosis: it links records into lineages before
-comparing facilities over time, separates the facility count from the waste
-covered, and separates what is installed from how much it is used. None of
-these associations is causal.
+Together the findings suggest that whether a facility generates, and with how
+large a generator, is settled mainly when it is built or rebuilt. Plans for
+replacement and consolidation are therefore where electricity recovery is most
+likely to change. Because the facility count hides the volume, monitoring
+should report coverage by facilities, by throughput, and by capacity together.
+The contribution is this combined diagnosis: it links records into lineages
+before comparing facilities over time, separates the facility count from the
+waste covered, and separates what is installed from how much it is used. One
+national figure joins the two. None of these associations is causal.
 
-Future research should verify appearing and disappearing records against
-commissioning and closure records, and examine first generator installation at
-existing facilities. It should add data on net export, useful heat, and cost.
-Once policy exposure is observed, it should evaluate the effects of feed-in
-tariffs, subsidies, and facility consolidation.
+The next steps are to verify appearing and disappearing records against
+commissioning and closure records, and to add data on net export, useful heat,
+and cost.
 
 # Acknowledgements
 
@@ -1250,7 +1333,7 @@ P_t^{throughput}=\frac{\sum_i W_{it}I_{it}^{G}}{\sum_i W_{it}},\qquad
 P_t^{design}=\frac{\sum_i C_{it}I_{it}^{K}}{\sum_i C_{it}}.
 \]
 
-The fleet identity used in Appendix B.3, where *valid* marks the records
+The national split in Section 4.4 and Appendix B.3, where *valid* marks the records
 described there, is
 
 \[
@@ -1258,6 +1341,20 @@ described there, is
 =\left(\frac{\sum_i W_{it}^{valid}}{\sum_i W_{it}}\right)
 \left(\frac{\sum_i G_{it}^{valid}}{\sum_i W_{it}^{valid}}\right).
 \]
+
+The second factor follows the Section 3.5.1 identity, with each ratio taken
+over yearly totals:
+
+\[
+\frac{\sum_i G_{it}^{valid}}{\sum_i W_{it}^{valid}}=0.024\,\frac{D_tF_t}{U_t},\quad
+D_t=\frac{\sum_i K_{it}^{valid}}{\sum_i C_{it}^{valid}},\quad
+F_t=\frac{\sum_i G_{it}^{valid}}{8.76\sum_i K_{it}^{valid}},\quad
+U_t=\frac{\sum_i W_{it}^{valid}}{365\sum_i C_{it}^{valid}}.
+\]
+
+Table 9 reports each ratio of FY2024 to FY2005. A factor's share of the rise is
+the logarithm of its ratio, with the sign reversed for utilization, divided by
+the logarithm of the total ratio.
 
 The installed-capacity and capacity-factor models are
 
@@ -1337,13 +1434,13 @@ and log installed capacity.
 | Log gross generation (MWh) | Log installed capacity | 0.576 | 0.038 | 0.502 to 0.650 | 0.914 |
 
 Table A.1 reports the focal coefficients of the two Section 3.5.2 models and of a
-third model of gross generation. The decomposition's coefficients are in Tables 6 and 7.
+third model of gross generation. The decomposition's coefficients are in Tables 7 and 8.
 Furnace-group, facility-group, furnace-count, fiscal-year, and intercept
 coefficients are nuisance adjustments rather than results of this thesis. Section 3.5 defines the models and variables. Percentages in the main text are calculated from unrounded coefficients, so converting the rounded values in Table A.1 can differ in the last digit.
 
 ## A.3 Checks on the cohort gaps
 
-Table A.2 repeats the decomposition of Table 7 under eight checks. Each cell
+Table A.2 repeats the decomposition of Table 8 under eight checks. Each cell
 gives the total gap from the 2010-or-later cohort and, in parentheses, the
 generator-size part. The checks split the study period, weight each lineage
 equally, drop the lineages with a narrow-margin link, drop the lineages whose
@@ -1366,14 +1463,16 @@ the conservative and broad bounds of Appendix B.2. Generator size is the largest
 | Broad engineering bounds | 6,535 | 496 | -1.25 (-1.57) | -0.69 (-0.89) | -0.27 (-0.27) |
 
 Table A.3 uses the 5,806 records with a reported heating value between 3 and 25
-MJ/kg. The gross thermal conversion ratio is gross MWh/t multiplied by 3.6 and
-divided by the heating value in MJ/kg. The gap in log gross MWh/t is therefore
-the sum of a conversion-ratio part and a heating-value part. Heating value
-differs little between cohorts. The parts change by less than 0.01 when FY2005
-and FY2006 are dropped; in those years the processing code may convert the
-reported values from kcal/kg. The ratio is gross electricity over the reported
-energy content of the waste. It is not a verified plant efficiency, because the
-heating value is self-reported and its measurement basis is not documented.
+megajoules per kilogram (MJ/kg). Of the 6,511 records, 102 lack it and 603
+report a value outside that range. The gross thermal conversion ratio is gross
+MWh/t multiplied by 3.6 and divided by the heating value in MJ/kg. The gap in
+log gross MWh/t is therefore the sum of a conversion-ratio part and a
+heating-value part. Heating value differs little between cohorts. The parts
+change by less than 0.01 when FY2005 and FY2006 are dropped; in those years the
+processing code may convert the reported values from kcal/kg. The ratio is
+gross electricity over the reported energy content of the waste. It is not a
+verified plant efficiency, because the heating value is self-reported and its
+measurement basis is not documented.
 
 **Table A.3. Heating value and the cohort gaps, on the 5,806 records with a plausible reported heating value**
 
@@ -1526,13 +1625,32 @@ association between utilization and electrical capacity factor. Those checks
 strengthen the component description but do not resolve simultaneous changes in
 throughput, maintenance, installed capacity, and output.
 
-The records with a generator and output also give a figure for the whole fleet.
-In FY2024, 404 of them have gross MWh/t and capacity factor inside the Section
-3.5.1 bounds. These records cover 79.7% of FY2024 throughput, and their
-throughput-weighted gross MWh/t is 0.425. Before rounding, the product of the
-two is 0.338 MWh per tonne across the whole fleet, which equals their gross
-generation divided by all recorded throughput. The RQ2 sample keeps 401 of the
-404; the other three report a start year after FY2024.
+The national split in Section 4.4 uses the records with a generator,
+throughput, and output whose gross MWh/t and capacity factor are inside the
+Section 3.5.1 bounds. The 267 such records in FY2005 cover 59.4% of throughput,
+with a throughput-weighted gross MWh/t of 0.288. The 404 in FY2024 cover 79.7%,
+with 0.425. Before rounding, the products are 0.171 and 0.338 MWh per tonne of
+all waste. Using every record with throughput and output instead (274 and 410)
+gives 0.178 and 0.339, a ratio of 1.90. Coverage is then 43.7% of the rise,
+generator size 40.0%, utilization 22.9%, and capacity factor -6.6%. Other end
+years give the same two main factors. With three-year averages, FY2005-FY2007
+against FY2022-FY2024, the ratio is 1.83. Starting from any single year between
+FY2006 and FY2010, coverage is 40.8% to 43.0% of the rise to FY2024 and
+generator size 35.1% to 39.8%. The capacity-factor part varies more, from -3.8%
+to 16.4%, because the capacity factor fell between FY2005 and FY2009 and then
+partly recovered. The RQ2 sample keeps 401 of the 404 records in FY2024; the
+other three report a start year after FY2024.
+
+The possible missed links in Section 4.2 pair an appearing lineage with a
+disappearing one. Both are in the same prefecture and report the same start
+year and furnace count. Their processing capacities are within 2%, and the
+first record of one comes one to four years after the last record of the other.
+The search finds 33 pairs. In 25 of them the municipality code also changed, as
+a municipal merger would cause. The same search with start years shifted by two
+or three years finds at most two pairs. Joining the 33 pairs gives 765 lineages
+in both years, 249 appearing, and 553 disappearing. The 19.50-point rise then
+splits into 2.35, 9.23, and 7.92 points. The pairs have not been reviewed, so
+the main results keep the original links.
 
 ## B.4 Source workbook provenance
 
