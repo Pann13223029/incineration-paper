@@ -24,7 +24,7 @@ No headline result changed.
 
 The questions ask where a change or a difference lies. They avoid "why" and "because", since the records
 show no causes. They say "share" and not "number", because the share is what the exact split divides.
-The author and the supervisor still have to approve the final wording.
+The author approved this wording on 26 December 2026. The supervisor still has to approve it.
 
 ## Words
 
