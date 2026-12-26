@@ -29,3 +29,8 @@ national rise in electricity per tonne.
 ## 4. Terms of use
 
 The e-Stat terms page (CC BY 4.0 statement) could not be opened directly.
+
+## 5. Slide 16
+
+The average sizes of 109, 161 and 172 t/day come from the Ministry's 2019 and 2024 notices. They are on slide 16
+only, not in the thesis. Open both notices and confirm the years and the figures.

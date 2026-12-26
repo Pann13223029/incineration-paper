@@ -125,6 +125,9 @@ with its 95% confidence interval.
 | same_start_median_generator_size_change_pct |   0.000 |  173 |
 | same_start_generator_size_changed_over_5pct |  47.000 |  173 |
 | same_start_generator_size_up_over_5pct      |  34.000 |  173 |
+| same_start_median_mwh_per_t_change_pct      |  17.799 |  173 |
+| same_start_median_waste_change_pct          | -20.879 |  173 |
+| same_start_correlation_mwh_per_t_with_waste |  -0.031 |  173 |
 
 ## 5. Further checks
 

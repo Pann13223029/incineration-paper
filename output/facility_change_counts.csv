@@ -134,6 +134,7 @@ no_waste_fy2024_no_reason,5,135
 active_capacity_coverage_fy2024_pct,75.41324967,879
 no_generation_some_heat_use,293,469
 no_generation_some_heat_use_share_of_waste_pct,15.20246752,293
+no_generation_onsite_hot_water,284,293
 no_generation_offsite_heat,64,469
 no_generation_offsite_heat_share_of_waste_pct,4.449307344,64
 no_generation_no_heat_use,176,469

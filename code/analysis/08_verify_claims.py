@@ -1747,6 +1747,9 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             f"Use is then {min(use_without):.0f}% to {max(use_without):.0f}% lower at the older facilities",
             f"Among the {start('same_start_median_generator_size_change_pct', 'of')} histories followed from FY2005 to FY2024 with no "
             "reported rebuild, the median change in generator size is zero",
+            f"At {start('same_start_generator_size_changed_over_5pct')} of them it changed by more than 5% (Appendix A.4)",
+            f"the median rise is {starts.loc['same_start_median_mwh_per_t_change_pct', 'value']:.0f}%",
+            f"(correlation {starts.loc['same_start_correlation_mwh_per_t_with_waste', 'value']:.2f})",
             f"In {start('same_start_generator_size_changed_over_5pct')} of them it changed by more than 5%, and in "
             f"{start('same_start_generator_size_up_over_5pct')} of the {start('same_start_generator_size_changed_over_5pct')} it rose",
             f"with {start('newest_start_year_records_fy2005_to_fy2014', 'of')} records, "
@@ -2165,7 +2168,7 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
             f"({pct('appearing_reported_new')}) as new after FY2005, and {n('disappearing_reported_closed')} of the "
             f"{of('disappearing_reported_closed')} gone from them ({pct('disappearing_reported_closed')}) as closed",
             f"Among facilities last seen since then, the share is {pct('disappearing_reported_closed_when_markable')}",
-            f"Only about {v('random_cut_later_part_reported_new_pct', 0)}% of the later parts were reported as new",
+            f"only about {v('random_cut_later_part_reported_new_pct', 0)}% of the later parts were reported as new",
             f"supply {v('points_from_reported_lineages')} of the {turnover:.1f} points that do not come from facilities present in both years",
             f"Of the {of('appearing_generators_reported_new')} facilities new to the records with a generator, owners reported "
             f"{n('appearing_generators_reported_new')} as new",
@@ -2228,7 +2231,8 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
             f"{n('no_waste_fy2024_closed')} were reported as closed, and {word('no_waste_fy2024_no_reason')} give no reason",
             f"Among facilities that handled waste, the FY2024 share is {v('active_capacity_coverage_fy2024_pct')}%",
             f"{n('no_generation_some_heat_use')} report some use of heat and handled {v('no_generation_some_heat_use_share_of_waste_pct')}% of "
-            f"all waste. The other {n('no_generation_no_heat_use')} report none and handled "
+            f"all waste. Of the {n('no_generation_some_heat_use')}, {n('no_generation_onsite_hot_water')} report hot water used on site. "
+            f"The other {n('no_generation_no_heat_use')} report none and handled "
             f"{v('no_generation_no_heat_use_share_of_waste_pct')}%",
             f"The {n('no_generation_no_heat_use')} that report neither electricity nor heat use handled "
             f"{v('no_generation_no_heat_use_share_of_waste_pct')}% of all waste",

@@ -344,6 +344,8 @@ def start_year_counts(panel: pd.DataFrame) -> pd.DataFrame:
     same = (new["year_started"] - old["year_started"]).abs().lt(5)
     size = "generator_design_intensity_kw_per_t_day"
     change = new.loc[same, size] / old.loc[same, size] - 1
+    flows = ["energy_efficiency_raw_mwh_per_t", "throughput_t_year"]
+    growth = np.log(new.loc[same, flows]) - np.log(old.loc[same, flows])
     rows = [
         ("start_year_records", int(first.sum()), len(main)),
         ("start_year_records_newest_cohort", int((first & newest).sum()), int(first.sum())),
@@ -356,6 +358,10 @@ def start_year_counts(panel: pd.DataFrame) -> pd.DataFrame:
         ("same_start_median_generator_size_change_pct", 100 * float(change.median()), int(same.sum())),
         ("same_start_generator_size_changed_over_5pct", int(change.abs().gt(0.05).sum()), int(same.sum())),
         ("same_start_generator_size_up_over_5pct", int(change.gt(0.05).sum()), int(same.sum())),
+        # Twenty years apart: did kWh per tonne rise more where the waste fell more?
+        ("same_start_median_mwh_per_t_change_pct", 100 * np.expm1(float(growth["energy_efficiency_raw_mwh_per_t"].median())), len(growth)),
+        ("same_start_median_waste_change_pct", 100 * np.expm1(float(growth["throughput_t_year"].median())), len(growth)),
+        ("same_start_correlation_mwh_per_t_with_waste", float(growth["energy_efficiency_raw_mwh_per_t"].corr(growth["throughput_t_year"])), len(growth)),
     ]
     return pd.DataFrame(rows, columns=["measure", "value", "of"])
 

@@ -183,6 +183,7 @@ rows left by a transfer. It equals the Ministry's published number of facilities
 | active_capacity_coverage_fy2024_pct                                 |   75.413 |  879.000 |
 | no_generation_some_heat_use                                         |  293.000 |  469.000 |
 | no_generation_some_heat_use_share_of_waste_pct                      |   15.202 |  293.000 |
+| no_generation_onsite_hot_water                                      |  284.000 |  293.000 |
 | no_generation_offsite_heat                                          |   64.000 |  469.000 |
 | no_generation_offsite_heat_share_of_waste_pct                       |    4.449 |   64.000 |
 | no_generation_no_heat_use                                           |  176.000 |  469.000 |

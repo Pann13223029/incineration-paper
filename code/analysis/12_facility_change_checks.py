@@ -550,6 +550,7 @@ def ministry_reconciliation(frame: pd.DataFrame, ends: Endpoints, by_year: pd.Da
          100 * float(running.loc[running["has_generator"], "capacity_t_day"].sum() / running["capacity_t_day"].sum()), len(running)),
         ("no_generation_some_heat_use", int(uses.sum()), len(without)),
         ("no_generation_some_heat_use_share_of_waste_pct", 100 * float(without.loc[uses, "waste_t"].sum() / total), int(uses.sum())),
+        ("no_generation_onsite_hot_water", int(normalized(without).str.contains("場内温水").sum()), int(uses.sum())),
         ("no_generation_offsite_heat", int(offsite.sum()), len(without)),
         ("no_generation_offsite_heat_share_of_waste_pct", 100 * float(without.loc[offsite, "waste_t"].sum() / total), int(offsite.sum())),
         ("no_generation_no_heat_use", int((~uses).sum()), len(without)),

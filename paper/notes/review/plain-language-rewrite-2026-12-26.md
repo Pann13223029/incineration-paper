@@ -50,6 +50,26 @@ The author and the supervisor still have to approve the final wording.
 | Appendix A.4 | One difference had the wrong sign | Direction corrected |
 | Several citations | The scope of the cited study was wider than the source | Scope restored, for example 52 and 54 facilities in Yokoyama and Takaoka (2015) |
 
+## Two more readers after the rewrite
+
+One new reader read the finished text as a student from another field. A second compared all 28 slides and the
+script with the thesis. Both found every headline number right.
+
+| Where | Problem | Correction |
+|:--|:--|:--|
+| Sections 4.3 and 4.4 | One said that electricity per tonne hardly changes when a facility handles less waste. The other seemed to say that it rose because waste fell | Tested on the 173 facilities followed for 20 years with no reported rebuild. The rise is slow, at about 1% a year, and no larger where waste fell more. Sections 4.4 and 5.1 and Appendix A.4 now say so |
+| Section 4.2, Table 3 | It was unclear where a rebuilt facility is counted | The note says that it is present in both years if its records could be linked, and otherwise one gone and one new |
+| Section 4.3 | The median change in generator size is zero, but the spread was only in the appendix | The text adds that it changed by more than 5% at 47 of 173 |
+| Section 5.1 | "Nearly half" for 8.3 of 19.5 points | "More than two-fifths" |
+| Section 5.3 | "Mostly as hot water on site" had no figure | 284 of the 293 facilities, now counted by the analysis (Appendix B.3) |
+| Sections 1.2, 4.4, 5.3 and 6 | Four sentences sounded like a forecast, a cause, or proven closures | Reworded |
+| Slides and script | 23 points: conditions left out, three claims that were too strong, and "count" where "share" was meant | Corrected, except the two technical terms on slide 13, which are explained there on purpose |
+
+Three more readers then checked only these last edits, and a separate reader tried to refute each of their
+26 findings. Five were refuted. The other 21, at 18 places, were wording problems and are corrected, for example a comparison
+without its second half in Section 4.2, and the 17% rise in Section 5.1, which holds only for facilities that were
+probably not rebuilt. No number was wrong.
+
 ## Checks
 
 - Two new claim checks were added. One compares every row of Tables 3, A.1, A.4, A.6, A.8, B.1 and B.2 with
@@ -60,7 +80,7 @@ The author and the supervisor still have to approve the final wording.
 
 - `npm run analysis:rebuild` reproduced every result file. `claims:verify`, `paper:check`, `repo:check` and the
   independent recount (553 of 553 values) pass.
-- Main text: 7,762 words (before: 9,350). Abstract: 249 words. Average sentence: about 15 words.
+- Main text: 7,787 words (before: 9,350). Abstract: 248 words. Average sentence: about 15 words.
 
 ## Still open
 
