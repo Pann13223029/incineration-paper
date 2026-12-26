@@ -145,8 +145,6 @@ def validate_review_numbers(label: str, text: str) -> None:
             expected.append(f"{float(row['heating_value_part']):.3f}")
     for row in load(REVIEW_SIZES_CSV):
         expected.append(f"{float(row['median_t_day']):g}")
-        if row["group"] in ("Lineages in FY2005 only", "Lineages in FY2024 only"):
-            expected.append(f"{float(row['share_100_t_day_or_more_pct']):.1f}%")
     missing = sorted({value for value in expected if value not in flat})
     if missing:
         raise SystemExit(f"{label}: review-check numbers do not match output/review_*.csv: {missing}")
@@ -185,7 +183,7 @@ def build_docx() -> None:
         raise SystemExit(f"Moodle template not found: {TEMPLATE_DOCX}")
     command = [
         pandoc_binary(),
-        "--from=markdown+tex_math_dollars+tex_math_single_backslash+raw_tex",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+raw_tex+autolink_bare_uris",
         "--to=docx",
         "--standalone",
         "--toc",
@@ -197,7 +195,9 @@ def build_docx() -> None:
     text = thesis_word_layout.en_dashes(OUT_MD.read_text(encoding="utf-8"))
     subprocess.run(command, cwd=OUT_DIR, check=True, input=text.encode("utf-8"))
     strip_docx_comments(OUT_DOCX)
-    thesis_word_layout.finish(OUT_DOCX)
+    # The list of figures uses the short titles that the PDF prints.
+    short_titles = [re.sub(r"\s+", " ", title).replace("--", "\u2013") for title in re.findall(r"\\caption\[([^\]]*)\]", OUT_TEX.read_text(encoding="utf-8"))]
+    thesis_word_layout.finish(OUT_DOCX, short_titles)
 
 
 def keep_xml_prefixes(payload: bytes) -> None:

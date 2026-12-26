@@ -52,6 +52,8 @@ STYLES = {
     "31": paragraph_style("31", "heading 3", '<w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="100" w:line="264" w:lineRule="auto"/><w:outlineLvl w:val="2"/>', FONT + "<w:b/><w:bCs/>" + BLACK + size(12), custom=False),
     "TOC": paragraph_style("TOC", "TOC Heading", '<w:keepNext/><w:pageBreakBefore/><w:spacing w:before="0" w:after="200"/>', FONT + "<w:b/><w:bCs/>" + BLACK + size(16), custom=False),
     "TOC1": paragraph_style("TOC1", "toc 1", f'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="{TEXT_WIDTH}"/></w:tabs><w:spacing w:before="100" w:after="20" w:line="252" w:lineRule="auto"/>', "<w:b/><w:bCs/>", custom=False),
+    # Links stay black, as in the PDF.
+    "aff9": '<w:style w:type="character" w:styleId="aff9"><w:name w:val="Hyperlink"/><w:basedOn w:val="a2"/><w:uiPriority w:val="99"/><w:rPr>' + BLACK + "</w:rPr></w:style>",
     # Styles pandoc uses and the template lacks.
     "TOC2": paragraph_style("TOC2", "toc 2", f'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="{TEXT_WIDTH}"/></w:tabs><w:spacing w:before="0" w:after="20" w:line="252" w:lineRule="auto"/><w:ind w:left="280"/>', custom=False),
     "TOC3": paragraph_style("TOC3", "toc 3", f'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="{TEXT_WIDTH}"/></w:tabs><w:spacing w:before="0" w:after="20" w:line="252" w:lineRule="auto"/><w:ind w:left="560"/>', custom=False),
@@ -84,7 +86,7 @@ def set_styles(xml: str) -> str:
     defaults = (
         f"<w:docDefaults><w:rPrDefault><w:rPr>{FONT}{size(12)}"
         '<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>'
-        '<w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="324" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+        '<w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
     )
     xml, count = re.subn(r"<w:docDefaults>.*?</w:docDefaults>", lambda _: defaults, xml, count=1, flags=re.S)
     if count != 1:
@@ -238,7 +240,57 @@ def fill_contents(body: ET.Element) -> int:
     return len(entries)
 
 
-def set_document(payload: bytes) -> bytes:
+def list_heading(text: str, new_page: bool) -> ET.Element:
+    paragraph = ET.Element(q("w:p"))
+    set_style(paragraph, "TOC")
+    if not new_page:
+        properties = paragraph.find(q("w:pPr"))
+        properties.append(ET.Element(q("w:pageBreakBefore"), {q("w:val"): "0"}))
+        properties.append(ET.Element(q("w:spacing"), {q("w:before"): "480", q("w:after"): "200"}))
+    paragraph.append(run(text))
+    return paragraph
+
+
+def list_captions(body: ET.Element, figure_titles: list[str]) -> tuple[int, int]:
+    """Add a list of figures and a list of tables after the contents, as in the PDF.
+
+    Each caption gets a hidden entry field (TC) with its list title, and each list is a
+    field that collects those entries, so Word can add the page numbers.
+    """
+    captions = {"F": [], "T": []}
+    for node in body.iter(q("w:p")):
+        style = style_of(node)
+        if style == "ImageCaption":
+            title = f"Figure {len(captions['F']) + 1}. {figure_titles[len(captions['F'])]}"
+            if not text_of(node).startswith(title.split(". ")[0] + ". "):
+                raise ValueError(f"Figure captions are out of order at {text_of(node)[:60]!r}")
+            captions["F"].append((title, node))
+        elif style == "ThesisTableCaption":
+            captions["T"].append((text_of(node), node))
+    if len(captions["F"]) != len(figure_titles):
+        raise ValueError("The Word file and the PDF have different numbers of figures")
+    contents = next(node for node in body if node.tag == q("w:sdt"))
+    position = list(body).index(contents) + 1
+    for letter, name in (("F", "List of Figures"), ("T", "List of Tables")):
+        block = [list_heading(name, new_page=letter == "F")]
+        for title, node in captions[letter]:
+            for child in (field_char("begin"), instruction(f' TC "{title}" \\f {letter} \\l 2 '), field_char("end")):
+                node.append(run(None, child))
+            entry = ET.Element(q("w:p"))
+            set_style(entry, "TOC2")
+            entry.append(run(title))
+            block.append(entry)
+        start = (field_char("begin"), instruction(f" TOC \\h \\z \\f {letter} "), field_char("separate"))
+        for offset, child in enumerate(start):
+            block[1].insert(1 + offset, run(None, child))
+        block[-1].append(run(None, field_char("end")))
+        for node in block:
+            body.insert(position, node)
+            position += 1
+    return len(captions["F"]), len(captions["T"])
+
+
+def set_document(payload: bytes, figure_titles: list[str]) -> bytes:
     for _, (prefix, uri) in ET.iterparse(io.BytesIO(payload), events=("start-ns",)):
         if prefix:
             ET.register_namespace(prefix, uri)
@@ -268,6 +320,7 @@ def set_document(payload: bytes) -> bytes:
             set_style(node, "ThesisReference")
         after_table = False
 
+    list_captions(body, figure_titles)
     headings = fill_contents(body)
     if headings < 20:
         raise ValueError(f"Only {headings} headings found for the Word table of contents")
@@ -300,14 +353,19 @@ def en_dashes(markdown: str) -> str:
     return "".join(part if index % 2 else pattern.sub("\\1\u2013\\2", part) for index, part in enumerate(parts))
 
 
-def finish(path: Path) -> None:
+def finish(path: Path, figure_titles: list[str]) -> None:
     with zipfile.ZipFile(path) as source:
         entries = {info.filename: source.read(info.filename) for info in source.infolist()}
     entries["word/styles.xml"] = set_styles(entries["word/styles.xml"].decode("utf-8")).encode("utf-8")
     # Pandoc marks text inside formulas twice; Word's schema allows only the first mark.
     entries["word/document.xml"] = re.sub(
-        rb"(<m:nor\s*/>)\s*<m:sty\b[^>]*/>", rb"\1", set_document(entries["word/document.xml"])
+        rb"(<m:nor\s*/>)\s*<m:sty\b[^>]*/>", rb"\1", set_document(entries["word/document.xml"], figure_titles)
     )
+    # Word then offers to fill in the page numbers of the three lists when the file is opened.
+    settings = entries["word/settings.xml"]
+    if settings.count(b"<w:compat>") != 1:
+        raise ValueError("The Word settings part has no compatibility block to place the update setting before")
+    entries["word/settings.xml"] = settings.replace(b"<w:compat>", b'<w:updateFields w:val="true"/><w:compat>')
     entries["word/footer1.xml"] = footer_xml().encode("utf-8")
     types, relations, core = "[Content_Types].xml", "word/_rels/document.xml.rels", "docProps/core.xml"
     entries[types] = append_child(
@@ -320,7 +378,7 @@ def finish(path: Path) -> None:
     entries[core] = re.sub(
         r"(<dc:creator>)([^;<]*);[^<]*(</dc:creator>)", r"\1\2\3", entries[core].decode("utf-8")
     ).encode("utf-8")
-    for name in ("word/document.xml", "word/styles.xml", "word/footer1.xml", types, relations):
+    for name in ("word/document.xml", "word/styles.xml", "word/settings.xml", "word/footer1.xml", types, relations):
         ET.fromstring(entries[name])
     check(entries)
     temp_path = path.with_suffix(".layout.docx")

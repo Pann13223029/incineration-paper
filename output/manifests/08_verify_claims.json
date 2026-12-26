@@ -15,11 +15,13 @@
     "code/analysis/06_robustness.py": "7f544051cf31c14e4bf066a7c235b999ae8dfc6693704ca0d59496bf660b2569",
     "code/analysis/06a_data_quality_sensitivity.py": "dc15dc8ff043f9fee1d1ba0767de23d36e4d0e1610eb3a751e2dbb3aa19c2d3d",
     "code/analysis/06b_identifier_gap_audit.py": "ae0dd194a3d4315158ee475f36410def68673325cb3251b4651e985d37c2133e",
-    "code/analysis/07_rebuild_analysis.py": "43d0d4b232b847d4188669c201604dbc505d18aebeb00787b04b8ebc1564a416",
-    "code/analysis/08_verify_claims.py": "c71e7804d23db63d05c94090e94183500c87545ed1bd3966caa80a9b5bfee504",
+    "code/analysis/07_rebuild_analysis.py": "c6319682bc27ab34bb1f3d4f4d864c24fa46d26323413ece7275c17b5eadcc21",
+    "code/analysis/08_verify_claims.py": "f2f296c306a5f2963b71aea6f8b46b9f61d549a3aed05e9eda9a4ecfefe245ca",
     "code/analysis/09_examiner_sensitivities.py": "10a3966c30020c0429894864003e29d4b09a9d5bb8fbb3e4244e68f24f70a40f",
-    "code/analysis/10_review_sensitivities.py": "5a708b33218484218e6e95d2ae2ae53aff5af7c4b82e39f418e902f933fabf01",
+    "code/analysis/10_review_sensitivities.py": "d666038847e34efc9a1a0e3b7b6f88920a1f917cf89c5b2cdeacfd96df65106c",
     "code/analysis/11_link_and_turnover_checks.py": "2d4c1c61edf29d0bc80a8c69629a9f4d8966db1729f4d66589b5e7eee267d2d6",
+    "code/analysis/12_facility_change_checks.py": "2b0cf27c94c4936faa8c2246723e8134166cab93ebc6655d663056becc0d872a",
+    "code/analysis/13_second_record_linkage.py": "62ceec6ef392212fd1f836a467f28dff3051d98f46a8e9236448c4aac8c79a17",
     "code/analysis/identity_utils.py": "f7853f17e05df2d88ac7ce49c63e4c88e69ebb7ee33f5ab235f42e61cf8733a5",
     "code/analysis/panel_utils.py": "33ed5175aac38448cb5892a59bd944f249a25fdf909f2e57e204c7b39d001944",
     "code/analysis/rare_event_utils.py": "45212374aa5c9567ff5156aea066b055bf5946fa3d90ddaab8366bc86617d0b0"
@@ -75,18 +77,18 @@
     "output/identifier_gap_bridges.csv": "116fcf99c88f690ae3ff88d02204e69d65fc6f874a1fc51c0a273cba4a87c45a",
     "output/identifier_overlap_by_year.csv": "e290548149783fde484a3639ce510d5f784a308d48a24b2d2fac4a37d72fe59d",
     "output/identity_low_margin_links.csv": "b43cf8948793ba607faf5f9a1e971d36177a11919032f6c2c077a6fa03fd213f",
-    "output/manifests/02_parse_facility_panel.json": "4c7a6df7ea3b2099540cf150a2a21a3d1bf5c557022d83db3d9014967a9ca341",
-    "output/manifests/02a_build_facility_identity.json": "60f47b39c4908c40629df281e19ca4e57241bb36513c083d4e56b802a8f762cc",
-    "output/manifests/02b_build_raw_data_manifest.json": "d8603a4408fbd34976a718736a894f0e0b1990238247de5b4a31bf0ec42d8e27",
-    "output/manifests/02c_build_linkage_validation_packet.json": "aa0297708b04278d7b13d9d18923bbd072fc4b2ebd71dba1311e84ff594ad6ff",
-    "output/manifests/04_eda_facility.json": "f18e8df87e27ce5d1912dcc307f9b8d4cdf9639d70704a75861709b13258a4c9",
-    "output/manifests/05_fleet_decomposition.json": "5b89c217f98286a36ae934b42e39749ac95672d483c2505f6d4e43c21df8a745",
-    "output/manifests/05_panel_regression.json": "46d54c0e02aaa3ce53917909fe089cfec06fa1d0768b5881b56a31c09b2cb5cf",
-    "output/manifests/05a_power_adoption.json": "f800adbbb5d372399c702b29f086ae7fbf6ca20693a00946dfada7fb46c5bc47",
-    "output/manifests/05b_scientific_revision.json": "8c7d2fd1f6d3fe1623b710003920be930d311e3a76906a544f9ca12885c6135f",
-    "output/manifests/06_robustness.json": "79438a870bd98d3c001ebc44a73bfdbcaa30616681820f6f1b574097faeddc7d",
-    "output/manifests/06a_data_quality_sensitivity.json": "7b340c403b89e1c6d1be147769cd8f53579ec4959a12e2178989407539123a8d",
-    "output/manifests/06b_identifier_gap_audit.json": "70b3bc2db57872f484d4f9d31b80d79c3a7fc93341e509f12d784932de70be08",
+    "output/manifests/02_parse_facility_panel.json": "d059fcc32cadc529f949f8d58840ee667d33945bdc1457e1606911be710998ba",
+    "output/manifests/02a_build_facility_identity.json": "a0e7a315bed2009e2fa8107df8db5a4ca3fc76ccbb0c99bd0567c909c9caefb1",
+    "output/manifests/02b_build_raw_data_manifest.json": "067dff2a3a1e24e53a81fe6dce4fb7fe4d33805e0785eeb2d4be3cb31cce3014",
+    "output/manifests/02c_build_linkage_validation_packet.json": "dc8b490ecb5e791272f6a7ff65be6c99cee2243a5cda13ab43fb5da1dde135f7",
+    "output/manifests/04_eda_facility.json": "ac96dbc50a58fe32197f00c64a9615b2111e3b4c0369a2c386aef25c286fe496",
+    "output/manifests/05_fleet_decomposition.json": "763240c00dd6c35e789dfd357ad6c6a632f453eb54260bd50ee43e51f43c1dc1",
+    "output/manifests/05_panel_regression.json": "ee91516da532b2f8f9e81492a48167d417bd5530f62a0162ed08e3f9abcf17b9",
+    "output/manifests/05a_power_adoption.json": "c6d727e648ad320ac67f5bab9aeabb68e36b9a99824fe9d759b2372d74e06590",
+    "output/manifests/05b_scientific_revision.json": "e9b539d266e442734363451ce8a1855a69893454bbddc12109d8eb2b2ead695c",
+    "output/manifests/06_robustness.json": "73d5b591225623ff9f020a6c8ca2ddfd8002c964f548d7e24eb82029c9b25f38",
+    "output/manifests/06a_data_quality_sensitivity.json": "eed0945d2dc1f0fd9c7b5f2cb90afdacd389b54134282bb739f8012959cd4331",
+    "output/manifests/06b_identifier_gap_audit.json": "25981f6b0fef1cbb92c6b3ca53e86beef6a2aadc50c485adaa67b157429e15db",
     "output/post_adoption_bridge.csv": "59b4862c0b9eea757413b7141d442b61c81c6795d2cc37a6058ffce6b4a8cc1b",
     "output/post_adoption_trajectories.csv": "3a1dc2c2c25fd30df6ecb111e3c3f2186299de800a55192b3576e89d37e6cedc",
     "output/raw_data_manifest.csv": "71d7b057c190eb5c92d64ffe93de36221e75cd80b0ede2fcea24ec0f8487acb4",
@@ -100,10 +102,10 @@
     "output/robustness_component_results.csv": "c67a57c13c7794045c43c99645d26171333819b91f2a03eef3bc71442a3832dc",
     "paper/manuscript/paper.md": "8064c4f52c79fd217dd09a55556f11b808797a362cb60850b27093e051de74cf",
     "paper/manuscript/paper.tex": "aee4335cbe671065de15762b44e8f2f569e945ee81dc773b3ef3109847bff232",
-    "paper/manuscript/professor/paper.md": "d74ce35338c86fffd66e46cb36d4eb75178c8ddf1362f6182a6e71eb74022375",
-    "paper/manuscript/professor/paper.tex": "963a6b51c0682378e05064be08dcba5da6dd0c7783aa17b91cfa1ac96ea68363",
+    "paper/manuscript/professor/paper.md": "ca2259f7d8e7eb271633b39d5f9b67f24162b046d322e8e139d08e9ddea5d85e",
+    "paper/manuscript/professor/paper.tex": "18d7793c599538eb5e704f613c035d89039a03ad4e760a40caf99ef818dfb383",
     "paper/notes/positioning/professor-comparator-method-lineage.md": "ece40025f07d87d4ca0f9d29a2e43f028a0ab19095a78e662edd048e6a96bb1d",
-    "paper/submission/graduation-research-ii/assignment-thesis.md": "d74ce35338c86fffd66e46cb36d4eb75178c8ddf1362f6182a6e71eb74022375",
+    "paper/submission/graduation-research-ii/assignment-thesis.md": "ca2259f7d8e7eb271633b39d5f9b67f24162b046d322e8e139d08e9ddea5d85e",
     "paper/supplement/supplement.md": "a5734a4774e0064a80d6b1c39472d073c112a5a4ce090e8f578b1d3c3e29a3bf"
   },
   "inputs": [
@@ -175,14 +177,14 @@
     ],
     "failed_checks": 0,
     "failure_ids": [],
-    "passed_checks": 189,
+    "passed_checks": 196,
     "source_manifest_python": [
       "3.12.14"
     ]
   },
   "output_sha256": {
     "output/claim_evidence_map.md": "5eedfe1bc7f5b7ef3ac3c9b4b9129efc0711f86589c61df9ca6200fe242ed9f9",
-    "output/claim_verification.md": "4fde98b8d0112f73bc6fe0869fe57e3eb11dda0c09fb8d51c65c8d17b9383ffe"
+    "output/claim_verification.md": "ac1cb8397c9215e8d92cc3f71a0d6c4bae1ae75acd952e86944a3306b47078ba"
   },
   "outputs": [
     "output/claim_verification.md",
@@ -190,6 +192,6 @@
   ],
   "python": "3.12.14",
   "script": "code/analysis/08_verify_claims.py",
-  "script_sha256": "c71e7804d23db63d05c94090e94183500c87545ed1bd3966caa80a9b5bfee504",
+  "script_sha256": "f2f296c306a5f2963b71aea6f8b46b9f61d549a3aed05e9eda9a4ecfefe245ca",
   "stage": "08_verify_claims"
 }

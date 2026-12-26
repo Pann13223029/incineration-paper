@@ -1,0 +1,32 @@
+measure,value,of_or_standard_error
+adjacent_year_pairs,5794,
+utilization_elasticity_of_capacity_factor,1.00634,0.0500421
+utilization_elasticity_of_mwh_per_t,0.0557444,0.0512177
+small_generator_records,173,21
+installed_capacity_elasticity_all,1.53202,0.0435106
+installed_capacity_elasticity_without_small_generators,1.41062,0.0337749
+offsite_heat_share_Before 1990_pct,65.1323,869
+offsite_heat_share_1990-1999_pct,67.2843,2051
+offsite_heat_share_2000-2009_pct,44.9038,2443
+offsite_heat_share_2010 or later_pct,31.0976,1148
+gap_with_offsite_heat_Before 1990,-1.23053,0.0773393
+gap_without_offsite_records_Before 1990,-1.1659,0.133291
+size_gap_without_offsite_records_Before 1990,-1.39942,0.13923
+gap_with_offsite_heat_1990-1999,-0.666888,0.0543939
+gap_without_offsite_records_1990-1999,-0.517065,0.073686
+size_gap_without_offsite_records_1990-1999,-0.703835,0.084783
+gap_with_offsite_heat_2000-2009,-0.263072,0.0354776
+gap_without_offsite_records_2000-2009,-0.239792,0.0391231
+size_gap_without_offsite_records_2000-2009,-0.249619,0.0432385
+records_without_offsite_heat,3111,6511
+waste_weighted_heating_value_fy2005_mj_kg,8.74889,208
+heating_value_coverage_fy2005_pct_of_waste,78.4622,267
+waste_weighted_heating_value_fy2024_mj_kg,8.99052,358
+heating_value_coverage_fy2024_pct_of_waste,88.5628,404
+heating_value_share_of_national_rise_pct,3.99153,
+grant_12_percent_kw_per_t_day,12.2222,
+grant_25_percent_kw_per_t_day,25.463,
+reaches_grant_size_Before 1990,2,22
+reaches_grant_size_1990-1999,14,99
+reaches_grant_size_2000-2009,61,124
+reaches_grant_size_2010 or later,132,156

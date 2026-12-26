@@ -26,6 +26,9 @@ STAGES = [
     "06_robustness.py",
     "06a_data_quality_sensitivity.py",
     "06b_identifier_gap_audit.py",
+    "10_review_sensitivities.py",
+    "12_facility_change_checks.py",
+    "13_second_record_linkage.py",
     "08_verify_claims.py",
 ]
 

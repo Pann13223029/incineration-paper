@@ -36,6 +36,10 @@ The identity-audited analytical panel: 23,593 unique retained records across 1,6
 
 Record-level mapping from parsed source rows to stable lineages and asset episodes, including match diagnostics. Official facility code is supporting evidence, not a persistent key: codes are entirely absent in FY2010-FY2012 and FY2019-FY2020 has zero code overlap, while audited linkage restores 1,064 lineages across that transition.
 
+### `processed/facility_change_field.csv`
+
+The survey's facility-change field (施設の改廃) for each retained record, written by `code/analysis/12_facility_change_checks.py`. Owners use it to report new, suspended, closed, and transferred facilities. The record linkage does not use it, and it verifies no opening or closure.
+
 ### `processed/incineration_panel_enriched.csv`
 
 An optional legacy/context derivative containing regional grid fields. It is not

@@ -1682,22 +1682,12 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
     phrases = [
         f"without the {starts.loc['start_year_records', 'value']:.0f} records from a facility's own start year",
         f"Of the {starts.loc['start_year_records', 'value']:.0f} records from a facility's own start year, "
-        f"{starts.loc['start_year_records_newest_cohort', 'value']:.0f} are in the newest cohort. That cohort's median capacity factor is "
-        f"{starts.loc['newest_median_capacity_factor_start_year', 'value']:.3f} in the start year and "
-        f"{starts.loc['newest_median_capacity_factor_year_after', 'value']:.3f} a year later",
+        f"{starts.loc['start_year_records_newest_cohort', 'value']:.0f} are in the newest cohort",
         f"The second column uses {factor.loc[('Without start-year records', cohorts[0]), 'records']:,.0f} records",
-        "Older cohorts therefore use their generators about as fully as the newest or somewhat less",
+        "Older cohorts use their generators about as fully as the newest or somewhat less",
         "The 2000s cohort uses its generators less fully than the newest, by "
         f"{-100 * math.expm1(factor.loc[('All records', '2000-2009'), 'estimate']):.0f}% to "
         f"{-100 * math.expm1(factor.loc[('Without start-year records', '2000-2009'), 'estimate']):.0f}%",
-        f"Leaving out those {starts.loc['last_operating_year_records', 'value']:.0f} records as well changes the second column little, to "
-        + "{}, {}, and {} lower".format(*(
-            lower_pct(factor.loc[("Without start-year and last-year records", cohort), "estimate"]) for cohort in cohorts
-        )),
-        "Without start-year records the capacity-factor parts are about "
-        + "{:.2f}, {:.2f}, and {:.2f}".format(*(
-            factor.loc[("Without start-year records", cohort), "estimate"] for cohort in cohorts
-        )),
         f"Among {starts.loc['same_start_median_generator_size_change_pct', 'of']:.0f} lineages in the sample in both FY2005 "
         "and FY2024 whose reported start year moved by less than five years, the median change is zero",
         f"{starts.loc['same_start_generator_size_changed_over_5pct', 'value']:.0f} changed their generator size by more than 5%. "
@@ -1718,7 +1708,7 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             # The prose says the difference is smaller than the generator-size gap in every cohort.
             and all(abs(row.estimate) < size_gap[row.Index[1]] for row in factor.itertuples()),
             "Table 7 reports each capacity-factor difference with its interval, on all records and "
-            "without start-year records, and the text adds the sample without last-year records: "
+            "without start-year records: "
             + "; ".join(" / ".join(values) for values in factor_rows)
             + "; " + "; ".join(phrases) + ".",
         )
@@ -1806,10 +1796,11 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         (
             "assignment_generator_size_largest_part",
             largest == len(robustness)
-            and len(robustness) == 30
-            and "under nine checks" in prose
+            and len(robustness) == 33
+            and "under ten checks" in prose
+            and "in all ten robustness checks" in prose
             and "each is smaller in size than the generator-size part" in prose
-            and "at {:.2f} against {:.2f}".format(
+            and "generator size ({:.3f}) and capacity factor ({:.3f}) are close".format(
                 *robustness.set_index(["check", "cohort"]).loc[
                     ("Without start-year records", "2000-2009"), ["generator_size_part", "capacity_factor_part"]
                 ]
@@ -1877,8 +1868,12 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
     windows = pd.read_csv(OUTPUT_DIR / "national_split_windows.csv", dtype={"start": str})
     averaged = next(windows[windows["start"].eq("2005-2007")].itertuples(index=False))
     single = windows[windows["start"].isin(["2006", "2007", "2008", "2009", "2010"])]
-    growth = {"waste": bounded.loc["throughput_coverage", "ratio"] * bounded.loc["total_waste_million_t", "ratio"]}
-    growth["processing_capacity"] = growth["waste"] * bounded.loc["utilization_inverse", "ratio"]
+    joint = single["capacity_factor_share_pct"] + single["utilization_inverse_share_pct"]
+    joint_first = (
+        bounded.loc["capacity_factor", "share_of_log_change_pct"] + bounded.loc["utilization_inverse", "share_of_log_change_pct"]
+    )
+    growth = {"waste": every.loc["throughput_coverage", "ratio"] * every.loc["total_waste_million_t", "ratio"]}
+    growth["processing_capacity"] = growth["waste"] * every.loc["utilization_inverse", "ratio"]
     phrases = [
         f"{bounded.loc['records', 'fy2005']:.0f} in FY2005 and {bounded.loc['records', 'fy2024']:.0f} in FY2024",
         f"keeps {bounded.loc['records', 'fy2005'] - 7:.0f} of the {bounded.loc['records', 'fy2005']:.0f} such records in FY2005",
@@ -1888,23 +1883,31 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         f"generation rises by {100 * (every.loc['gross_generation_gwh', 'ratio'] - 1):.0f}%",
         "Generation rose by about half",
         f"recorded waste fell by {100 * (1 - bounded.loc['total_waste_million_t', 'ratio']):.0f}%",
-        f"In FY2005, {100 * bounded.loc['throughput_coverage', 'fy2005']:.1f}% of the waste went to facilities generating "
-        f"{bounded.loc['mwh_per_t_generating', 'fy2005']:.3f} MWh/t. In FY2024, "
-        f"{100 * bounded.loc['throughput_coverage', 'fy2024']:.1f}% went to facilities generating "
-        f"{bounded.loc['mwh_per_t_generating', 'fy2024']:.3f} MWh/t",
-        f"from {bounded.loc['total_waste_million_t', 'fy2005']:.1f} to "
-        f"{bounded.loc['total_waste_million_t', 'fy2024']:.1f} million tonnes",
-        f"make up {two_factors:.0f}% of the rise",
-        f"Wider coverage supplies {bounded.loc['throughput_coverage', 'share_of_log_change_pct']:.0f} of them and larger "
-        f"generators for the size of the facility {bounded.loc['generator_size', 'share_of_log_change_pct']:.0f}",
-        f"takes back {-bounded.loc['capacity_factor', 'share_of_log_change_pct']:.0f}%",
+        f"{100 * bounded.loc['throughput_coverage', 'fy2005']:.1f}% of the waste went to facilities generating "
+        f"{bounded.loc['mwh_per_t_generating', 'fy2005']:.3f} MWh/t in FY2005, and "
+        f"{100 * bounded.loc['throughput_coverage', 'fy2024']:.1f}% to facilities generating "
+        f"{bounded.loc['mwh_per_t_generating', 'fy2024']:.3f} MWh/t in FY2024",
+        f"from {bounded.loc['total_waste_million_t', 'fy2005']:.2f} to "
+        f"{bounded.loc['total_waste_million_t', 'fy2024']:.2f} million tonnes",
+        f"Wider coverage supplies {bounded.loc['throughput_coverage', 'share_of_log_change_pct']:.0f}% of the rise and larger "
+        f"generators for the size of the facility {bounded.loc['generator_size', 'share_of_log_change_pct']:.0f}%, or "
+        f"{two_factors:.0f}% together",
+        f"offsets {-bounded.loc['capacity_factor', 'share_of_log_change_pct']:.0f}%",
         f"On all records the ratio is {every.loc['mwh_per_t_all_waste', 'ratio']:.2f} and each share moves by less than two points",
-        f"between {single.capacity_factor_share_pct.min():.1f}% and {single.capacity_factor_share_pct.max():.1f}%",
-        f"their waste fell by {100 * (1 - staying.loc['total_waste_million_t', 'ratio']):.0f}% while their generation rose by only "
+        "The two main shares are also similar when the comparison starts in any year from FY2006 to FY2010",
+        f"capacity factor then supplies {single.capacity_factor_share_pct.min():.1f}% to "
+        f"{single.capacity_factor_share_pct.max():.1f}% and utilization {single.utilization_inverse_share_pct.min():.1f}% to "
+        f"{single.utilization_inverse_share_pct.max():.1f}%",
+        f"Together the two supply a steadier {min(joint_first, joint.min()):.0f}% to {max(joint_first, joint.max()):.0f}%",
+        f"Utilization and capacity factor together supply the other {min(joint_first, joint.min()):.0f}% to "
+        f"{max(joint_first, joint.max()):.0f}%, depending on the starting year",
+        f"Their sum is {joint_first:.1f}% from FY2005 and {joint.min():.1f}% to {joint.max():.1f}% from the later years",
+        f"all their waste, burned with or without generation, fell by "
+        f"{100 * (1 - staying.loc['total_waste_million_t', 'ratio']):.0f}% while their generation rose by only "
         f"{100 * (staying.loc['gross_generation_gwh', 'ratio'] - 1):.0f}%",
         f"Lower utilization adds {bounded.loc['utilization_inverse', 'share_of_log_change_pct']:.0f}%",
-        f"grew by {100 * (growth['processing_capacity'] - 1):.0f}% between FY2005 and FY2024. The waste they handled "
-        f"grew by only {100 * (growth['waste'] - 1):.0f}%",
+        f"The total processing capacity of generating facilities grew by {100 * (growth['processing_capacity'] - 1):.0f}% "
+        f"between FY2005 and FY2024, but the waste they handled grew by only {100 * (growth['waste'] - 1):.0f}%",
         f"the average generator grew by only {100 * (bounded.loc['mean_generator_kw', 'ratio'] - 1):.0f}% in kilowatts, while the "
         "average generating facility became a fifth smaller",
         f"coverage {averaged.throughput_coverage_share_pct:.1f}%, generator size "
@@ -1914,7 +1917,8 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         f"coverage is {single.throughput_coverage_share_pct.min():.1f}% to {single.throughput_coverage_share_pct.max():.1f}% "
         f"of the rise to FY2024 and generator size {single.generator_size_share_pct.min():.1f}% to "
         f"{single.generator_size_share_pct.max():.1f}%",
-        f"from {single.capacity_factor_share_pct.min():.1f}% to {single.capacity_factor_share_pct.max():.1f}%",
+        f"Capacity factor supplies {single.capacity_factor_share_pct.min():.1f}% to {single.capacity_factor_share_pct.max():.1f}% and "
+        f"utilization {single.utilization_inverse_share_pct.min():.1f}% to {single.utilization_inverse_share_pct.max():.1f}%",
         f"{whole['turnover_share_pct']:.0f}% by the method of Section 4.2 and "
         f"{whole['turnover_share_first_year_reference_pct']:.0f}% by two other common methods",
         *(
@@ -1927,7 +1931,8 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
                 ("and for generator size ", "generator_size"),
             )
         ),
-        f"generated {whole['fy2005_only']:.3f} MWh per tonne of waste, against {whole['fy2024_only']:.3f}",
+        f"Disappearing lineages generated {whole['fy2005_only']:.3f} MWh per tonne of waste in FY2005, against "
+        f"{whole['fy2024_only']:.3f} for appearing ones in FY2024",
         f"rose from {whole['both_years_fy2005']:.3f} to {whole['both_years_fy2024']:.3f}, mainly because their waste fell by "
         f"{100 * (1 - staying.loc['total_waste_million_t', 'ratio']):.0f}% while their generation rose by "
         f"{100 * (staying.loc['gross_generation_gwh', 'ratio'] - 1):.0f}%",
@@ -1944,7 +1949,6 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             "assignment_national_split",
             all(table_row(values) for values in split_rows)
             and all(phrase in prose for phrase in phrases)
-            and (bounded.loc["total_waste_million_t", "ratio"] < 0.8) == ("fell by more than a fifth" in prose)
             and round(100 * (1 - bounded.loc["mean_facility_t_day", "ratio"])) == 20
             and (every["share_of_log_change_pct"] - bounded["share_of_log_change_pct"]).abs().max() < 2
             and round(by_group["turnover_share_average_reference_pct"]["mwh_per_t_all_waste"]) == 70
@@ -1957,14 +1961,11 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
 
     # Section 4.2: start-year evidence on appearing and disappearing lineages.
     evidence = pd.read_csv(OUTPUT_DIR / "turnover_start_year_evidence.csv")
-    appearing, with_generator, both_years, stopped, earlier = evidence.itertuples(index=False)
+    appearing, with_generator, both_years, stopped, _ = evidence.itertuples(index=False)
     counts = pd.read_csv(OUTPUT_DIR / "link_and_turnover_counts.csv").set_index("measure")
     missed = counts.loc["possible_missed_links_of_earlier_start_years"]
     if counts.loc["possible_missed_links_placebo_maximum", "value"] > 2:
         raise ValueError("Appendix B.3 says the shifted search finds at most two pairs")
-    stage = pd.read_csv(OUTPUT_DIR / "fleet_turnover_decomposition.csv")
-    stage = stage[stage["analysis_group"].eq("Endpoint-common lineages")].set_index("fiscal_year")
-    continuing_points = stage.loc[2024, "installed_capacity_share_pct"] - stage.loc[2005, "installed_capacity_share_pct"]
     of = lambda measure: tuple(int(value) for value in counts.loc[measure, ["value", "of"]].fillna(0))  # noqa: E731
     words = {2: "two", 3: "three", 4: "four", 9: "Nine", 11: "Eleven"}
     phrases = [
@@ -1972,19 +1973,15 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         f"{words[of('continuing_lost_generator_idle_in_last_year')[0]]} of the {of('continuing_lost_generator')[0]} processed no waste in FY2024",
         f"{words[of('fy2005_bounded_records_start_after_year')[0]].capitalize()} of the others report a start year after FY2005, and "
         f"{words[of('fy2005_bounded_records_utilization_above_bound')[0]]} have utilization above 1.20",
-        f"Of the {appearing.total} lineages observed in FY2024 but not FY2005, "
+        f"Of the {appearing.total} appearing lineages, "
         f"{appearing.count} ({appearing.share_pct:.1f}%) report a start year of 2005 or later, "
         f"including {with_generator.count} of the {with_generator.total} with a generator",
-        f"That is the case for the {both_years.total} lineages observed in both years, where only {both_years.count} "
+        f"as the {both_years.total} lineages observed in both years do. Only {both_years.count} of those "
         f"({both_years.share_pct:.1f}%) report 2005 or later",
-        f"Of the {stopped.total}, {stopped.count} ({stopped.share_pct:.1f}%) report no throughput in their last record. "
-        f"By comparison, among lineages observed in both years, only {earlier.share_pct:.1f}% of the records before FY2024 report no "
-        "throughput",
-        f"Of the {appearing.total} appearing lineages, {missed['of']:.0f} report a start year before 2005, and {missed['value']:.0f} of "
-        "these closely match a disappearing lineage",
-        f"continuing lineages would supply {counts.loc['same_municipality_scenario_both_points', 'value']:.1f} of the 19.5 points, "
-        f"against {continuing_points:.1f} here",
-        f"from {continuing_points:.2f} to {counts.loc['rejoined_both_points', 'value']:.2f} points",
+        f"{stopped.count} of the {stopped.total} ({stopped.share_pct:.1f}%) report no throughput in their last record",
+        f"Of the {appearing.total} appearing lineages, {missed['of']:.0f} report a start year before 2005",
+        f"those observed in both years would supply {counts.loc['same_municipality_scenario_both_points', 'value']:.1f} of the "
+        "19.5 points",
         f"The search finds {missed['value']:.0f} pairs. In {counts.loc['possible_missed_links_municipality_code_changed', 'value']:.0f} of them",
         f"gives {counts.loc['rejoined_both', 'value']:.0f} lineages in both years, {counts.loc['rejoined_appearing', 'value']:.0f} "
         f"appearing, and {counts.loc['rejoined_disappearing', 'value']:.0f} disappearing",
@@ -1999,7 +1996,8 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         "lineages first observed without a generator later reported one",
         f"With them, total generation in FY2008 would be {counts.loc['fy2008_generation_gwh_all_entries', 'value'] / 1e3:.0f} million MWh "
         f"instead of about {counts.loc['fy2008_generation_gwh_possible_entries', 'value'] / 1e3:.0f} million",
-        f"In FY2024, {of('generators_1950_to_1999_kw')[0]} of {of('generators_1950_to_1999_kw')[1]} generators were rated between",
+        f"In FY2024, {of('generators_1950_to_1999_kw')[0]} of the {of('generators_1950_to_1999_kw')[1]} facilities with a generator "
+        "report a rating just below this limit, between 1,950 and 1,999 kW",
     ]
     guards.append(
         (
@@ -2055,18 +2053,13 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
         f"{large_first.loc['Before 1990', 'generating_pct']:.1f}% of the pre-1990 group, "
         f"{large_first.loc['1990-1999', 'generating_pct']:.1f}% of the 1990s group, and "
         f"{large_first.loc['2000-2009', 'generating_pct']:.1f}% of the 2000s group",
-        f"The {old['not_generating'].sum()} facilities of this size that started before 2000 and do not generate",
-        f"{counts.loc['old_100t_not_generating_under_200t', 'value']:.0f} of the "
-        f"{counts.loc['old_100t_not_generating_under_200t', 'of']:.0f} are below 200 t/day",
-        f"Of the {counts.loc['continuing_100t_generate_later', 'of']:.0f} lineages of 100 t/day or more that processed waste without "
-        f"generating in FY2005 and still operated in FY2024, only {counts.loc['continuing_100t_generate_later', 'value']:.0f} "
-        "generate in FY2024",
+        f"The {old['not_generating'].sum()} facilities of this size that started before 2000 and do not generate "
+        f"({old.loc['Before 1990', 'not_generating']} from before 1990 and {old.loc['1990-1999', 'not_generating']} from the 1990s)",
+        f"Most are not large: {counts.loc['old_100t_not_generating_under_200t', 'value']:.0f} are below 200 t/day",
         f"{counts.loc['started_2010_70_to_99t_generating', 'value']:.0f} of "
         f"{counts.loc['started_2010_70_to_99t_generating', 'of']:.0f} at 70-99 t/day generate, against "
         f"{counts.loc['started_2010_under_70t_generating', 'value']:.0f} of "
         f"{counts.loc['started_2010_under_70t_generating', 'of']:.0f} below 70 t/day",
-        f"{words[of('continuing_100t_generate_later_with_later_start_year')[0]]} of the "
-        f"{of('continuing_100t_generate_later')[0]} report a start year at least five years later",
         f"{of('continuing_100t_generate_later_without_later_start_year')[1]} do not report a start year at least five years later "
         f"in FY2024, and {of('continuing_100t_generate_later_without_later_start_year')[0]} of those",
         f"Of {of('first_operating_record_with_generator')[1]} facilities of this size that started since 2005 and whose first "
@@ -2088,7 +2081,182 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             + "; " + "; ".join(phrases) + ".",
         )
     )
+    guards += turnover_report_guards(prose)
     return guards
+
+
+def turnover_report_guards(prose: str) -> list[tuple[str, bool, str]]:
+    """Check the thesis numbers that come from the facility-change field, the second linkage, and the further checks."""
+    facts = pd.read_csv(OUTPUT_DIR / "facility_change_counts.csv").set_index("measure")
+    n = lambda name: f"{facts.loc[name, 'value']:,.0f}"  # noqa: E731
+    of = lambda name: f"{facts.loc[name, 'of']:,.0f}"  # noqa: E731
+    v = lambda name, places=1: f"{facts.loc[name, 'value']:.{places}f}"  # noqa: E731
+    pct = lambda name: f"{100 * facts.loc[name, 'value'] / facts.loc[name, 'of']:.1f}%"  # noqa: E731
+    three = lambda stem, places=2: ", ".join(  # noqa: E731
+        ("and " if part == "disappearing" else "") + v(f"{stem}_{part}_points", places) for part in ("both", "appearing", "disappearing")
+    )
+    second = pd.read_csv(OUTPUT_DIR / "second_linkage_split.csv").set_index("version")
+    main, strict, loose = (second.loc[next(name for name in second.index if name.startswith(start))] for start in ("Main", "Stricter", "Looser"))
+    gains = pd.read_csv(OUTPUT_DIR / "second_linkage_gains.csv").set_index("measure")
+    more = pd.read_csv(OUTPUT_DIR / "review_further_checks.csv").set_index("measure")
+    m = lambda name, places: f"{more.loc[name, 'value']:.{places}f}"  # noqa: E731
+    cohorts = ("Before 1990", "1990-1999", "2000-2009")
+    listed = lambda stem, places=2: "{}, {}, and {}".format(*(m(f"{stem}_{cohort}", places) for cohort in cohorts))  # noqa: E731
+    lead = pd.read_csv(OUTPUT_DIR / "review_size_against_factor.csv").set_index(["sample", "cohort"])
+    close = lead.loc[("Without start-year records", "2000-2009")]
+    early_half = lead.loc[("FY2005-FY2014 only", "2000-2009")]
+    both_limits = lead.loc[("FY2005-FY2014 only, without start-year records", "2000-2009")]
+    within = json.loads((OUTPUT_DIR / "manifests" / "05_panel_regression.json").read_text(encoding="utf-8"))["metadata"]
+    robust = pd.read_csv(OUTPUT_DIR / "review_cohort_gap_robustness.csv").set_index(["check", "cohort"])
+    small = [100 * -math.expm1(robust.loc[("Without generators of 500 kW or less", cohort), "generator_size_part"]) for cohort in cohorts]
+    reach = lambda name: f"{100 * more.loc[f'reaches_grant_size_{name}', 'value'] / more.loc[f'reaches_grant_size_{name}', 'of_or_standard_error']:.0f}%"  # noqa: E731
+    heating = 100 * (more.loc["waste_weighted_heating_value_fy2024_mj_kg", "value"] / more.loc["waste_weighted_heating_value_fy2005_mj_kg", "value"] - 1)
+    turnover = float(facts.loc["points_from_reported_lineages", "of"])
+    words = {2: "two", 8: "eight", 10: "ten"}
+    early = "early_start_appearing_explained_by_pairs"
+    groups = {
+        "assignment_owner_reports": [
+            f"Owners reported {n('appearing_reported_new')} of the {of('appearing_reported_new')} appearing lineages "
+            f"({pct('appearing_reported_new')}) as new after FY2005 and {n('disappearing_reported_closed')} of the "
+            f"{of('disappearing_reported_closed')} disappearing ones ({pct('disappearing_reported_closed')}) as closed",
+            f"Among those last seen since FY2007, when the field first marks closures, the share is "
+            f"{pct('disappearing_reported_closed_when_markable')}",
+            f"only about {v('random_cut_later_part_reported_new_pct', 0)}% of the later parts report a new facility",
+            f"Lineages reported as new or closed supply {v('points_from_reported_lineages')} of the {turnover:.1f} points",
+            f"Of the {of('appearing_generators_reported_new')} appearing lineages with a generator, "
+            f"{n('appearing_generators_reported_new')} were reported by their owners as new",
+            f"{n(early)} of these closely match a disappearing lineage",
+            f"lineages observed in both years would supply {v('joined_both_points', 2)} points",
+            f"Joining all {of('missed_links_same_year')} pairs gives {n('joined_both')} lineages in both years, {n('joined_appearing')} "
+            f"appearing, and {n('joined_disappearing')} disappearing, and the rise splits into {three('joined')} points",
+            f"Of the {n('joined_appearing')}, {n('outside_pairs_appearing_reported_new')} ({pct('outside_pairs_appearing_reported_new')}) "
+            "were reported as new",
+            f"{n('outside_pairs_disappearing_reported_closed_from_fy2009')} of "
+            f"{of('outside_pairs_disappearing_reported_closed_from_fy2009')} "
+            f"({pct('outside_pairs_disappearing_reported_closed_from_fy2009')}) were reported as closed",
+            f"Allowing that adds {words[int(facts.loc['missed_links_same_year', 'value'])]} pairs",
+            f"{n('both_years_reported_closed_in_fy2024').replace('21', 'Twenty-one')} of the 732 lineages were reported as closed in FY2024",
+        ],
+        "assignment_generator_gains": [
+            f"By their reported start years, {n('gained_rebuilt')} of the {of('gained_rebuilt')} were rebuilt, and {n('gained_small_unit')} "
+            "others added a generator of 350 kW or less",
+            f"coverage rises by {v('above_350kw_total_points')} points in all records but by only {v('above_350kw_both_points')} points",
+            f"only {of('first_generator_new_plant')} lineages first observed without a generator later reported one, and "
+            f"{n('first_generator_new_plant')} of these were new facilities whose generator was recorded later",
+            f"{n('first_generator_new_plant')} of these were new facilities recorded before their generator was, and "
+            f"{n('first_generator_rebuilt')} were rebuilt. Of the other "
+            f"{facts.loc['first_generator_small_unit', 'value'] + facts.loc['first_generator_larger_unit', 'value']:.0f}, "
+            f"{n('first_generator_small_unit')} added a generator of 350 kW or less",
+            f"the rise is {v('active_total_points')} points, and lineages that processed waste in both years supply {v('active_both_points')} of them",
+            f"In FY2005, {of('large_no_generation_fy2005_left')} lineages of 100 t/day or more processed waste without generating. By "
+            f"FY2024, {n('large_no_generation_fy2005_left')} of them had left the records without ever reporting a generator, "
+            f"{n('large_no_generation_fy2005_idle')} "
+            f"processed no waste, and {n('large_no_generation_fy2005_running')} were still running",
+            f"Of the {n('large_no_generation_fy2005_running')}, {of('large_later_start_generating')} report a start year at least five "
+            f"years later than before, which suggests rebuilding, and {'nine' if n('large_later_start_generating') == '9' else '?'} of these generate. "
+            f"Of the other {of('large_same_start_generating')}, only {n('large_same_start_generating')} generate, "
+            f"{words[int(facts.loc['large_same_start_generating_small_unit', 'value'])]} of them with a generator of 350 kW or less",
+            f"Of {of('large_same_start_generating')} non-generating facilities of that size that kept running from FY2005 to FY2024 without a rebuild, only "
+            f"{n('large_same_start_generating')} began to generate",
+        ],
+        "assignment_replacement_places": [
+            f"In {of('replacement_100t_generator_before')} places (municipality codes), a facility reported as closed was followed",
+            f"All {n('replacement_100t_none_before_generator_after')} places without a generator therefore gained one, against "
+            f"{n('large_same_start_generating')} of the {of('large_same_start_generating')} facilities that kept running",
+            f"In {n('replacement_100t_closed_one_of_100t')} of the {of('replacement_100t_closed_one_of_100t')} places a closed facility "
+            "was also of 100 t/day or more",
+            f"A closed facility had a generator in {n('replacement_100t_generator_before')} of the "
+            f"{of('replacement_100t_generator_before')} places, and a new one had a generator in all {n('replacement_100t_generator_after')}",
+            f"the number with a generator rose from {n('replacement_100t_generator_before')} to {n('replacement_100t_generator_after')}",
+            f"there are {of('replacement_70t_generator_before')} such places, and the number with a generator rose from "
+            f"{n('replacement_70t_generator_before')} to {n('replacement_70t_generator_after')}",
+            f"Below 70 t/day there are {of('replacement_under_70t_generator_before')}, and it went from one to none",
+            f"in {n('running_100t_generator_next_year_no_rebuild')} of {of('running_100t_generator_next_year_no_rebuild')} annual records "
+            f"({pct('running_100t_generator_next_year_no_rebuild')})",
+        ],
+        "assignment_ministry_reconciliation": [
+            f"because {n('fy2024_reported_closed_with_waste')} of the {n('fy2024_reported_closed')} reported as closed still handled waste",
+            f"the rise since FY2005 would be {v('without_closed_total_points')} points instead of 19.5, and the part from lineages "
+            f"observed in both years {v('without_closed_both_points')} points",
+            f"{n('fy2024_reported_closed')} are reported as closed and one more was set up by a prefecture, which leaves "
+            f"{n('ministry_rule_records')}. Of these, {n('ministry_rule_with_capacity')} report installed electrical capacity",
+            f"some use of waste heat, {n('ministry_rule_heat_use')}, also matches",
+            f"Of these, {n('no_waste_fy2024_suspended')} were suspended, {n('no_waste_fy2024_under_construction')} were under "
+            f"construction, {n('no_waste_fy2024_closed')} were reported as closed, and "
+            f"{'five' if n('no_waste_fy2024_no_reason') == '5' else '?'} give no reason",
+            f"Capacity coverage among the same records is {v('active_capacity_coverage_fy2024_pct')}%",
+            f"{n('no_generation_some_heat_use')} of the {of('no_generation_some_heat_use')} report some use, mostly hot water on site, and "
+            f"they handle {v('no_generation_some_heat_use_share_of_waste_pct')}% of all waste. The other {n('no_generation_no_heat_use')} "
+            f"report none and handle {v('no_generation_no_heat_use_share_of_waste_pct')}%",
+            f"{'Four' if n('old_large_no_generation_closed_in_fy2024') == '4' else '?'} were reported as closed in FY2024",
+        ],
+        "assignment_waste_and_generation_shift": [
+            f"waste at facilities without generation fell by {-facts.loc['waste_at_other_facilities_change_pct', 'value']:.0f}%, from "
+            f"{v('waste_at_other_facilities_fy2005_million_t')} to {v('waste_at_other_facilities_fy2024_million_t')} million tonnes",
+            f"generating facilities handled only {v('waste_at_generating_facilities_change_pct', 0)}% more waste",
+            f"Generation rose only in the {of('changed_episode_generation_ratio')} lineages whose reported configuration changed. In "
+            f"the {of('same_episode_generation_change_pct')} that stayed in the same asset episode, it fell by "
+            f"{-facts.loc['same_episode_generation_change_pct', 'value']:.0f}%",
+            f"it rose by about {heating:.0f}%, which would account for about {m('heating_value_share_of_national_rise_pct', 0)}% of the change",
+        ],
+        "assignment_second_linkage": [
+            f"The probabilistic linkage gives {main['both_points']:.1f} points",
+            f"it gives {main['histories']:,.0f} histories",
+            f"Of the {gains.loc['gained_generator_split_in_two', 'of']} lineages that gained a generator, the second linkage splits "
+            f"{gains.loc['gained_generator_split_in_two', 'value']}, and {gains.loc['gained_generator_split_and_rebuilt', 'value']} of "
+            "these were rebuilt",
+            f"{main['thesis_adjacent_links_also_found_pct']:.1f}% agree with the main linkage in both directions",
+            f"splits into {main['both_points']:.1f}, {main['appearing_points']:.1f}, and {main['disappearing_points']:.1f} points",
+            f"A stricter version gives {strict['both_points']:.1f} points for lineages observed in both years, and a looser one without the "
+            f"rebuilding rule gives {loose['both_points']:.1f}",
+        ],
+        "assignment_component_checks": [
+            f"(difference {close['size_minus_factor']:.2f}, 95% CI {close['ci_low']:.2f} to {close['ci_high']:+.2f})",
+            f"It is {-close['size_minus_factor']:.2f} (95% CI {-close['ci_high']:.2f} to {-close['ci_low']:.2f}) without start-year "
+            f"records and {-early_half['size_minus_factor']:.2f} ({-early_half['ci_high']:.2f} to {-early_half['ci_low']:.2f}) in "
+            "FY2005-FY2014",
+            f"In that period the utilization part ({robust.loc[('FY2005-FY2014 only', '2000-2009'), 'utilization_part']:.2f}) is almost as "
+            f"large as the generator-size part ({robust.loc[('FY2005-FY2014 only', '2000-2009'), 'generator_size_part']:.2f})",
+            f"the capacity-factor part is larger by {both_limits['size_minus_factor']:.2f} ({both_limits['ci_low']:.2f} to "
+            f"{both_limits['ci_high']:.2f})",
+            f"The within-to-total variance ratios are {within['within_total_log_design_intensity']:.3f} for log generator size, "
+            f"{within['within_total_log_gross_intensity']:.3f} for log gross MWh/t, and "
+            f"{within['within_total_log_capacity_factor']:.3f} for log capacity factor",
+            f"Leaving out the {m('small_generator_records', 0)} records with a generator of 500 kW or less makes the gaps smaller, at "
+            f"{small[0]:.0f}%, {small[1]:.0f}%, and {small[2]:.0f}%",
+            f"against {m('offsite_heat_share_2010 or later_pct', 0)}% in the newest. Among records without it, the gaps are smaller, at "
+            f"{listed('gap_without_offsite_records')}",
+            f"Adding it to the models gives gaps of {listed('gap_with_offsite_heat')}",
+            f"Among the {more.loc['records_without_offsite_heat', 'value']:,.0f} records that report no steam or hot water supplied off "
+            f"site, the gaps are {listed('gap_without_offsite_records')}. The generator-size parts are "
+            f"{listed('size_gap_without_offsite_records')}",
+            f"{reach('2010 or later')} of the generating facilities started since 2010 reach that size, against {reach('2000-2009')} of "
+            f"those from the 2000s and {reach('1990-1999')} of those from the 1990s",
+            f"12% corresponds to a generator of about {m('grant_12_percent_kw_per_t_day', 0)} kW per t/day of processing capacity, and "
+            f"25% to about {m('grant_25_percent_kw_per_t_day', 0)} kW",
+            f"without generators of 500 kW or less it is {more.loc['installed_capacity_elasticity_without_small_generators', 'value'] - 1:.3f}",
+            f"Across {more.loc['adjacent_year_pairs', 'value']:,.0f} pairs of adjacent years",
+            f"1% lower utilization goes with a {m('utilization_elasticity_of_capacity_factor', 1)}% lower capacity factor (SE "
+            f"{more.loc['utilization_elasticity_of_capacity_factor', 'of_or_standard_error']:.2f}). Gross MWh/t shows no clear change "
+            f"({m('utilization_elasticity_of_mwh_per_t', 2)}% lower, SE "
+            f"{more.loc['utilization_elasticity_of_mwh_per_t', 'of_or_standard_error']:.2f})",
+        ],
+    }
+    conditions = {
+        "assignment_owner_reports": facts.loc["missed_links_near_reported_new_or_closed", "value"] == 0
+        and "None of the 33 pairs carries a report of a new facility or a closure" in prose,
+        "assignment_replacement_places": facts.loc["replacement_70t_lost_generator", "value"] == 0,
+        "assignment_generator_gains": facts.loc["large_no_generation_fy2005_left_ever_reported_generator", "value"] == 0,
+        "assignment_component_checks": all(
+            64 < more.loc[f"offsite_heat_share_{cohort}_pct", "value"] < 69 for cohort in ("Before 1990", "1990-1999")
+        )
+        and "About two-thirds of the records in the two oldest cohorts report it" in prose,
+    }
+    checks = []
+    for name, phrases in groups.items():
+        absent = [phrase for phrase in phrases if phrase not in prose]
+        checks.append((name, not absent and conditions.get(name, True), "; ".join(phrases) + ("" if not absent else f". MISSING: {absent}")))
+    return checks
 
 
 def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
@@ -2159,7 +2327,14 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             checks,
             "stable_site_identity",
             key,
-            re.search(
+            (
+                # The thesis uses the single term "lineage" and defines it in Table 1.
+                "administrative link, not a verified physical site" in re.sub(r"\s+", " ", text)
+                and contains_context_number(text, r"lineages?", identity["stable_sites"], window=20)
+                and contains_context_number(text, r"asset episodes?", identity["asset_episodes"], window=40)
+            )
+            if is_professor_profile
+            else re.search(
                 r"(?:reconstruct|identit|resolver|link).{0,80}stable.{0,40}(?:site|lineage)|stable.{0,40}(?:site|lineage).{0,80}(?:reconstruct|identit|resolver|link)",
                 text,
                 re.IGNORECASE | re.DOTALL,
@@ -2250,7 +2425,7 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             key,
             contains_context_number(
                 text,
-                r"all[- ]record|endpoint|FY?2005.{0,60}FY?2024",
+                r"observed in\s+both\s+years\s+contribute" if is_professor_profile else r"all[- ]record|endpoint|FY?2005.{0,60}FY?2024",
                 fleet["all_record_endpoint_change_pct_points"],
                 (2,),
             )
@@ -2620,12 +2795,12 @@ def build_document_checks(metrics: dict[str, Any]) -> list[dict[str, Any]]:
                 "entry_scope_note",
                 key,
                 re.search(
-                    r"first reported generation.{0,80}not modeled",
+                    r"does\s+not\s+explain\s+why\s+some\s+facilities\s+add\s+a\s+generator",
                     text,
                     re.IGNORECASE | re.DOTALL,
                 )
                 is not None,
-                "State that first reported generation at an existing facility is not modeled.",
+                "State that the thesis does not explain why some facilities add a generator.",
             )
 
     if "supplement" in texts:

@@ -73,6 +73,12 @@ data/raw/facility_annual/*
   -> 06a_data_quality_sensitivity.py
   -> 06b_identifier_gap_audit.py
        test model stability, data bounds, and identifier continuity
+  -> 10_review_sensitivities.py
+       write the thesis sensitivity tables and further checks of the cohort gaps
+  -> 12_facility_change_checks.py
+       compare lineages with the owners' reports of new, closed, and suspended facilities
+  -> 13_second_record_linkage.py
+       repeat the coverage split with a second linking method
   -> 08_verify_claims.py
        verify registered paper-facing claims and stale-language guards
   -> output/*

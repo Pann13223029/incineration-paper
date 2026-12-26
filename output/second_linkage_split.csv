@@ -1,0 +1,5 @@
+version,histories,both,appearing,disappearing,both_points,appearing_points,disappearing_points,thesis_adjacent_links_also_found_pct,its_adjacent_links_also_in_thesis_pct
+Lineages used in the thesis,1688,732,282,586,2.18579235,9.020435218,8.294360556,,
+Main version (probability 0.90 or more),1678,720,294,598,0.8333333333,9.457593688,9.209661103,99.72567666,99.68465792
+"Stricter (0.999 or more, no change in start year or capacity)",1954,587,427,731,0.1703577513,6.711994597,12.61823578,98.52322604,99.84246861
+"Looser (0.50 or more, rebuilt plants may continue)",1644,743,271,575,1.34589502,9.495727381,8.658965724,99.83083394,99.64404691

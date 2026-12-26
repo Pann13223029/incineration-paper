@@ -20,6 +20,7 @@ Each cell is the total gap, with the generator-size part in parentheses.
 | Without start-year records | 6,330 | 476 | -1.27 (-1.56) | -0.71 (-0.88) | -0.29 (-0.26) |
 | Conservative engineering bounds | 6,432 | 490 | -1.23 (-1.55) | -0.68 (-0.87) | -0.28 (-0.27) |
 | Broad engineering bounds | 6,535 | 496 | -1.25 (-1.57) | -0.69 (-0.89) | -0.27 (-0.27) |
+| Without generators of 500 kW or less | 6,338 | 473 | -1.13 (-1.44) | -0.56 (-0.75) | -0.23 (-0.22) |
 
 Generator-size part as a percentage of the total gap:
 
@@ -35,6 +36,7 @@ Generator-size part as a percentage of the total gap:
 | Without start-year records | 123% | 124% | 91% | 1,000 |
 | Conservative engineering bounds | 126% | 128% | 96% | 1,111 |
 | Broad engineering bounds | 126% | 128% | 100% | 1,155 |
+| Without generators of 500 kW or less | 127% | 135% | 95% | 1,134 |
 
 ## 2. Processing capacity of each group of lineages in FY2005 and FY2024
 
@@ -123,3 +125,61 @@ with its 95% confidence interval.
 | same_start_median_generator_size_change_pct |   0.000 |  173 |
 | same_start_generator_size_changed_over_5pct |  47.000 |  173 |
 | same_start_generator_size_up_over_5pct      |  34.000 |  173 |
+
+## 5. Further checks
+
+Lead of generator size over capacity factor (difference between the two log gaps). A negative
+value means that generator size is the larger part of the gap.
+
+| sample                                         |   records | cohort      |   size_minus_factor |   standard_error |   ci_low |   ci_high |
+|:-----------------------------------------------|----------:|:------------|--------------------:|-----------------:|---------:|----------:|
+| All records                                    |      6511 | Before 1990 |              -1.581 |            0.097 |   -1.771 |    -1.390 |
+| All records                                    |      6511 | 1990-1999   |              -0.903 |            0.078 |   -1.057 |    -0.749 |
+| All records                                    |      6511 | 2000-2009   |              -0.173 |            0.061 |   -0.293 |    -0.054 |
+| Without start-year records                     |      6330 | Before 1990 |              -1.479 |            0.098 |   -1.672 |    -1.287 |
+| Without start-year records                     |      6330 | 1990-1999   |              -0.807 |            0.078 |   -0.960 |    -0.653 |
+| Without start-year records                     |      6330 | 2000-2009   |              -0.089 |            0.060 |   -0.208 |     0.029 |
+| FY2005-FY2014 only                             |      2882 | Before 1990 |              -1.540 |            0.121 |   -1.779 |    -1.302 |
+| FY2005-FY2014 only                             |      2882 | 1990-1999   |              -0.900 |            0.114 |   -1.124 |    -0.676 |
+| FY2005-FY2014 only                             |      2882 | 2000-2009   |              -0.184 |            0.098 |   -0.376 |     0.007 |
+| FY2005-FY2014 only, without start-year records |      2815 | Before 1990 |              -1.291 |            0.116 |   -1.519 |    -1.063 |
+| FY2005-FY2014 only, without start-year records |      2815 | 1990-1999   |              -0.654 |            0.109 |   -0.867 |    -0.441 |
+| FY2005-FY2014 only, without start-year records |      2815 | 2000-2009   |               0.043 |            0.089 |   -0.132 |     0.218 |
+
+The third column is a count where the measure is a share or a count, and a standard error
+clustered by lineage where the measure is an elasticity or a gap. Dropping generators of
+500 kW or less selects records by the outcome itself, so it is a sensitivity check only.
+
+| measure                                                |    value |   of_or_standard_error |
+|:-------------------------------------------------------|---------:|-----------------------:|
+| adjacent_year_pairs                                    | 5794.000 |                nan     |
+| utilization_elasticity_of_capacity_factor              |    1.006 |                  0.050 |
+| utilization_elasticity_of_mwh_per_t                    |    0.056 |                  0.051 |
+| small_generator_records                                |  173.000 |                 21.000 |
+| installed_capacity_elasticity_all                      |    1.532 |                  0.044 |
+| installed_capacity_elasticity_without_small_generators |    1.411 |                  0.034 |
+| offsite_heat_share_Before 1990_pct                     |   65.132 |                869.000 |
+| offsite_heat_share_1990-1999_pct                       |   67.284 |               2051.000 |
+| offsite_heat_share_2000-2009_pct                       |   44.904 |               2443.000 |
+| offsite_heat_share_2010 or later_pct                   |   31.098 |               1148.000 |
+| gap_with_offsite_heat_Before 1990                      |   -1.231 |                  0.077 |
+| gap_without_offsite_records_Before 1990                |   -1.166 |                  0.133 |
+| size_gap_without_offsite_records_Before 1990           |   -1.399 |                  0.139 |
+| gap_with_offsite_heat_1990-1999                        |   -0.667 |                  0.054 |
+| gap_without_offsite_records_1990-1999                  |   -0.517 |                  0.074 |
+| size_gap_without_offsite_records_1990-1999             |   -0.704 |                  0.085 |
+| gap_with_offsite_heat_2000-2009                        |   -0.263 |                  0.035 |
+| gap_without_offsite_records_2000-2009                  |   -0.240 |                  0.039 |
+| size_gap_without_offsite_records_2000-2009             |   -0.250 |                  0.043 |
+| records_without_offsite_heat                           | 3111.000 |               6511.000 |
+| waste_weighted_heating_value_fy2005_mj_kg              |    8.749 |                208.000 |
+| heating_value_coverage_fy2005_pct_of_waste             |   78.462 |                267.000 |
+| waste_weighted_heating_value_fy2024_mj_kg              |    8.991 |                358.000 |
+| heating_value_coverage_fy2024_pct_of_waste             |   88.563 |                404.000 |
+| heating_value_share_of_national_rise_pct               |    3.992 |                nan     |
+| grant_12_percent_kw_per_t_day                          |   12.222 |                nan     |
+| grant_25_percent_kw_per_t_day                          |   25.463 |                nan     |
+| reaches_grant_size_Before 1990                         |    2.000 |                 22.000 |
+| reaches_grant_size_1990-1999                           |   14.000 |                 99.000 |
+| reaches_grant_size_2000-2009                           |   61.000 |                124.000 |
+| reaches_grant_size_2010 or later                       |  132.000 |                156.000 |

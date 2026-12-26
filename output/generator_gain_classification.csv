@@ -1,0 +1,56 @@
+stable_site_id,first_fiscal_year,event_fiscal_year,capacity_t_day,event_kw,operating_records_before,start_year_shift,reported_new_ever,class,gained_between_endpoints
+site_023193e1d0b7,2005,2006,300,4000,1,35,False,Rebuilt (start year moved three years or more),True
+site_090c6b82f03e,2013,2015,205,3900,0,0,True,New plant recorded before its generator,False
+site_110377f88627,2018,2023,102,300,0,25,False,Rebuilt (start year moved three years or more),False
+site_1288f06eacb8,2005,2015,88.5,160,10,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_28999b476293,2005,2015,135,20,10,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_2ff0464f124e,2005,2016,150,275,11,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_314c9144da8a,2020,2021,92,1810,0,0,True,New plant recorded before its generator,False
+site_33783bb52e32,2011,2015,142,2850,0,0,True,New plant recorded before its generator,False
+site_397d1384f59f,2017,2020,110,1980,0,0,True,New plant recorded before its generator,False
+site_46a5344f27b5,2005,2010,218,2150,4,24,False,Rebuilt (start year moved three years or more),True
+site_49507e5c7b4e,2005,2024,225,1990,19,-1,False,"Larger unit, no reported rebuild",True
+site_4a00a5bd7e56,2005,2021,175,4150,16,33,True,Rebuilt (start year moved three years or more),True
+site_4bb62fd0b603,2005,2022,175,3320,17,33,False,Rebuilt (start year moved three years or more),True
+site_4d342980f1a6,2005,2006,140,2412,1,0,False,"Larger unit, no reported rebuild",False
+site_4f527b1e3732,2005,2009,220,5100,4,31,False,Rebuilt (start year moved three years or more),True
+site_501ca8aa361f,2005,2015,300,7650,10,39,True,Rebuilt (start year moved three years or more),True
+site_542ac5adf8e8,2020,2021,120,2390,0,0,True,New plant recorded before its generator,False
+site_565be3564272,2005,2022,90,340,17,0,True,"Unit of 350 kW or less, no reported rebuild",True
+site_586fe6462fc8,2005,2022,140,2920,17,34,True,Rebuilt (start year moved three years or more),True
+site_616104f10a78,2005,2016,222,320,11,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_6958d603c8ad,2005,2006,531,12000,1,27,True,Rebuilt (start year moved three years or more),True
+site_69a0cc514b58,2012,2014,380,8500,0,-1,True,New plant recorded before its generator,False
+site_69ba0a6aa21b,2021,2022,120,1990,0,0,True,New plant recorded before its generator,False
+site_6a05a758c979,2005,2015,190,160,10,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_751344d7173b,2005,2016,80,160,11,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_7c5860a0ae3c,2005,2006,530,9000,0,0,False,New plant recorded before its generator,True
+site_8553effc770d,2014,2017,120,1990,0,0,True,New plant recorded before its generator,False
+site_8734c1302c1a,2020,2021,215,4430,1,0,True,New plant recorded before its generator,False
+site_93e54880f6ce,2023,2024,120,2100,0,0,True,New plant recorded before its generator,False
+site_96bbb0cc10e6,2005,2021,71,1400,16,36,True,Rebuilt (start year moved three years or more),True
+site_aba00557c392,2005,2022,165,264,17,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_abbafb27b3a8,2017,2018,100,2000,0,1,True,New plant recorded before its generator,False
+site_b1ea51d2a9de,2021,2023,86,1400,0,0,True,New plant recorded before its generator,False
+site_b2a293b3f8a7,2005,2017,300,160,12,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_b2eeb89b753e,2017,2018,122.5,4870,0,0,True,New plant recorded before its generator,False
+site_b34db3639319,2015,2016,128,2310,1,-1,True,New plant recorded before its generator,False
+site_b46782955f68,2005,2006,24,900,1,0,True,"Larger unit, no reported rebuild",False
+site_b4a84489dafa,2005,2016,190,154,11,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_bd04b46dc65a,2008,2019,240,1990,11,0,False,"Larger unit, no reported rebuild",False
+site_bd4eaae2b97e,2018,2021,84,1470,1,0,True,New plant recorded before its generator,False
+site_ca85c1843bce,2013,2014,255,4600,0,0,True,New plant recorded before its generator,False
+site_cc9555b7aab4,2005,2014,150,1400,9,0,False,"Larger unit, no reported rebuild",True
+site_ce18fa6b9e97,2005,2021,120,1400,16,0,False,"Larger unit, no reported rebuild",True
+site_d1337e7f5c70,2015,2016,510,16700,0,0,True,New plant recorded before its generator,False
+site_d23b768d16db,2005,2019,200,4450,14,30,False,Rebuilt (start year moved three years or more),True
+site_d3bda35fe022,2005,2024,130,320,19,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_e0278c6bb85e,2005,2016,98,208,11,0,False,"Unit of 350 kW or less, no reported rebuild",True
+site_e22135c6e858,2005,2010,135,2000,5,20,True,Rebuilt (start year moved three years or more),True
+site_e25e6a6fd862,2007,2008,150,4650,1,0,False,"Larger unit, no reported rebuild",False
+site_e5d15c47cf90,2014,2016,70,1300,0,0,True,New plant recorded before its generator,False
+site_ebcd098807af,2005,2009,40,100,3,0,True,"Unit of 350 kW or less, no reported rebuild",False
+site_f03c5cb634c1,2009,2012,134,138,3,0,False,"Unit of 350 kW or less, no reported rebuild",False
+site_f7ab4d87540a,2005,2017,180,290,12,-5,False,"Unit of 350 kW or less, no reported rebuild",True
+site_f8e6313e052e,2015,2016,150,4300,0,-1,True,New plant recorded before its generator,False
+site_f91c01e2d37f,2005,2015,150,90,10,0,False,"Unit of 350 kW or less, no reported rebuild",True

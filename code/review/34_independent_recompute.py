@@ -2,7 +2,7 @@
 """Recompute the thesis numbers without using the analysis pipeline.
 
 This is a review tool, not canonical evidence. It reads the identified panel
-and two raw workbooks, rebuilds every ratio, sample and model from the raw
+and the raw workbooks, rebuilds every ratio, sample and model from the raw
 columns with its own code (numpy least squares and a hand-written
 cluster-robust covariance), and compares each result with the value printed in
 the thesis. It imports nothing from ``code/analysis``.
@@ -275,20 +275,19 @@ for cohort, point, low, high in (("Before 1990", -7.8, -15.5, 0.5), ("1990-1999"
     chk("  interval, high", pct(bL[cohort] + 1.96 * seL[cohort]), high, 0.06)
     chk("  smaller than the generator-size difference", float(abs(bL[cohort]) < abs(bK[cohort])), 1)
     chk("  capacity-factor part without start-year records", bL[cohort], {"Before 1990": -0.08, "1990-1999": -0.07, "2000-2009": -0.18}[cohort], 0.005)
-last_year = d[d.thr].groupby("stable_site_id").fiscal_year.max()
-closing_year = (s.fiscal_year == s.stable_site_id.map(last_year)) & (s.fiscal_year < 2024)
-steady = s[~opening_year & ~closing_year]
-bM, _, _ = ols(np.log(steady.F), design(steady), steady.stable_site_id)
-chk("records from a facility's last operating year", closing_year.sum(), 86)
-for cohort, lower in (("Before 1990", 5.6), ("1990-1999", 6.4), ("2000-2009", 15.9)):
-    chk(f"without start-year and last-year records, lower (%): {cohort}", -pct(bM[cohort]), lower, 0.05)
+for label, frame, columns, want in (("all records", s, Xb, (-0.17, None, None)), ("without start-year records", settled, design(settled), (-0.09, -0.21, 0.03)),
+                                    ("FY2005-FY2014", s[s.fiscal_year <= 2014], design(s[s.fiscal_year <= 2014]), (-0.18, -0.38, 0.01)),
+                                    ("FY2005-FY2014 without start-year records", settled[settled.fiscal_year <= 2014], design(settled[settled.fiscal_year <= 2014]), (0.04, -0.13, 0.22))):
+    lead, spread, _ = ols(np.log(frame.D) - np.log(frame.F), columns, frame.stable_site_id)
+    chk(f"2000s cohort, generator size minus capacity factor, {label}", lead["2000-2009"], want[0], 0.005)
+    if want[1] is not None:
+        chk("  interval, low", lead["2000-2009"] - 1.96 * spread["2000-2009"], want[1], 0.006)
+        chk("  interval, high", lead["2000-2009"] + 1.96 * spread["2000-2009"], want[2], 0.006)
 newest = s.cohort == "2010 or later"
 chk("start-year records in the sample", opening_year.sum(), 181)
 chk("  of which in the newest cohort", (opening_year & newest).sum(), 148)
 chk("  newest cohort, FY2005-FY2014 records", (newest & (s.fiscal_year <= 2014)).sum(), 102)
 chk("  newest cohort, FY2005-FY2014 start-year records", (newest & opening_year & (s.fiscal_year <= 2014)).sum(), 34)
-chk("  newest cohort, median capacity factor in the start year", s.F[newest & opening_year].median(), 0.452, 0.0005)
-chk("  newest cohort, median capacity factor a year later", s.F[newest & (s.fiscal_year - s.year_started == 1)].median(), 0.685, 0.0005)
 chk("records reporting full continuous operation", s.operation_mode.map(norm).str.contains("全連続運転").sum(), 6500)
 chk("median generator size, all cohorts", s.D.median(), 14.00, 0.005)
 start05, end24 = (s[s.fiscal_year == fy].set_index("stable_site_id") for fy in (2005, 2024))
@@ -325,9 +324,19 @@ chk_row("each lineage weighted equally", s, [(-1.41, -1.74), (-0.80, -0.97), (-0
 chk_row("without narrow-margin lineages", s[~s.stable_site_id.isin(set(uncertain.stable_site_id))], [(-1.25, -1.57), (-0.69, -0.88), (-0.27, -0.27)], 6450, 487)
 chk_row("still in the sample in FY2024", s[s.stable_site_id.isin(set(s.loc[s.fiscal_year == 2024, "stable_site_id"]))], [(-1.21, -1.49), (-0.70, -0.91), (-0.27, -0.27)], 5642, 401)
 chk_row("without start-year records", settled, [(-1.27, -1.56), (-0.71, -0.88), (-0.29, -0.26)], 6330, 476)
+chk_row("without generators of 500 kW or less", s[s.K > 500], [(-1.13, -1.44), (-0.56, -0.75), (-0.23, -0.22)], 6338, 473)
+away = s.heat_util_status.map(norm).str.contains("場外蒸気|場外温水")
+for cohort, want in (("Before 1990", 66.5), ("1990-1999", 66.5), ("2010 or later", 31)):
+    chk(f"off-site heat reported (%): {cohort}", 100 * away[s.cohort == cohort].mean(), want, 2.5 if want > 60 else 0.5)
+supplied = ols(np.log(s.Y), pd.concat([Xb, s.heat_util_status.map(norm).str.contains("場外蒸気").rename("steam"), s.heat_util_status.map(norm).str.contains("場外温水").rename("water")], axis=1).astype(float), lineage)[0]
+for cohort, want, total, size in (("Before 1990", -1.23, -1.17, -1.40), ("1990-1999", -0.67, -0.52, -0.70), ("2000-2009", -0.26, -0.24, -0.25)):
+    chk(f"total gap with off-site heat in the model: {cohort}", supplied[cohort], want, 0.005)
+    chk(f"records without off-site heat, total gap: {cohort}", dict(zip(COHORTS, gaps(s[~away])))[cohort][0], total, 0.0001)
+    chk(f"records without off-site heat, generator-size part: {cohort}", dict(zip(COHORTS, gaps(s[~away])))[cohort][1], size, 0.0001)
+chk("records without off-site heat", (~away).sum(), 3111)
 slope = lambda frame: ols(np.log(frame.D), design(frame), frame.stable_site_id)[0]["logC"]  # noqa: E731
 for label, frame, want in (("primary sample", s, 0.532), ("FY2005-FY2014", s[s.fiscal_year <= 2014], 0.474), ("FY2015-FY2024", s[s.fiscal_year >= 2015], 0.577),
-                           ("without narrow-margin lineages", s[~s.stable_site_id.isin(set(uncertain.stable_site_id))], 0.533)):
+                           ("without generators of 500 kW or less", s[s.K > 500], 0.411), ("without narrow-margin lineages", s[~s.stable_site_id.isin(set(uncertain.stable_site_id))], 0.533)):
     chk(f"generator size on log processing capacity: {label}", slope(frame), want, 0.0006)
 chk("narrow-margin lineages in the sample", len(set(uncertain.stable_site_id) & set(s.stable_site_id)), 6)
 h = s[heating.between(3, 25)].assign(H=heating)
@@ -345,6 +354,10 @@ def persistence(col: str) -> float:
     return merged["rank"].corr(merged["next_rank"])
 
 
+for label, col, want in (("generator size", "D", 0.036), ("gross MWh/t", "Y", 0.106), ("capacity factor", "F", 0.433)):
+    logs = np.log(s[col])
+    own = logs - logs.groupby(s.stable_site_id).transform("mean")
+    chk(f"within-lineage share of the variance: {label}", (own ** 2).sum() / ((logs - logs.mean()) ** 2).sum(), want, 0.0006)
 chk("year-to-year rank persistence: generator size", persistence("D"), 0.995, 0.0015)
 chk("year-to-year rank persistence: capacity factor", persistence("F"), 0.873, 0.0015)
 chk("year-to-year rank persistence: gross MWh/t", persistence("Y"), 0.961, 0.0015)
@@ -371,7 +384,6 @@ final_year = d.groupby("stable_site_id").fiscal_year.transform("max")
 final = d[(d.fiscal_year == final_year) & d.stable_site_id.isin(set(X))]
 chk("disappearing lineages with no throughput in the last record", (~final.thr).sum(), 359)
 chk("  share (%)", 100 * (~final.thr).mean(), 61.3, 0.05)
-chk("earlier records of lineages in both years with no throughput (%)", 100 * (~d.thr[(d.fiscal_year < 2024) & d.stable_site_id.isin(S)]).mean(), 8.9, 0.05)
 STARTS = {"Before 1990": (0, 1989), "1990-1999": (1990, 1999), "2000-2009": (2000, 2009), "2010 or later": (2010, 9999)}
 table5_new = {(False, "Before 1990"): (47, 1, 2.1, 0.43, 1.4), (False, "1990-1999"): (145, 2, 1.4, 0.94, 3.1), (False, "2000-2009"): (62, 7, 11.3, 0.50, 1.6), (False, "2010 or later"): (91, 26, 28.6, 0.44, 1.4),
               (True, "Before 1990"): (82, 22, 26.8, 1.50, 4.9), (True, "1990-1999"): (185, 100, 54.1, 2.03, 6.6), (True, "2000-2009"): (132, 118, 89.4, 0.28, 0.9), (True, "2010 or later"): (135, 134, 99.3, 0.02, 0.1)}
@@ -517,11 +529,10 @@ chk("average generator, change (%)", 100 * (kept24.K.mean() / kept5.K.mean() - 1
 chk("average generating facility, change in t/day (%)", 100 * (kept24.C.mean() / kept5.C.mean() - 1), -20, 0.5)
 chk("Table 9: factors multiply to the total", ratio["cover"] * ratio["D"] * ratio["F"] / ratio["U"] - ratio["all"], 0, 1e-9)
 chk("coverage and generator size together (%)", 100 * (np.log(ratio["cover"]) + np.log(ratio["D"])) / total_log, 84, 0.5)
-tonnes = n24["cover"] / n5["cover"] * y24.W.sum() / y5.W.sum()
-plate = tonnes / ratio["U"]
 chk("rise in gross generation (%)", 100 * (n24["G"] / n5["G"] - 1), 53, 0.5)
-chk("waste handled at generating facilities, change (%)", 100 * (tonnes - 1), 4, 0.5)
-chk("processing capacity at generating facilities, change (%)", 100 * (plate - 1), 21, 0.5)
+out5, out24 = (year[(year.G > 0) & (year.W > 0)] for year in (y5, y24))
+chk("waste handled at generating facilities, change (%)", 100 * (out24.W.sum() / out5.W.sum() - 1), 3, 0.5)
+chk("processing capacity at generating facilities, change (%)", 100 * (out24.C.sum() / out5.C.sum() - 1), 19, 0.5)
 
 
 def shares(first_years, last_years):
@@ -535,13 +546,17 @@ chk("three-year averages: ratio", times, 1.83, 0.005)
 for key, want in (("cover", 41.6), ("D", 40.2), ("U", 18.0), ("F", 0.2)):
     chk(f"three-year averages: share of the rise (%), {key}", part[key], want, 0.05)
 others = [shares((fy,), (2024,))[1] for fy in range(2006, 2011)]
-for key, low, high in (("cover", 40.8, 43.0), ("D", 35.1, 39.8), ("F", -3.8, 16.4)):
+for key, low, high in (("cover", 40.8, 43.0), ("D", 35.1, 39.8), ("F", -3.8, 16.4), ("U", 4.4, 22.1)):
     chk(f"single base years FY2006-FY2010, lowest share (%), {key}", min(o[key] for o in others), low, 0.05)
     chk(f"single base years FY2006-FY2010, highest share (%), {key}", max(o[key] for o in others), high, 0.05)
+joint = [o["F"] + o["U"] for o in others]
+chk("capacity factor and utilization together (%), from FY2005", 100 * (np.log(ratio["F"]) - np.log(ratio["U"])) / total_log, 15.6, 0.05)
+chk("  lowest from FY2006-FY2010", min(joint), 18.3, 0.05)
+chk("  highest from FY2006-FY2010", max(joint), 21.8, 0.05)
 levels = {fy: national(base[inside & (base.fiscal_year == fy)], d[d.fiscal_year == fy])["F"] for fy in range(2005, 2025)}
 chk("capacity factor falls every year FY2005-FY2009, and FY2024 lies between", float(levels[2005] > levels[2006] > levels[2007] > levels[2008] > levels[2009] < levels[2024] < levels[2005]), 1)
-chk("recorded waste FY2005 (million t)", y5.W.sum() / 1e6, 39.8, 0.05)
-chk("recorded waste FY2024 (million t)", y24.W.sum() / 1e6, 30.8, 0.05)
+chk("recorded waste FY2005 (million t)", y5.W.sum() / 1e6, 39.79, 0.005)
+chk("recorded waste FY2024 (million t)", y24.W.sum() / 1e6, 30.84, 0.005)
 chk("recorded waste fell by more than a fifth", float(y24.W.sum() / y5.W.sum() < 0.8), 1)
 v5, v24 = (base[inside & (base.fiscal_year == fy)] for fy in (2005, 2024))
 stay5, stay24 = (rows.stable_site_id.isin(S) for rows in (v5, v24))
@@ -621,6 +636,228 @@ try:
     close(start)
 except ImportError as error:  # pragma: no cover
     print(f"   skipped: {error}")
+
+# --------------------------------------------------------------------------
+start = section("9. The facility-change field, replacements and the Ministry count (Sections 3.4 and 4.1 to 5, Appendix B.3)")
+import openpyxl  # noqa: E402
+import xlrd  # noqa: E402
+
+plain = lambda v: re.sub(r"\s+", "", unicodedata.normalize("NFKC", "" if v is None or v != v else str(v)))  # noqa: E731
+
+
+def number(value: object) -> float:
+    text = plain(value).replace(",", "")
+    return float(text) if re.fullmatch(r"-?\d+(\.\d+)?", text) else 0.0
+
+
+def raw_rows(year: int) -> list[tuple]:
+    """Place, name, waste, capacity, start year and change report of every row in one workbook, found by header words."""
+    path = next(RAW.glob(f"fy{year}_incineration.xls*"))
+    if path.suffix == ".xls":
+        sheet = xlrd.open_workbook(path).sheet_by_index(0)
+        table = [sheet.row_values(i) for i in range(sheet.nrows)]
+    else:
+        table = [list(r) for r in openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0].iter_rows(values_only=True)]
+    top = next(i for i, r in enumerate(table) if any("改廃" in plain(v) for v in r))
+    where = lambda word: next(j for j, v in enumerate(table[top]) if plain(v).startswith(word))  # noqa: E731
+    code, name, waste, begun, change = where("地方公共団体コード"), where("施設名称"), where("年間処理量"), where("使用開始年度"), where("施設の改廃")
+    size = next(j for j, v in enumerate(table[top]) if re.match("(施設全体の)?処理能力", plain(v)))
+    return [(year, number(r[code]), plain(r[name]), round(number(r[waste]), 3), number(r[size]), number(r[begun]), plain(r[change]))
+            for r in table[top + 1:] if number(r[code])]
+
+
+raw = pd.DataFrame([r for year in range(2005, 2025) for r in raw_rows(year)], columns=["fiscal_year", "place", "name", "waste", "size", "begun", "change"])
+key = ["fiscal_year", "place", "name", "waste", "size", "begun"]
+clash = raw.groupby(key).change.nunique()
+d["place"], d["name"], d["waste"], d["size"], d["begun"] = num("muni_code").fillna(0), d.facility_name.map(plain), d.W.round(3), d.C.fillna(0), num("year_started").fillna(0)
+d["row_key"] = list(d[key].itertuples(index=False, name=None))
+report = raw.drop_duplicates(key).set_index(key).change
+d["change"] = [report.get(k) for k in d.row_key]
+chk("panel records without a raw row", d.change.isna().sum(), 0)
+unclear = d.row_key.isin(set(clash.index[clash > 1]))
+# One FY2007 plant fills two rows that differ only in this field; neither row is new or closed.
+chk("panel records whose raw rows disagree on a new facility or a closure", d.change[unclear].str.contains("新設|廃止").sum(), 0)
+d["change"] = d.change.fillna("")
+d["new"], d["shut"] = d.change.str.contains("新設"), d.change.str.contains("廃止")
+y5, y24 = d[d.fiscal_year == 2005], d[d.fiscal_year == 2024]
+a, b = y5.set_index("stable_site_id"), y24.set_index("stable_site_id")
+new_ids = set(d.stable_site_id[d.new & (d.fiscal_year > 2005)])
+shut_ids = set(d.stable_site_id[d.shut])
+last_year = d.groupby("stable_site_id").fiscal_year.max()
+markable = [i for i in X if last_year[i] >= 2007]
+chk("appearing lineages reported as new", len(set(E) & new_ids), 220)
+chk("disappearing lineages reported as closed", len(set(X) & shut_ids), 432)
+chk("  share of those last seen since FY2007 (%)", 100 * len(set(markable) & shut_ids) / len(markable), 81.2, 0.05)
+chk("closures marked before FY2007", d.shut[d.fiscal_year < 2007].sum(), 0)
+chk("appearing lineages with a generator, reported as new", sum(b.gen[i] and i in new_ids for i in E), 159)
+points = 100 * sum(b.gen[i] - b.gen[S].mean() for i in set(E) & new_ids) / len(b) + 100 * sum(a.gen[S].mean() - a.gen[i] for i in set(X) & shut_ids) / len(a)
+chk("points from lineages reported as new or closed", points, 14.7, 0.05)
+# Cut every lineage in both years at each of the 19 possible years and count the later parts that carry a report.
+news = d[d.stable_site_id.isin(set(S)) & d.new & (d.fiscal_year > 2005)].groupby("stable_site_id").fiscal_year.max()
+chk("random cut: later parts that report a new facility (%)", 100 * sum(sum(cut <= y for cut in range(2006, 2025)) for y in news) / 19 / len(S), 3, 0.5)
+chk("lineages in both years reported as closed in FY2024", b.shut[S].sum(), 21)
+
+# Missed links whose old and new rows stand in the same workbook, added to the 33 of section 7.
+order = d.sort_values("fiscal_year")
+filled = {side: order[order.stable_site_id.isin(set(ids))].groupby("stable_site_id")[["fiscal_year", "prefecture", "name", "year_started", "n_furnaces", "C", "W"]] for side, ids in (("new", E), ("old", X))}
+fresh, ended = filled["new"].first(), filled["old"].last()
+options = [
+    (len(set(zip(n.name_, n.name_[1:])) & set(zip(o.name_, o.name_[1:]))), n.Index, o.Index)
+    for n in fresh.rename(columns={"name": "name_"}).itertuples() for o in ended.rename(columns={"name": "name_"}).itertuples()
+    if n.prefecture == o.prefecture and n.fiscal_year == o.fiscal_year and n.year_started == o.year_started
+    and n.n_furnaces == o.n_furnaces and o.W == 0 and abs(n.C / o.C - 1) <= 0.02
+]
+extra: dict[str, str] = {}
+for _, one, other in sorted(options, reverse=True):
+    if one not in extra and other not in extra.values():
+        extra[one] = other
+chk("pairs in the same workbook", len(extra), 8)
+chk("the 33 pairs carrying a report of a new facility or a closure", sum(p[0] in new_ids or p[1] in shut_ids for p in pairs), 0)
+joint = {**{p[0]: p[1] for p in pairs}, **extra}
+chk("appearing lineages with a start year before 2005 among the pairs", sum(b.year_started[i] < 2005 for i in joint), 40)
+renamed = b.rename(index=joint)
+S3, E3, X3 = a.index.intersection(renamed.index), renamed.index.difference(a.index), a.index.difference(renamed.index)
+for label, got, want in (("both years", len(S3), 773), ("appearing", len(E3), 241), ("disappearing", len(X3), 545)):
+    chk(f"41 pairs joined: {label}", got, want)
+g0, g1 = a.gen[S3].mean(), renamed.gen[S3].mean()
+chk("41 pairs joined: both years (points)", 100 * (g1 - g0), 2.20, 0.005)
+chk("41 pairs joined: appearing (points)", 100 * len(E3) / len(renamed) * (renamed.gen[E3].mean() - g1), 8.78, 0.005)
+chk("41 pairs joined: disappearing (points)", 100 * len(X3) / len(a) * (g0 - a.gen[X3].mean()), 8.52, 0.005)
+chk("outside the pairs: appearing reported as new", len(set(E3) & new_ids), 219)
+late = [i for i in X3 if last_year[i] >= 2009]
+chk("outside the pairs: disappearing seen from FY2009", len(late), 463)
+chk("  reported as closed", len(set(late) & shut_ids), 418)
+
+# What the gains are, and the rise without very small units or idle records.
+gained = [i for i in S if not a.gen[i] and b.gen[i]]
+moved = [i for i in gained if b.year_started[i] - a.year_started[i] >= 3]
+chk("gained a generator and rebuilt", len(moved), 11)
+chk("gained a generator of 350 kW or less", sum(b.K[i] <= 350 for i in gained if i not in moved), 14)
+chk("  largest of them (kW)", max(b.K[i] for i in gained if i not in moved and b.K[i] <= 350), 340)
+big = lambda rows: rows.K.fillna(0) > 350  # noqa: E731
+chk("rise without generators of 350 kW or less (points)", 100 * (big(b).mean() - big(a).mean()), 17.7, 0.05)
+chk("  among lineages in both years", 100 * (big(b.loc[S]).mean() - big(a.loc[S]).mean()), 0.4, 0.05)
+aw, bw = a[a.thr], b[b.thr]
+both = aw.index.intersection(bw.index)
+chk("rise among records with waste (points)", 100 * (bw.gen.mean() - aw.gen.mean()), 23.4, 0.05)
+chk("  lineages that operated in both years", 100 * (bw.gen[both].mean() - aw.gen[both].mean()), 4.3, 0.05)
+
+# Facilities of 100 t/day or more that did not generate in FY2005.
+large = a[a.thr & ~a.out & (a.C >= 100)]
+kept_ids = [i for i in large.index if i in b.index]
+run_ids = [i for i in kept_ids if b.thr[i]]
+for label, got, want in (("in FY2005", len(large), 298), ("left the records", len(large) - len(kept_ids), 129), ("idle in FY2024", len(kept_ids) - len(run_ids), 17), ("still running", len(run_ids), 152)):
+    chk(f"100 t/day or more without generation: {label}", got, want)
+later = [i for i in run_ids if b.year_started[i] - a.year_started[i] >= 5]
+stayed = [i for i in run_ids if i not in later and b.out[i]]
+chk("  start year at least five years later", len(later), 12)
+chk("  of these, generating", sum(b.out[i] for i in later), 9)
+chk("  of the 13 others that generate, generator of 350 kW or less", sum(0 < b.K[i] <= 350 for i in stayed), 10)
+ever = order.groupby("stable_site_id").gen.any()
+chk("  of those that left, ever reported a generator", sum(ever[i] for i in large.index if i not in b.index), 0)
+
+# First generators over all 20 years.
+kinds = {"new": 0, "rebuilt": 0, "small": 0, "larger": 0}
+for _, h in order.groupby("stable_site_id"):
+    if h.gen.iloc[0] or not h.gen.any():
+        continue
+    first = h[h.gen].iloc[0]
+    earlier = h[h.fiscal_year < first.fiscal_year]
+    known = earlier.year_started.dropna()
+    if len(known) and h.year_started.iloc[-1] - known.iloc[0] >= 3:
+        kinds["rebuilt"] += 1
+    elif not earlier.thr.any() or first.fiscal_year - first.year_started <= 1:
+        kinds["new"] += 1
+    else:
+        kinds["small" if first.K <= 350 else "larger"] += 1
+for name, want in (("new", 20), ("rebuilt", 12), ("small", 16), ("larger", 7)):
+    chk(f"first generator after a record without one: {name}", kinds[name], want)
+
+# Closed facilities followed by a new one in the same municipality code.
+old_side, new_side = [], []
+for lineage, h in order.groupby("stable_site_id"):
+    w = h[h.thr]
+    if w.empty:
+        continue
+    end = w.iloc[-1]
+    if lineage in shut_ids and end.fiscal_year < 2024 and "破砕" not in str(end.facility_type):
+        old_side.append((lineage, end.prefecture, end.muni_code, end.fiscal_year, w.gen.any(), end.C))
+    w = w[w.year_started >= 2006]
+    if w.empty or "二十三区" in w.name.iloc[0]:
+        continue
+    begin = w.iloc[0]
+    told = h[h.new & (h.fiscal_year - h.year_started).between(-6, 2)]
+    if len(told) and 0 <= begin.fiscal_year - begin.year_started <= 1:
+        new_side.append((lineage, begin.prefecture, begin.muni_code, begin.fiscal_year, w.gen.iloc[:2].any(), begin.C))
+for label, low, high, wanted in (("100 t/day or more", 100, 1e9, (56, 17, 56)), ("70 t/day or more", 70, 1e9, (68, 18, 65)), ("below 70 t/day", 0, 70, (21, 1, 0))):
+    places: dict[tuple, list] = {}
+    for n in new_side:
+        for o in old_side:
+            if low <= n[5] < high and n[1:3] == o[1:3] and n[0] != o[0] and -3 <= o[3] - n[3] <= 1:
+                seen = places.setdefault(n[1:3], [False, False])
+                seen[0], seen[1] = seen[0] or bool(o[4]), seen[1] or bool(n[4])
+    if low == 100:
+        chk("  places without a generator before", sum(not v[0] for v in places.values()), 39)
+        chk("  of these, with one after", sum(v[1] and not v[0] for v in places.values()), 39)
+        chk("  places where a closed facility was of 100 t/day or more", len({n[1:3] for n in new_side for o in old_side if n[5] >= 100
+            and n[1:3] == o[1:3] and n[0] != o[0] and -3 <= o[3] - n[3] <= 1 and o[5] >= 100}), 51)
+    for name, got, want in zip(("places", "generator before", "generator after"), (len(places), sum(v[0] for v in places.values()), sum(v[1] for v in places.values())), wanted):
+        chk(f"closed and new facility, {label}: {name}", got, want)
+risk = added = 0
+for _, h in order.groupby("stable_site_id"):
+    for now, then in zip(h.itertuples(), h.iloc[1:].itertuples()):
+        if then.fiscal_year == now.fiscal_year + 1 and not now.gen and now.thr and now.C >= 100 and now.fiscal_year - now.year_started >= 2:
+            risk += 1
+            added += then.gen and not then.new and not then.year_started - now.year_started >= 5
+chk("running without a generator, 100 t/day or more: annual records", risk, 4543)
+chk("  reported a generator the next year without a rebuild", added, 19)
+
+# The Ministry's own count, and what the records without waste or generation are.
+prefectural = y24.muni_code.astype(float).mod(1000).eq(0)
+kept24 = y24[~y24.shut & ~prefectural]
+chk("FY2024 records reported as closed", y24.shut.sum(), 22)
+chk("  of which handled waste", (y24.shut & y24.thr).sum(), 11)
+chk("FY2024 records by the Ministry's rule", len(kept24), 991)
+chk("  with installed capacity", kept24.gen.sum(), 413)
+chk("  sharing another line's generator", (kept24.out & ~kept24.gen).sum(), 2)
+use = y24.heat_util_status.map(plain)
+uses_heat = ~use.isin(["", "無し", "なし", "-"])
+chk("  using waste heat", uses_heat[kept24.index].sum(), 710)
+without = b[~b.shut]
+kept_both = S.intersection(without.index)
+chk("rise without the closed facilities (points)", 100 * (without.gen.mean() - a.gen.mean()), 20.0, 0.05)
+chk("  lineages in both years (points)", 100 * (without.gen[kept_both].mean() - a.gen[kept_both].mean()), 2.7, 0.05)
+idle24 = y24[~y24.thr]
+stopped_, building, shut_ = idle24.change.str.contains("休止"), idle24.change.str.contains("建設中"), idle24.shut
+for label, got, want in (("suspended", stopped_.sum(), 106), ("under construction", (building & ~stopped_ & ~shut_).sum(), 13), ("closed", (shut_ & ~stopped_).sum(), 11), ("no reason", (~stopped_ & ~building & ~shut_).sum(), 5)):
+    chk(f"FY2024 records without waste: {label}", got, want)
+working24 = y24[y24.thr]
+chk("capacity coverage among records with waste (%)", 100 * working24.C[working24.gen].sum() / working24.C.sum(), 75.4, 0.05)
+quiet = working24[~working24.out]
+heated = uses_heat[quiet.index]
+chk("no generation, some heat use", heated.sum(), 293)
+chk("  share of all waste (%)", 100 * quiet.W[heated].sum() / y24.W.sum(), 15.2, 0.05)
+chk("no generation, no heat use", (~heated).sum(), 176)
+chk("  share of all waste (%)", 100 * quiet.W[~heated].sum() / y24.W.sum(), 4.7, 0.05)
+chk("145 large older facilities without generation, reported as closed", (quiet.shut & (quiet.C >= 100) & (quiet.year_started < 2000)).sum(), 4)
+
+# Where the waste and the generation moved (Section 4.4).
+side = {(y, flag): rows.W[rows.out == flag].sum() / 1e6 for y, rows in ((2005, y5), (2024, y24)) for flag in (True, False)}
+chk("waste at facilities without generation, FY2005 (million t)", side[2005, False], 15.7, 0.05)
+chk("waste at facilities without generation, FY2024 (million t)", side[2024, False], 6.1, 0.05)
+chk("  change (%)", 100 * (side[2024, False] / side[2005, False] - 1), -61, 0.5)
+chk("waste at generating facilities, change (%)", 100 * (side[2024, True] / side[2005, True] - 1), 3, 0.5)
+valid = lambda r: r.gen & r.thr & r.out & (r.G / r.W.where(r.W > 0)).between(0.01, 0.80) & (r.G / (8.76 * r.K)).between(0.02, 1.20)  # noqa: E731
+ga, gb = a.G.where(valid(a), 0).fillna(0), b.G.where(valid(b), 0).fillna(0)
+unchanged = [i for i in S if a.asset_episode_id[i] == b.asset_episode_id[i]]
+chk("lineages in the same episode", len(unchanged), 678)
+chk("  change in their generation (%)", 100 * (gb[unchanged].sum() / ga[unchanged].sum() - 1), -6, 0.5)
+changed = [i for i in S if i not in set(unchanged)]
+chk("lineages with a changed configuration", len(changed), 54)
+chk("  their generation rose", float(gb[changed].sum() > ga[changed].sum()), 1)
+chk("grant sizes: generator for 12% efficiency (kW per t/day)", 0.12 * 8800 / 3.6 / 24, 12, 0.5)
+chk("grant sizes: generator for 25% efficiency (kW per t/day)", 0.25 * 8800 / 3.6 / 24, 25, 0.5)
+close(start)
 
 print(f"\nTOTAL: {sum(RESULTS)} of {len(RESULTS)} values match the thesis")
 sys.exit(0 if all(RESULTS) else 1)

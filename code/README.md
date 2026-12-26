@@ -30,12 +30,12 @@ simulations.
 | 11 | `06_robustness.py` | Test component results across windows, weights, bounds, and within-episode designs. |
 | 12 | `06a_data_quality_sensitivity.py` | Audit sample flow, ages, engineering bounds, heating values, and duplicates. |
 | 13 | `06b_identifier_gap_audit.py` | Audit official-code gaps, code-regime resets, and restored lineage continuity. |
-| 14 | `08_verify_claims.py` | Verify registered paper-facing claims and stale-language guards. |
+| 14 | `10_review_sensitivities.py` | Write the thesis sensitivity tables: cohort gaps under ten checks, capacity factor with and without start-year records, size against capacity factor, the heating-value check, and the utilization, off-site heat, and grant-size checks. |
+| 15 | `12_facility_change_checks.py` | Read the owners' new, closed, suspended, and transferred reports from the workbooks; compare them with the lineages; classify gained generators; reconcile with the Ministry's counts; and compare closures with new facilities by municipality code. |
+| 16 | `13_second_record_linkage.py` | Link the records again with match probabilities and repeat the coverage split. A sensitivity check, not a validation of the links. |
+| 17 | `08_verify_claims.py` | Verify registered paper-facing claims and stale-language guards. |
 
-`10_review_sensitivities.py` runs on its own, before `08_verify_claims.py`. It
-writes the thesis sensitivity tables, including the capacity-factor comparison
-without start-year records (`output/review_capacity_factor_comparison.csv`,
-`output/review_start_year_counts.csv`). `publishing/thesis_word_layout.py` sets
+`publishing/thesis_word_layout.py` sets
 the styles, tables, contents list, and page numbers of the Word thesis.
 
 The numbering is historical; the order in `07_rebuild_analysis.py` is authoritative.

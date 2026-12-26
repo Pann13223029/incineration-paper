@@ -15,6 +15,12 @@
    facility's first year is often partial. The capacity-factor differences are
    compared with and without records from the reported start year, with the
    counts that show why this matters most for the newest cohort.
+5. Further checks on the reading of the gaps: a confidence interval for the lead
+   of generator size over capacity factor, the gaps without very small generators
+   and with off-site heat supply in the model, how MWh/t and capacity factor move
+   when the same facility's utilization changes from one year to the next, the
+   reported heating value behind the national rise, and how many facilities reach
+   the generator size implied by the national grant's efficiency levels.
 
 No canonical stage or sample definition is changed. The script reuses the
 shared control design (05_panel_regression.common_design) and the bound sets
@@ -22,19 +28,27 @@ and estimator of 06_robustness.
 
 Outputs: output/review_cohort_gap_robustness.csv,
 output/review_endpoint_group_sizes.csv, output/review_thermal_check.csv,
-output/review_capacity_factor_comparison.csv, output/review_start_year_counts.csv
-and output/review_sensitivities.md.
+output/review_capacity_factor_comparison.csv, output/review_start_year_counts.csv,
+output/review_size_against_factor.csv, output/review_further_checks.csv and
+output/review_sensitivities.md.
 """
 
 from __future__ import annotations
 
 import importlib.util
+import unicodedata
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from panel_utils import (
+    CAPACITY_FACTOR_CEIL,
+    CAPACITY_FACTOR_FLOOR,
+    EFF_CEIL,
+    EFF_FLOOR,
+    HEATING_VALUE_CEIL_MJ_KG,
+    HEATING_VALUE_FLOOR_MJ_KG,
     OUTPUT_DIR,
     build_full_fleet_frame,
     build_operating_power_frame,
@@ -49,11 +63,20 @@ SIZES_CSV = OUT / "review_endpoint_group_sizes.csv"
 THERMAL_CSV = OUT / "review_thermal_check.csv"
 CAPACITY_FACTOR_CSV = OUT / "review_capacity_factor_comparison.csv"
 START_YEAR_CSV = OUT / "review_start_year_counts.csv"
+SIZE_FACTOR_CSV = OUT / "review_size_against_factor.csv"
+FURTHER_CSV = OUT / "review_further_checks.csv"
 REPORT_MD = OUT / "review_sensitivities.md"
 
 COHORTS = ["Before 1990", "1990-1999", "2000-2009"]
 COHORT_TERMS = [f"cohort_{name}" for name in COHORTS]
 ALL_COHORTS = [*COHORTS, "2010 or later"]
+SMALL_GENERATOR_KW = 500
+# Minimum power-generation efficiency (%) for support at one-half of the cost,
+# FY2009-FY2013, by processing capacity (t/day), from the Ministry's manual. The
+# test uses rated output and the waste's energy at full processing capacity.
+GRANT_EFFICIENCY = [(100, 12), (150, 14), (200, 15.5), (300, 17), (450, 18.5), (600, 20),
+                    (800, 21), (1000, 22), (1400, 23), (1800, 24), (np.inf, 25)]
+GRANT_HEATING_VALUE_KJ_KG = 8800
 
 
 def load_stage(filename: str, name: str):
@@ -120,6 +143,8 @@ def robustness_table(panel: pd.DataFrame) -> pd.DataFrame:
         ("Without start-year records", without_start_year(main), False),
         ("Conservative engineering bounds", bounded("Conservative engineering bounds"), False),
         ("Broad engineering bounds", bounded("Broad engineering bounds"), False),
+        (f"Without generators of {SMALL_GENERATOR_KW} kW or less",
+         main[main["power_capacity_kw"].gt(SMALL_GENERATOR_KW)].copy(), False),
     ]
     rows = []
     for label, frame, equal in checks:
@@ -335,6 +360,112 @@ def start_year_counts(panel: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["measure", "value", "of"])
 
 
+# ----------------------------------------------------------- 5. further checks
+def size_against_factor(panel: pd.DataFrame) -> pd.DataFrame:
+    """The lead of the generator-size part over the capacity-factor part, with its interval."""
+    main = build_regression_frame(panel)
+    early = main[main["fiscal_year"].le(2014)].copy()
+    rows = []
+    for label, frame in (
+        ("All records", main),
+        ("Without start-year records", without_start_year(main)),
+        ("FY2005-FY2014 only", early),
+        ("FY2005-FY2014 only, without start-year records", without_start_year(early)),
+    ):
+        difference = frame["log_generator_design_intensity"] - frame["log_electrical_capacity_factor"]
+        for cohort, (estimate, se) in cohort_gaps(difference, frame).items():
+            rows.append({
+                "sample": label,
+                "records": int(len(frame)),
+                "cohort": cohort,
+                "size_minus_factor": estimate,
+                "standard_error": se,
+                "ci_low": estimate - 1.96 * se,
+                "ci_high": estimate + 1.96 * se,
+            })
+    return pd.DataFrame(rows)
+
+
+def adjacent_year_response(main: pd.DataFrame) -> list[tuple]:
+    """How log MWh/t and log capacity factor move with log utilization in one facility."""
+    ordered = main.sort_values(["asset_episode_id", "fiscal_year"]).copy()
+    ordered["log_utilization"] = np.log(ordered["capacity_utilization_raw"])
+    columns = ["log_efficiency_raw", "log_electrical_capacity_factor", "log_utilization", "fiscal_year"]
+    change = ordered.groupby("asset_episode_id")[columns].diff()
+    previous = ordered["fiscal_year"] - 1
+    keep = change["fiscal_year"].eq(1) & previous.gt(ordered["year_started"])
+    change, frame = change[keep], ordered[keep]
+    years = pd.get_dummies(frame["fiscal_year"], prefix="fy", drop_first=True, dtype=float)
+    design = pd.concat([change["log_utilization"], years], axis=1)
+    design.insert(0, "const", 1.0)
+    rows = [("adjacent_year_pairs", len(change), np.nan)]
+    for name, outcome in (("capacity_factor", "log_electrical_capacity_factor"), ("mwh_per_t", "log_efficiency_raw")):
+        model = ROBUSTNESS.fit_clustered_model(change[outcome], design, frame["analysis_facility_id"], None)
+        rows.append((f"utilization_elasticity_of_{name}", float(model.params["log_utilization"]), float(model.bse["log_utilization"])))
+    return rows
+
+
+def further_checks(panel: pd.DataFrame) -> pd.DataFrame:
+    main = build_regression_frame(panel)
+    cohort = main["reported_start_year_cohort"].astype(str)
+    rows = adjacent_year_response(main)
+
+    # Very small generators and the installed-capacity elasticity.
+    small = main["power_capacity_kw"].le(SMALL_GENERATOR_KW)
+    rows.append(("small_generator_records", int(small.sum()), int(main.loc[small, "analysis_facility_id"].nunique())))
+    for label, frame in (("all", main), ("without_small_generators", main[~small])):
+        design = COMPONENT.common_design(frame, include_utilization=False)
+        model = ROBUSTNESS.fit_clustered_model(np.log(frame["power_capacity_kw"]), design, frame["analysis_facility_id"], None)
+        rows.append((f"installed_capacity_elasticity_{label}", float(model.params["log_capacity_t_day"]), float(model.bse["log_capacity_t_day"])))
+
+    # Off-site heat supply, as reported in the heat-use field.
+    heat = main["heat_util_status"].fillna("").astype(str).map(lambda value: unicodedata.normalize("NFKC", value))
+    supply = pd.DataFrame({"steam": heat.str.contains("場外蒸気"), "hot_water": heat.str.contains("場外温水")}, index=main.index)
+    offsite = supply.any(axis=1)
+    rows += [(f"offsite_heat_share_{name}_pct", 100 * float(offsite[cohort.eq(name)].mean()), int(cohort.eq(name).sum())) for name in ALL_COHORTS]
+    design = pd.concat([COMPONENT.common_design(main, include_utilization=False), supply.astype(float)], axis=1)
+    total = ROBUSTNESS.fit_clustered_model(main["log_efficiency_raw"], design, main["analysis_facility_id"], None)
+    without = main[~offsite]
+    alone = {name: cohort_gaps(without[column], without) for name, column in
+             (("total", "log_efficiency_raw"), ("size", "log_generator_design_intensity"))}
+    for name, term in zip(COHORTS, COHORT_TERMS):
+        rows += [
+            (f"gap_with_offsite_heat_{name}", float(total.params[term]), float(total.bse[term])),
+            (f"gap_without_offsite_records_{name}", *alone["total"][name]),
+            (f"size_gap_without_offsite_records_{name}", *alone["size"][name]),
+        ]
+    rows.append(("records_without_offsite_heat", len(without), len(main)))
+
+    # Reported heating value of the waste at the facilities behind the national rise.
+    fleet = panel[panel["throughput_t_year"].gt(0) & panel["power_generated_mwh"].gt(0) & panel["power_capacity_kw"].gt(0)].copy()
+    gross = fleet["power_generated_mwh"] / fleet["throughput_t_year"]
+    factor = fleet["power_generated_mwh"] / (8.76 * fleet["power_capacity_kw"])
+    fleet = fleet[gross.between(EFF_FLOOR, EFF_CEIL) & factor.between(CAPACITY_FACTOR_FLOOR, CAPACITY_FACTOR_CEIL)]
+    fleet["mj_kg"] = fleet["heating_value_kj_kg"] / 1000
+    level = {}
+    for year in (2005, 2024):
+        records = fleet[fleet["fiscal_year"].eq(year)]
+        known = records[records["mj_kg"].between(HEATING_VALUE_FLOOR_MJ_KG, HEATING_VALUE_CEIL_MJ_KG)]
+        level[year] = float(np.average(known["mj_kg"], weights=known["throughput_t_year"]))
+        rows.append((f"waste_weighted_heating_value_fy{year}_mj_kg", level[year], len(known)))
+        rows.append((f"heating_value_coverage_fy{year}_pct_of_waste", 100 * float(known["throughput_t_year"].sum() / records["throughput_t_year"].sum()), len(records)))
+    split = pd.read_csv(OUT / "national_link_split.csv").set_index(["sample", "quantity"])
+    rise = np.log(float(split.loc[("Records within bounds", "mwh_per_t_all_waste"), "ratio"]))
+    rows.append(("heating_value_share_of_national_rise_pct", 100 * float(np.log(level[2024] / level[2005]) / rise), np.nan))
+
+    # The generator size implied by the grant's efficiency levels.
+    latest = main[main["fiscal_year"].eq(2024)]
+    limits, levels = zip(*GRANT_EFFICIENCY)
+    needed = np.array(levels)[np.searchsorted(np.array(limits), latest["capacity_t_day"].to_numpy(), side="left")]
+    implied_kw = needed / 100 * GRANT_HEATING_VALUE_KJ_KG / 86.4  # kW per t/day
+    reaches = latest["generator_design_intensity_kw_per_t_day"].ge(implied_kw)
+    rows += [("grant_12_percent_kw_per_t_day", 0.12 * GRANT_HEATING_VALUE_KJ_KG / 86.4, np.nan),
+             ("grant_25_percent_kw_per_t_day", 0.25 * GRANT_HEATING_VALUE_KJ_KG / 86.4, np.nan)]
+    groups = latest["reported_start_year_cohort"].astype(str)
+    rows += [(f"reaches_grant_size_{name}", int(reaches[groups.eq(name)].sum()), int(groups.eq(name).sum())) for name in ALL_COHORTS]
+    return pd.DataFrame(rows, columns=["measure", "value", "of_or_standard_error"])
+
+
 def main() -> int:
     panel = load_panel()
     robustness = robustness_table(panel)
@@ -346,6 +477,9 @@ def main() -> int:
     thermal.to_csv(THERMAL_CSV, index=False, float_format="%.6g")
     comparison.to_csv(CAPACITY_FACTOR_CSV, index=False, float_format="%.6g")
     start_counts.to_csv(START_YEAR_CSV, index=False, float_format="%.6g")
+    lead, further = size_against_factor(panel), further_checks(panel)
+    lead.to_csv(SIZE_FACTOR_CSV, index=False, float_format="%.6g")
+    further.to_csv(FURTHER_CSV, index=False, float_format="%.6g")
 
     lines = [
         "# Review Sensitivity Checks (December 2026)",
@@ -472,9 +606,24 @@ def main() -> int:
         cells = [f"{percent(row.estimate):+.1f}% ({percent(row.ci_low):+.1f} to {percent(row.ci_high):+.1f})" for row in block.itertuples()]
         lines.append(f"| {sample} | {block['records'].iloc[0]:,} | {block['lineages'].iloc[0]:,} | " + " | ".join(cells) + " |")
     lines += ["", start_counts.to_markdown(index=False, floatfmt=".3f")]
+    lines += [
+        "",
+        "## 5. Further checks",
+        "",
+        "Lead of generator size over capacity factor (difference between the two log gaps). A negative",
+        "value means that generator size is the larger part of the gap.",
+        "",
+        lead.to_markdown(index=False, floatfmt=".3f"),
+        "",
+        "The third column is a count where the measure is a share or a count, and a standard error",
+        "clustered by lineage where the measure is an elasticity or a gap. Dropping generators of",
+        f"{SMALL_GENERATOR_KW} kW or less selects records by the outcome itself, so it is a sensitivity check only.",
+        "",
+        further.to_markdown(index=False, floatfmt=".3f"),
+    ]
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {ROBUSTNESS_CSV.name}, {SIZES_CSV.name}, {THERMAL_CSV.name}, "
-          f"{CAPACITY_FACTOR_CSV.name}, {START_YEAR_CSV.name}, {REPORT_MD.name}")
+          f"{CAPACITY_FACTOR_CSV.name}, {START_YEAR_CSV.name}, {SIZE_FACTOR_CSV.name}, {FURTHER_CSV.name}, {REPORT_MD.name}")
     return 0
 
 
