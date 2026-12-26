@@ -1,5 +1,9 @@
 # Sources to open in the Firecrawl round (26 December 2026, evening)
 
+**Status: not run.** Firecrawl had no credits on the evening of 26 December 2026, and the author decided to
+skip the round. Nothing below was confirmed or refuted by it. The list stays as a reading list for anyone who
+wants to open these sources before submission.
+
 Firecrawl's daily allowance was used up during the third check round, so that round read sources with
 the ordinary web tools. These pages could not be opened, or were only partly read. Priority order.
 
