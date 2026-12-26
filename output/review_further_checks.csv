@@ -2,6 +2,8 @@ measure,value,of_or_standard_error
 adjacent_year_pairs,5794,
 utilization_elasticity_of_capacity_factor,1.00634,0.0500421
 utilization_elasticity_of_mwh_per_t,0.0557444,0.0512177
+mean_mwh_per_t_change_waste_fell_pct,0.878146,3536
+mean_mwh_per_t_change_waste_did_not_fall_pct,0.901324,2258
 small_generator_records,173,21
 installed_capacity_elasticity_all,1.53202,0.0435106
 installed_capacity_elasticity_without_small_generators,1.41062,0.0337749

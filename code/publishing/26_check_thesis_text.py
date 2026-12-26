@@ -109,6 +109,8 @@ def prose_md(section: str) -> list[str]:
         if not block or block.startswith(("|", "![", "#", "**Table", "**Figure", "**Keywords")):
             continue
         block = re.sub(r"(?m)^> ?", "", block)
+        if re.match(r"(?:-|1\.) ", block):
+            block = re.sub(r"(?m)^(?:-|\d+\.) +", "", block)  # list markers
         paragraphs.append(normalize(block, "md"))
     return [p for p in paragraphs if len(p.split()) > 3]
 
@@ -125,7 +127,8 @@ def prose_tex(section: str) -> list[str]:
         section = re.sub(rf"\\begin\{{{env}\*?\}}.*?\\end\{{{env}\*?\}}", "", section, flags=re.S)
     section = re.sub(r"\\begingroup.*?\\endgroup", "", section, flags=re.S)
     section = re.sub(r"\\(?:sub)*section\*?\{[^}]*\}", "", section)
-    section = re.sub(r"\\(?:begin|end)\{quote\}", "", section)
+    section = re.sub(r"\\(?:begin|end)\{(?:quote|itemize|enumerate)\}|\\item\b", "", section)
+    section = re.sub(r"\\\[.*?\\\]", "", section, flags=re.S)
     section = re.sub(r"\\(?:clearpage|newpage|noindent|par|medskip|smallskip|bigskip)\b", "", section)
     section = re.sub(r"\\label\{[^}]*\}", "", section)
     paragraphs = [normalize(block.strip(), "tex") for block in re.split(r"\n\s*\n", section) if block.strip()]
@@ -145,7 +148,7 @@ def normalize(text: str, fmt: str) -> str:
         text = text.replace("---", "-").replace("--", "-")
         text = text.replace(r"\(", "$").replace(r"\)", "$")
         text = re.sub(r"\\([%&$_#])", r"\1", text)
-        text = text.replace("~", " ").replace(r"\,", "").replace(r"\ ", " ")
+        text = text.replace(r"$\times$", "×").replace("~", " ").replace(r"\,", "").replace(r"\ ", " ")
     else:
         text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
         text = re.sub(r"(?<![\w*])\*([^*]{1,80})\*(?![\w*])", r"\1", text)

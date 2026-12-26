@@ -155,6 +155,8 @@ clustered by lineage where the measure is an elasticity or a gap. Dropping gener
 | adjacent_year_pairs                                    | 5794.000 |                nan     |
 | utilization_elasticity_of_capacity_factor              |    1.006 |                  0.050 |
 | utilization_elasticity_of_mwh_per_t                    |    0.056 |                  0.051 |
+| mean_mwh_per_t_change_waste_fell_pct                   |    0.878 |               3536.000 |
+| mean_mwh_per_t_change_waste_did_not_fall_pct           |    0.901 |               2258.000 |
 | small_generator_records                                |  173.000 |                 21.000 |
 | installed_capacity_elasticity_all                      |    1.532 |                  0.044 |
 | installed_capacity_elasticity_without_small_generators |    1.411 |                  0.034 |

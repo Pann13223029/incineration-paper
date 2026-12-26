@@ -17,6 +17,11 @@ panel and reports:
 5. How the thesis counts reconcile with the Ministry's published FY2024 counts.
 6. What happened to the large FY2005 facilities that did not generate, where the
    waste totals changed, and a simple benchmark for older large facilities.
+7. Checks asked for in review: how much of the rise in facility coverage remains
+   at the FY2005 size mix, the turnover share of facility coverage under three
+   reference choices, the electricity of continuing lineages on all records and
+   within the bounds, the measured heating value beside the calculated one, and
+   FY2005 capacities that appear to describe one furnace.
 
 The reports come from the owners in the same survey. They support a reading of
 the turnover and verify no opening or closure. No sample, link, or headline
@@ -39,7 +44,13 @@ import numpy as np
 import pandas as pd
 
 from identity_utils import _record_fingerprint
-from panel_utils import OUTPUT_DIR, load_panel, write_stage_manifest
+from panel_utils import (
+    HEATING_VALUE_CEIL_MJ_KG,
+    HEATING_VALUE_FLOOR_MJ_KG,
+    OUTPUT_DIR,
+    load_panel,
+    write_stage_manifest,
+)
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
@@ -54,6 +65,7 @@ REPORT_MD = OUT / "facility_change_checks.md"
 NEW, OPERATING, BUILDING = "新設", "新規稼働", "建設中"
 CLOSED, SUSPENDED, TRANSFERRED = "廃止", "休止", "移管"
 SMALL_KW = 350
+KCAL_LAST_YEAR = 2006
 LARGE_T_DAY = 100
 
 
@@ -74,8 +86,10 @@ def read_change_field() -> pd.DataFrame:
     """Read the field from the 20 raw workbooks, in the parser's row order."""
     parser = load_stage("02_parse_facility_panel.py", "parse_stage")
     fields = tuple(parser.STANDARDIZED_FIELDS)
-    parser.COLUMN_DEFS = [*parser.COLUMN_DEFS, ("facility_change", ["改廃"])]
-    parser.STANDARDIZED_FIELDS = (*fields, "facility_change")
+    # The workbooks give a calculated heating value, which the parser keeps, and a
+    # measured one in the next column.
+    parser.COLUMN_DEFS = [*parser.COLUMN_DEFS, ("facility_change", ["改廃"]), ("measured_heating_value", ["実測値"])]
+    parser.STANDARDIZED_FIELDS = (*fields, "facility_change", "measured_heating_value")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         raw = pd.concat([parser.parse_year(year) for year in parser.CANONICAL_FISCAL_YEARS], ignore_index=True)
@@ -83,6 +97,8 @@ def read_change_field() -> pd.DataFrame:
         unicodedata.normalize("NFKC", value).replace(" ", "").strip() if isinstance(value, str) else ""
         for value in raw["facility_change"]
     ]
+    kcal = raw["fiscal_year"].le(KCAL_LAST_YEAR)  # these workbooks state kcal/kg in the column header
+    raw["measured_mj_kg"] = pd.to_numeric(raw["measured_heating_value"], errors="coerce") * np.where(kcal, 4.184, 1) / 1000
     return raw
 
 
@@ -104,7 +120,7 @@ def attach_change_field(panel: pd.DataFrame) -> pd.DataFrame:
     columns = list(source.columns)
     identifiers = source.apply(lambda row: "record_" + _record_fingerprint(row, columns)[:20], axis=1)
     lookup = pd.DataFrame(
-        {"source_record_id": identifiers, "facility_change": raw["facility_change"]}
+        {"source_record_id": identifiers, "facility_change": raw["facility_change"], "measured_mj_kg": raw["measured_mj_kg"]}
     ).drop_duplicates("source_record_id")
     frame = panel.merge(lookup, on="source_record_id", how="left", validate="one_to_one", indicator="matched")
     if not frame.pop("matched").eq("both").all():
@@ -471,7 +487,24 @@ def replacement_counts(frame: pd.DataFrame) -> list[tuple]:
         ahead = following.loc[at_risk.index]
         rebuilt = (ahead["year_started"] - at_risk["year_started"]).ge(5) | ahead["reported_new"].astype(bool)
         rows.append((f"running_{label}_generator_next_year_no_rebuild",
-                     int((ahead["has_generator"].astype(bool) & ~rebuilt).sum()), len(at_risk)))
+                     int((ahead["has_generator"].astype(bool) & ~rebuilt).sum()), int((~rebuilt).sum())))
+    # A place can hold more than one facility: another one may already have generated.
+    places = replacement_places(frame, LARGE_T_DAY, np.inf)
+    opened = frame[frame["processes_waste"] & frame["year_started"].ge(2006) & frame["capacity_t_day"].ge(LARGE_T_DAY)]
+    opened = opened.groupby("stable_site_id").head(1).groupby(["prefecture", "muni_code"])["fiscal_year"].min()
+    elsewhere = 0
+    for place in places.index[~places["generator_before"]]:
+        year_before = frame[
+            frame["prefecture"].eq(place[0]) & frame["muni_code"].eq(place[1])
+            & frame["fiscal_year"].eq(opened[place] - 1) & frame["processes_waste"]
+        ]
+        elsewhere += bool(year_before["has_generator"].any())
+    rows.append(("replacement_100t_none_before_but_another_running_generator", elsewhere, int((~places["generator_before"]).sum())))
+    # The same comparison with the size limit on the closed facility instead of the new one.
+    by_closed = replacement_places(frame, 0, np.inf)
+    by_closed = by_closed[by_closed["largest_closed_t_day"].ge(LARGE_T_DAY)]
+    none_before = by_closed[~by_closed["generator_before"]]
+    rows.append(("replacement_closed_100t_none_before_generator_after", int(none_before["generator_after"].sum()), len(none_before)))
     return rows
 
 
@@ -607,6 +640,118 @@ def benchmark(ends: Endpoints) -> list[tuple]:
     return rows
 
 
+# --------------------------------------------------- 7. checks asked for in review
+def size_mix(ends: Endpoints) -> list[tuple]:
+    """Facility coverage in FY2024 if the three size classes had kept their FY2005 weights."""
+    rows, tables = [], {}
+    for year, records in ((2005, ends.first), (2024, ends.last)):
+        known = records[records["capacity_t_day"].gt(0)]
+        sizes = pd.cut(known["capacity_t_day"], [0, LARGE_T_DAY, 300, np.inf], right=False, labels=["under_100", "100_to_299", "300_or_more"])
+        tables[year] = known.groupby(sizes, observed=False)["has_generator"].agg(["sum", "count"])
+        rows += [(f"with_generator_{name}t_fy{year}", int(row["sum"]), int(row["count"])) for name, row in tables[year].iterrows()]
+    first, last = tables[2005], tables[2024]
+    weights = first["count"] / first["count"].sum()
+    fixed = 100 * float((weights * (last["sum"] / last["count"] - first["sum"] / first["count"])).sum())
+    total = 100 * float(last["sum"].sum() / last["count"].sum() - first["sum"].sum() / first["count"].sum())
+    return [*rows, ("coverage_change_at_fy2005_size_mix_points", fixed, np.nan), ("coverage_change_records_with_capacity_points", total, np.nan)]
+
+
+def coverage_references(ends: Endpoints) -> list[tuple]:
+    """Turnover share of the change in facility coverage under three reference choices."""
+    first, last = ends.first["has_generator"], ends.last["has_generator"]
+    change = last.mean() - first.mean()
+    weight_new, weight_gone = len(ends.appearing) / len(last), len(ends.disappearing) / len(first)
+    stay = last[ends.both].mean() - first[ends.both].mean()
+
+    def turnover(reference: float) -> float:
+        arriving = weight_new * (last[ends.appearing].mean() - reference)
+        leaving = weight_gone * (reference - first[ends.disappearing].mean())
+        return 100 * (arriving + leaving) / change
+
+    return [
+        ("coverage_turnover_share_main_pct", 100 * (1 - stay / change), np.nan),
+        ("coverage_turnover_share_first_year_reference_pct", turnover(first.mean()), np.nan),
+        ("coverage_turnover_share_average_reference_pct", turnover((first.mean() + last.mean()) / 2), np.nan),
+    ]
+
+
+def continuing_electricity(ends: Endpoints) -> list[tuple]:
+    same = ends.both[(ends.first.loc[ends.both, "asset_episode_id"].to_numpy() == ends.last.loc[ends.both, "asset_episode_id"].to_numpy())]
+    rows = []
+    for label, ids in (("both_years", ends.both), ("same_episode", same)):
+        first, last = ends.first.loc[ids], ends.last.loc[ids]
+        rows.append((f"waste_change_{label}_pct", 100 * (last["waste_t"].sum() / first["waste_t"].sum() - 1), len(ids)))
+        for rule, name in (("generates", "all_records"), ("generates_within_bounds", "within_bounds")):
+            old, new = first[first[rule]], last[last[rule]]
+            level = [part["output_mwh"].sum() / part["waste_t"].sum() for part in (old, new)]
+            rows += [
+                (f"generation_change_{label}_{name}_pct", 100 * (new["output_mwh"].sum() / old["output_mwh"].sum() - 1), len(ids)),
+                (f"waste_with_generation_change_{label}_{name}_pct", 100 * (new["waste_t"].sum() / old["waste_t"].sum() - 1), len(ids)),
+                (f"mwh_per_t_{label}_{name}_fy2005", level[0], len(old)),
+                (f"mwh_per_t_{label}_{name}_fy2024", level[1], len(new)),
+                (f"mwh_per_t_change_{label}_{name}_pct", 100 * (level[1] / level[0] - 1), np.nan),
+                (f"generator_size_change_{label}_{name}_pct", 100 * (
+                    (new["installed_kw"].sum() / new["capacity_t_day"].sum()) / (old["installed_kw"].sum() / old["capacity_t_day"].sum()) - 1), np.nan),
+            ]
+    return rows
+
+
+def heating_values(ends: Endpoints) -> list[tuple]:
+    """Waste-weighted heating value behind the national rise, calculated and measured."""
+    split = pd.read_csv(OUT / "national_link_split.csv").set_index(["sample", "quantity"])
+    rise = np.log(float(split.loc[("Records within bounds", "mwh_per_t_all_waste"), "ratio"]))
+    rows = []
+    for name in ("calculated", "measured"):
+        level = {}
+        for year, records in ((2005, ends.first), (2024, ends.last)):
+            valid = records[records["generates_within_bounds"]]
+            value = valid["heating_value_kj_kg"] / 1000 if name == "calculated" else valid["measured_mj_kg"]
+            known = value.between(HEATING_VALUE_FLOOR_MJ_KG, HEATING_VALUE_CEIL_MJ_KG)
+            level[year] = float(np.average(value[known], weights=valid.loc[known, "waste_t"]))
+            rows.append((f"heating_value_{name}_fy{year}_mj_kg", level[year], int(known.sum())))
+        ratio = level[2024] / level[2005]
+        rows += [(f"heating_value_{name}_change_pct", 100 * (ratio - 1), np.nan),
+                 (f"heating_value_{name}_share_of_national_rise_pct", 100 * float(np.log(ratio) / rise), np.nan)]
+    return rows
+
+
+def main_text_references(ends: Endpoints) -> list[tuple]:
+    """Two references in the main text: the usual generator of a new facility, and what the two rebuild rules find."""
+    last = ends.last
+    similar = last[last["processes_waste"] & last["capacity_t_day"].between(LARGE_T_DAY, 120) & last["year_started"].ge(2010)]
+    first, now = ends.first.loc[ends.both], last.loc[ends.both]
+    changed = first["asset_episode_id"].to_numpy() != now["asset_episode_id"].to_numpy()
+    shift = now["year_started"] - first["year_started"]
+    if shift[~changed].ge(5).any():
+        raise ValueError("A facility counts as rebuilt without a new asset episode")
+    return [
+        ("started_2010_100_to_120t_median_generator_kw", float(similar["installed_kw"].median()), len(similar)),
+        ("changed_episode_start_year_five_or_more_later", int(shift[changed].ge(5).sum()), int(changed.sum())),
+        ("changed_episode_start_year_three_or_four_later", int(shift[changed].between(3, 4).sum()), int(changed.sum())),
+    ]
+
+
+def one_furnace_capacities(frame: pd.DataFrame, ends: Endpoints) -> list[tuple]:
+    """FY2005 capacities whose next changed report is the old value times the furnaces."""
+    corrected = ends.first["capacity_t_day"].copy()
+    for lineage, history in frame[frame["stable_site_id"].isin(ends.first.index)].groupby("stable_site_id"):
+        first = history[history["fiscal_year"].eq(2005)].iloc[0]
+        old, furnaces = first["capacity_t_day"], first["n_furnaces"]
+        if not (old > 0 and furnaces >= 2):
+            continue
+        later = history[history["fiscal_year"].gt(2005) & history["capacity_t_day"].gt(0) & history["capacity_t_day"].ne(old)].head(1)
+        if len(later) and later["n_furnaces"].iloc[0] == furnaces and later["year_started"].iloc[0] == first["year_started"] \
+                and np.isclose(later["capacity_t_day"].iloc[0], old * furnaces, rtol=0.01):
+            corrected[lineage] = old * furnaces
+    changed = corrected.ne(ends.first["capacity_t_day"]) & corrected.notna()
+    known = corrected[corrected.gt(0)]
+    return [
+        ("one_furnace_capacity_fy2005", int(changed.sum()), len(ends.first)),
+        ("one_furnace_capacity_fy2005_with_generator", int((changed & ends.first["has_generator"]).sum()), int(changed.sum())),
+        ("share_100t_or_more_fy2005_corrected_pct", 100 * float(known.ge(LARGE_T_DAY).mean()), len(known)),
+    ]
+
+
 def write_report(by_year: pd.DataFrame, gains: pd.DataFrame, counts: pd.DataFrame) -> None:
     classes = gains.groupby("class").agg(
         lineages=("class", "size"), minimum_kw=("event_kw", "min"), median_kw=("event_kw", "median"), maximum_kw=("event_kw", "max")
@@ -664,6 +809,12 @@ def main() -> int:
         *large_facility_fates(frame, ends),
         *waste_totals(ends),
         *benchmark(ends),
+        *size_mix(ends),
+        *coverage_references(ends),
+        *continuing_electricity(ends),
+        *heating_values(ends),
+        *one_furnace_capacities(frame, ends),
+        *main_text_references(ends),
     ]
     counts = pd.DataFrame(rows, columns=["measure", "value", "of"])
     if counts["measure"].duplicated().any():
@@ -674,7 +825,7 @@ def main() -> int:
     write_report(by_year, gains, counts)
     write_stage_manifest(
         "12_facility_change_checks",
-        inputs=["data/raw/facility_annual", "data/processed/incineration_panel.csv", "data/processed/incineration_panel_identified.csv"],
+        inputs=["data/raw/facility_annual", "data/processed/incineration_panel.csv", "data/processed/incineration_panel_identified.csv", "output/national_link_split.csv"],
         outputs=[str(path.relative_to(REPO_ROOT)) for path in (FIELD_CSV, BY_YEAR_CSV, COUNTS_CSV, GAINS_CSV, REPORT_MD)],
         metadata={"records": int(len(frame)), "records_with_a_report": int(frame["facility_change"].ne("").sum())},
     )

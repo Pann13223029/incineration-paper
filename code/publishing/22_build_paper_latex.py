@@ -31,6 +31,7 @@ ENTRY_FLOW_SCRIPT = REPO_ROOT / "paper" / "figures" / "build_figure_entry_sample
 THESIS_ENTRY_SUPPORT_SCRIPT = (
     REPO_ROOT / "paper" / "figures" / "build_thesis_entry_support.py"
 )
+THESIS_SHARES_SCRIPT = REPO_ROOT / "paper" / "figures" / "build_thesis_shares.py"
 THESIS_COHORT_COMPONENTS_SCRIPT = (
     REPO_ROOT / "paper" / "figures" / "build_thesis_cohort_components.py"
 )
@@ -58,7 +59,7 @@ def build_figures(profile: str) -> None:
     ]
     if profile == "professor":
         scripts.extend(
-            [THESIS_ENTRY_SUPPORT_SCRIPT, THESIS_COHORT_COMPONENTS_SCRIPT]
+            [THESIS_ENTRY_SUPPORT_SCRIPT, THESIS_SHARES_SCRIPT, THESIS_COHORT_COMPONENTS_SCRIPT]
         )
 
     for script in scripts:

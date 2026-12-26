@@ -16,11 +16,11 @@
     "code/analysis/06a_data_quality_sensitivity.py": "dc15dc8ff043f9fee1d1ba0767de23d36e4d0e1610eb3a751e2dbb3aa19c2d3d",
     "code/analysis/06b_identifier_gap_audit.py": "ae0dd194a3d4315158ee475f36410def68673325cb3251b4651e985d37c2133e",
     "code/analysis/07_rebuild_analysis.py": "c6319682bc27ab34bb1f3d4f4d864c24fa46d26323413ece7275c17b5eadcc21",
-    "code/analysis/08_verify_claims.py": "f2f296c306a5f2963b71aea6f8b46b9f61d549a3aed05e9eda9a4ecfefe245ca",
+    "code/analysis/08_verify_claims.py": "b569feae3c036ff4fc7100f6e25ea97102bf1dfd5558717ac9a890e117aa0d01",
     "code/analysis/09_examiner_sensitivities.py": "10a3966c30020c0429894864003e29d4b09a9d5bb8fbb3e4244e68f24f70a40f",
-    "code/analysis/10_review_sensitivities.py": "d666038847e34efc9a1a0e3b7b6f88920a1f917cf89c5b2cdeacfd96df65106c",
+    "code/analysis/10_review_sensitivities.py": "897f5f86814a5052c348d25966951940b19ca525d5661b536a66cbcdb2c175b3",
     "code/analysis/11_link_and_turnover_checks.py": "2d4c1c61edf29d0bc80a8c69629a9f4d8966db1729f4d66589b5e7eee267d2d6",
-    "code/analysis/12_facility_change_checks.py": "2b0cf27c94c4936faa8c2246723e8134166cab93ebc6655d663056becc0d872a",
+    "code/analysis/12_facility_change_checks.py": "9da9e03a25f555c2a41371e41c9a464f5097799edbaa85db4b8779820c3b95c9",
     "code/analysis/13_second_record_linkage.py": "62ceec6ef392212fd1f836a467f28dff3051d98f46a8e9236448c4aac8c79a17",
     "code/analysis/identity_utils.py": "f7853f17e05df2d88ac7ce49c63e4c88e69ebb7ee33f5ab235f42e61cf8733a5",
     "code/analysis/panel_utils.py": "33ed5175aac38448cb5892a59bd944f249a25fdf909f2e57e204c7b39d001944",
@@ -54,12 +54,14 @@
   "input_sha256": {
     "data/processed/incineration_panel.csv": "d1760be8b5f039e4d29536a5f4dbd51e7265085236bfe895410c8c528f0f96dc",
     "data/processed/incineration_panel_identified.csv": "ff6913f314b56e571ac87d3d208f83461cb59d69fdd57798779158bc907ea66b",
-    "data/raw/facility_annual": "d77a8847dbc2035e5b8003ed85d8b5150ad21a7c4c5dde7b9c7d95dfb3754085"
+    "data/raw/facility_annual": "d77a8847dbc2035e5b8003ed85d8b5150ad21a7c4c5dde7b9c7d95dfb3754085",
+    "output/national_link_split.csv": "ad6891f58b2f4457f376c2e32c07aa9604a8258068d154d7685f9fcc36a6ff50"
   },
   "inputs": [
     "data/raw/facility_annual",
     "data/processed/incineration_panel.csv",
-    "data/processed/incineration_panel_identified.csv"
+    "data/processed/incineration_panel_identified.csv",
+    "output/national_link_split.csv"
   ],
   "metadata": {
     "records": 23593,
@@ -68,8 +70,8 @@
   "output_sha256": {
     "data/processed/facility_change_field.csv": "cbbd0ede94873833e4a69d7bb821ef48ab98f7d629a02ca4ddf4bcb729932d1d",
     "output/facility_change_by_year.csv": "aea5abe6ca8413fc1e8c726aa07d2df5b40666e09817d3ac7ce3fd8047358b8d",
-    "output/facility_change_checks.md": "e2dd6d15e1e56bea240df2fae6cd0603926a0b8f7efa0b2690e6c8d14bb5bb47",
-    "output/facility_change_counts.csv": "789e04aba331a48abb16306e848cd3829a17db35ba5d2f656221aede9851b7ed",
+    "output/facility_change_checks.md": "b112e712317b399797e777b3f58683e85992bb453e8e0168c4c58711d1517f97",
+    "output/facility_change_counts.csv": "d2e6137160f61a06aaccebe9a794fe624147f2f9d29982b16d6c8f6f9ebd1ca9",
     "output/generator_gain_classification.csv": "6d1657781ba6d3d627ce824975888073ce14d9386069c9c42180a8ae62b6f1ec"
   },
   "outputs": [
@@ -81,6 +83,6 @@
   ],
   "python": "3.12.14",
   "script": "code/analysis/12_facility_change_checks.py",
-  "script_sha256": "2b0cf27c94c4936faa8c2246723e8134166cab93ebc6655d663056becc0d872a",
+  "script_sha256": "9da9e03a25f555c2a41371e41c9a464f5097799edbaa85db4b8779820c3b95c9",
   "stage": "12_facility_change_checks"
 }

@@ -402,6 +402,10 @@ def adjacent_year_response(main: pd.DataFrame) -> list[tuple]:
     for name, outcome in (("capacity_factor", "log_electrical_capacity_factor"), ("mwh_per_t", "log_efficiency_raw")):
         model = ROBUSTNESS.fit_clustered_model(change[outcome], design, frame["analysis_facility_id"], None)
         rows.append((f"utilization_elasticity_of_{name}", float(model.params["log_utilization"]), float(model.bse["log_utilization"])))
+    # The average change itself, which the slopes above do not show.
+    waste = ordered.groupby("asset_episode_id")["throughput_t_year"].diff()[keep]
+    for name, group in (("waste_fell", waste.lt(0)), ("waste_did_not_fall", waste.ge(0))):
+        rows.append((f"mean_mwh_per_t_change_{name}_pct", 100 * float(change.loc[group, "log_efficiency_raw"].mean()), int(group.sum())))
     return rows
 
 

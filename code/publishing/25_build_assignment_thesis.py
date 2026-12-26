@@ -48,7 +48,7 @@ THESIS_DATE = os.environ.get("THESIS_DATE") or f"{date.today().day} {date.today(
 # Only the figures the two-question thesis shows; the entry figures (sample flow,
 # entry support, post-entry pathways) belong to the cut RQ2 and are not rebuilt here.
 FIGURE_SCRIPTS = [
-    ROOT / "paper" / "figures" / "build_figure1_two_part_framework.py",
+    ROOT / "paper" / "figures" / "build_thesis_shares.py",
     ROOT / "paper" / "figures" / "build_thesis_cohort_components.py",
 ]
 
@@ -76,10 +76,12 @@ MIN_RELATED_WORK_WORDS = 100
 # advice; the professor sources now ask two questions (coverage; generator
 # sizing). The entry-model code and outputs stay in the repository but are not
 # reported. This guard stops the build if entry material comes back.
+# "Table B.1" left the list in December 2026: that number now belongs to the
+# FY2024 records table.
 ENTRY_LEFTOVERS = (
     "Firth", "RQ3", "odds ratio", "first-entry", "risk set", "entry model",
     "transition inferences", "first entry", "first reported entry", "Figure 3",
-    "Table B.1", "entry-specifications", "fig:entry", "fig:pathways", "tab:appendix-entry",
+    "entry-specifications", "fig:entry", "fig:pathways", "tab:appendix-entry",
 )
 
 
@@ -135,7 +137,7 @@ def validate_review_numbers(label: str, text: str) -> None:
         with open(path, encoding="utf-8") as handle:
             return list(csv.DictReader(handle))
 
-    flat = re.sub(r"\s+", " ", text).replace("\\%", "%").replace("--", "-")
+    flat = re.sub(r"\s+", " ", text).replace("\\%", "%").replace("--", "-").replace("$-$", "-")
     expected: list[str] = []
     for row in load(REVIEW_ROBUSTNESS_CSV):
         expected.append(f"{float(row['total_gap']):.2f} ({float(row['generator_size_part']):.2f})")
