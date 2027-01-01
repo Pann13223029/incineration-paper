@@ -114,20 +114,20 @@ with its 95% confidence interval.
 | Without start-year records | 6,330 | 476 | -7.8% (-15.5 to +0.5) | -7.0% (-13.3 to -0.2) | -16.1% (-20.9 to -11.0) |
 | Without start-year and last-year records | 6,250 | 472 | -5.6% (-13.4 to +2.9) | -6.4% (-12.8 to +0.5) | -15.9% (-20.7 to -10.8) |
 
-| measure                                     |   value |   of |
-|:--------------------------------------------|--------:|-----:|
-| start_year_records                          | 181.000 | 6511 |
-| start_year_records_newest_cohort            | 148.000 |  181 |
-| last_operating_year_records                 |  86.000 | 6511 |
-| newest_start_year_records_fy2005_to_fy2014  |  34.000 |  102 |
-| newest_median_capacity_factor_start_year    |   0.452 |  148 |
-| newest_median_capacity_factor_year_after    |   0.685 |  142 |
-| same_start_median_generator_size_change_pct |   0.000 |  173 |
-| same_start_generator_size_changed_over_5pct |  47.000 |  173 |
-| same_start_generator_size_up_over_5pct      |  34.000 |  173 |
-| same_start_median_mwh_per_t_change_pct      |  17.799 |  173 |
-| same_start_median_waste_change_pct          | -20.879 |  173 |
-| same_start_correlation_mwh_per_t_with_waste |  -0.031 |  173 |
+| measure                                        |   value |   of |
+|:-----------------------------------------------|--------:|-----:|
+| start_year_records                             | 181.000 | 6511 |
+| start_year_records_newest_cohort               | 148.000 |  181 |
+| last_operating_year_records                    |  86.000 | 6511 |
+| newest_start_year_records_fy2005_to_fy2014     |  34.000 |  102 |
+| newest_median_capacity_factor_start_year       |   0.452 |  148 |
+| newest_median_capacity_factor_year_after       |   0.685 |  142 |
+| same_start_median_generator_size_change_pct    |   0.000 |  173 |
+| same_start_generator_size_changed_5pct_or_more |  47.000 |  173 |
+| same_start_generator_size_up_5pct_or_more      |  34.000 |  173 |
+| same_start_median_mwh_per_t_change_pct         |  17.799 |  173 |
+| same_start_median_waste_change_pct             | -20.879 |  173 |
+| same_start_correlation_mwh_per_t_with_waste    |  -0.031 |  173 |
 
 ## 5. Further checks
 

@@ -17,9 +17,9 @@ Japan publishes each year the share of municipal incinerators with a generator.
 This count does not show how much waste they handle or how the share rose. This
 thesis examines both for fiscal years (FY) 2005 to 2024, using 23,593 yearly
 records linked into 1,690 facility histories. At large facilities, generators
-usually come with a new or rebuilt facility and are rarely added later. In 56
+usually come with a new or rebuilt facility and are rarely added later. In 76
 places, a facility reported as closed was followed by one of 100 tonnes per day
-or more reported as new. In all 56, a new facility had a generator. In only 17
+or more reported as new. In all 76, a new facility had a generator. In only 23
 did a closed facility have one. Of 140 facilities of that size that did not
 generate in FY2005 and kept running with no reported rebuild, only 13 generated
 in FY2024. Across all sizes, the share rose by 19.5 percentage points to 41.1%,
@@ -91,8 +91,8 @@ owner reported it as new or closed.
 **When a generator arrives (RQ1).** At large facilities, generators usually
 come with a new or rebuilt facility and are rarely added later. A large
 facility is one built to process 100 tonnes of waste per day (t/day) or more.
-In 56 places, a facility reported as closed was followed by a large one
-reported as new. In all 56, a new facility had a generator. In only 17 did a
+In 76 places, a facility reported as closed was followed by a large one
+reported as new. In all 76, a new facility had a generator. In only 23 did a
 closed facility have one. Facilities that kept running changed far less. Of 140
 large facilities that did not generate in FY2005 and kept running with no
 reported rebuild, only 13 generated in FY2024. Whether a large facility
@@ -526,21 +526,22 @@ generator of 350 kW or less. For comparison, a facility of 100-120 t/day
 started in 2010 or later typically has about 2,000 kW. Of the 12 that were
 rebuilt, nine generate.
 
-Places with a new facility look different. In 56 places, a facility reported as
-closed was followed by a large one reported as new. In all 56, a new facility
-had a generator. In only 17 did a closed facility have one. In the other 39
-none did, although a closed facility was also large in 51 of the 56. Tokyo's
+Places with a new facility look different. In 76 places, a facility reported as
+closed was followed by a large one reported as new. In all 76, a new facility
+had a generator. In only 23 did a closed facility have one. In the other 53
+none did, although a closed facility was also large in 71 of the 76. Tokyo's
 special wards are left out, because they form one place with many facilities.
 
 Two further counts agree. With the line drawn at 70 t/day instead, a new
-facility had a generator in 65 of 68 places (Appendix B.4). Of 175 large
+facility had a generator in 90 of 93 places (Appendix B.4). Of 175 large
 facilities, new or rebuilt, whose first year is in the records, 171 had a
 generator in that year.
 
-Size does set a limit, however. Among facilities started in 2010 or later, 24
-of 27 built for 70-99 t/day generate, against 2 of 64 below 70 t/day. The
-Ministry's manual says that generating equipment is often difficult to install
-below that size (Ministry of the Environment Japan, 2018).
+Size does set a limit, however. Among facilities started in 2010 or later that
+handled waste in FY2024, 24 of 27 built for 70-99 t/day generate, against 2 of
+64 below 70 t/day. The Ministry's manual says that generating equipment is
+often difficult to install below that size (Ministry of the Environment Japan,
+2018).
 
 The main finding also appears without any links between years. Among large
 facilities that handled waste in FY2024, 26.8% of those started before 1990
@@ -570,7 +571,7 @@ facilities, the owners' reports speak against this. Owners reported 78.0% of
 the facilities new to the records as new, and 73.7% of those gone from them as
 closed. By contrast, when the histories of facilities present in both years
 were cut at random to imitate broken links, only about 3% of the later parts
-were reported as new. The reports also define the 56 places, so this check does
+were reported as new. The reports also define the 76 places, so this check does
 not test them separately.
 
 The exact split is less certain. A second linking method gives facilities
@@ -647,7 +648,7 @@ larger.
 
 The gap in generator size is unlikely to come from wear. Among 173 generating
 facilities followed from FY2005 to FY2024 with no reported rebuild, the median
-change in generator size is zero. At 47 of them it changed by more than 5%
+change in generator size is zero. At 47 of them it changed by 5% or more
 (Appendix A.4). Generator size also uses the rated power, which does not fall
 as equipment wears. The gap therefore appears to date from construction. Aging
 remains possible for generator use and for how full a facility runs.
@@ -714,12 +715,13 @@ Facilities new to or gone from the records account for 55% to 70% of it,
 depending on the method.
 
 Facilities present in both years also changed. The reported start year of 678
-of them shifted by less than three years, so they were probably not rebuilt.
-Among those that generated, electricity per tonne rose by 17%. Their generators
-were no larger for the size of the facility. They generated 6% less
-electricity, but the waste they handled fell by 20% (Appendix B.5). Yet this
-rise was slow, at about 1% a year, and no larger at facilities whose waste fell
-more. Less waste therefore does not seem to explain it (Appendix A.4).
+of them never shifted by three years or more from one record to the next, so
+they were probably not rebuilt. Among those that generated, electricity per
+tonne rose by 17%. Their generators were no larger for the size of the
+facility. They generated 6% less electricity, but the waste they handled fell
+by 20% (Appendix B.5). Yet this rise was slow, at about 1% a year, and no
+larger at facilities whose waste fell more. Less waste therefore does not seem
+to explain it (Appendix A.4).
 
 **How firm this result is.** Table 6 uses no links between years, so link
 errors cannot affect it. The 55% to 70% does use links. It becomes 56% to 69%
@@ -807,9 +809,9 @@ from 70 t/day upward do. That line is below the policy minimum of 100 t/day and
 far below the 300 t/day that the Ministry's 2024 notice treats as desirable
 (Ministry of the Environment Japan, 2024).
 
-**Consider generation when older large facilities are renewed.** The 145 large
-facilities that started before 2000 and do not generate handle more than half
-of the waste that is handled without generating electricity. They are at least
+**Consider generation when older large facilities are renewed.** In FY2024, 145
+large facilities that started before 2000 handled waste without generating
+electricity. They handled more than half of all such waste. They are at least
 25 years old, so generation could be considered when their renewal or merger is
 planned. The consolidation plans that the 2024 notice asks for are an occasion
 for this. National grants also support better equipment at existing facilities
@@ -820,9 +822,9 @@ therefore postpone electricity recovery.
 **Publish the share of waste beside the count.** The Ministry's headline count
 could be published together with the share of waste handled at generating
 facilities. The 19.9% of waste handled without generating electricity is not an
-estimate of what more is feasible. Many of these facilities still use heat,
-mostly as hot water on site (Appendix B.3). The 176 that report neither
-electricity nor heat use handled 4.7% of all waste.
+estimate of what more is feasible. Many of the facilities that handled it still
+use heat, mostly as hot water on site (Appendix B.3). The 176 that report
+neither electricity nor heat use handled 4.7% of all waste.
 
 **Read electricity per tonne with care.** The Ministry gives it as an example
 of an energy target for municipal plans (Ministry of the Environment Japan,
@@ -853,17 +855,17 @@ affect.
 
 | Limit | What it affects | How much it could matter |
 |:--|:--|:--|
-| Facility histories are links between records and are not independently validated. | Every result that follows facilities over time: Tables 3 and 4, the 56 places, and parts of Sections 4.3 and 4.4 | The part from facilities present in both years, 2.2 points, becomes 0.8 with a second method and 9.9 if every possible pair under one local authority is one site. Yearly shares and Table 6 use no links. |
+| Facility histories are links between records and are not independently validated. | Every result that follows facilities over time: Tables 3 and 4, the 76 places, and parts of Sections 4.3 and 4.4 | The part from facilities present in both years, 2.2 points, becomes 0.8 with a second method and 9.9 if every possible pair under one local authority is one site. Yearly shares and Table 6 use no links. |
 | New sites cannot be told from rebuilt ones. | Every statement about new facilities | Of the 182 facilities new to the records with a generator, 98 are under the same local authority as one that is gone. |
-| Owners who replaced a facility may differ from owners who kept one. | Any reading of Table 4 and the 56 places as cause and effect | Not tested |
+| Owners who replaced a facility may differ from owners who kept one. | Any reading of Table 4 and the 76 places as cause and effect | Not tested |
 | A start period mixes design, aging, and which old facilities survived. | Section 4.3 and the shares by start period in Section 4.2 | Aging is unlikely for generator size but possible for the other two parts. |
-| First and last years are often only part of a year. | Generator use, how full a facility runs, and the lead of generator size for 2000-2009 | Use in that group is 9.0% lower with first years and 16.1% lower without. |
+| First and last years are often only part of a year. | Generator use, how full a facility runs, and the lead of generator size for 2000-2009 | Compared with the newest facilities, use in that group is 9.0% lower with first years and 16.1% lower without. |
 | Electricity is measured before own use, and useful heat is poorly recorded. | Any judgment of total energy recovery | Not measured |
 
 **Links between records.** No registry of physical sites was used. A facility
 rebuilt under a new name or start year may look new, and municipal mergers in
 the early years changed codes and names. The owners' reports support the
-reading, but they come from the same survey. A check of sampled links by a
+linking, but they come from the same survey. A check of sampled links by a
 second person has been prepared but not carried out (Appendix B.1).
 
 **Start periods.** The start year is reported by the owner and is not a
@@ -910,9 +912,9 @@ The main finding concerns when a generator arrives. The share of facilities
 with a generator rose by 19.5 percentage points, but by only 2.2 points among
 facilities present in both years. The rest came about equally from facilities
 new to the records, most with a generator, and from those gone from them, most
-without one. In 56 places, a facility reported as closed was followed by a
-large one reported as new. In all 56, a new facility had a generator. In only
-17 did a closed facility have one. Of 140 large facilities that did not
+without one. In 76 places, a facility reported as closed was followed by a
+large one reported as new. In all 76, a new facility had a generator. In only
+23 did a closed facility have one. Of 140 large facilities that did not
 generate in FY2005 and kept running with no reported rebuild, only 13 generated
 in FY2024. At generating facilities with no reported rebuild, generator size
 usually stayed about the same. Whether a large facility generates electricity,
@@ -1413,6 +1415,9 @@ clear (-0.09, 95% CI -0.21 to +0.03).
 
 ## A.4 Checks on older and newer facilities
 
+Unless a paragraph or table says otherwise, the checks in this section use the
+6,511 records of the main comparison (Section 4.3).
+
 **Ten repeated comparisons.** Table A.5 repeats the split with other records.
 Each cell gives the total gap from facilities started in 2010 or later and, in
 parentheses, the part from generator size. In every cell, generator size is
@@ -1479,36 +1484,43 @@ survey shows whether heat is supplied and not how much, so this check is
 partial.
 
 **Generator size over time.** Generator size changes little within a facility
-history. Its rank in one year and in the next have a correlation of 0.995,
-across 5,963 pairs from 470 histories. The correlation is 0.961 for electricity
-per tonne and 0.873 for generator use. The share of all variation that lies
-within histories is 0.036 for generator size, 0.106 for electricity per tonne,
-and 0.433 for generator use. Among the 173 histories followed from FY2005 to
-FY2024 with no reported rebuild, the median change in generator size is zero.
-In 47 of them it changed by more than 5%, and in 34 of the 47 it rose.
+history. Its percentile rank in one year and its percentile rank in the next
+have a correlation of 0.995, across 5,963 pairs from 470 histories. The
+correlation is 0.961 for electricity per tonne and 0.873 for generator use. In
+logarithms, the share of all variation that lies within histories is 0.036 for
+generator size, 0.106 for electricity per tonne, and 0.433 for generator use.
+Among the 173 histories followed from FY2005 to FY2024 with no reported
+rebuild, the median change in generator size is zero. In 47 of them it changed
+by 5% or more, and in 34 of the 47 it rose.
 
 **When a facility handles less waste.** This check uses 5,794 pairs of
-neighboring years at the same facility, without first-year records. When a
-facility runs 1% less full than the year before, its generator use is 1.0%
-lower (SE 0.05). Its electricity per tonne is only 0.06% lower (SE 0.05), which
-is no clear change. Electricity per tonne rises by about 0.9% a year whether
-the waste fell or not. The same holds over the whole period. Among the 173
-histories followed from FY2005 to FY2024 with no reported rebuild, the median
-rise is 18%. The rise is not related to the change in waste (correlation
--0.03).
+neighboring years inside one asset episode (Appendix B.1). In each pair, the
+earlier year is after the start year given in the later record. This leaves out
+first-year records. The estimates come from a regression on yearly changes in
+logarithms, with fiscal-year indicators and standard errors clustered by
+facility history. When a facility runs 1% less full than the year before, its
+generator use is 1.0% lower (SE 0.05). Its electricity per tonne is only 0.06%
+lower (SE 0.05), which is no clear change. On average and in logarithms,
+electricity per tonne rises by about 0.9% a year whether the waste fell or not.
+The same holds over the whole period. Among the 173 histories followed from
+FY2005 to FY2024 with no reported rebuild, the median rise is 18%. In
+logarithms, the rise is not related to the change in waste (correlation -0.03).
 
 **The grant condition.** The higher grant rate of FY2009-FY2013 required a
 minimum generation efficiency, from 12% at 100 t/day or less to 25% above 1,800
-t/day (Ministry of the Environment Japan, 2018). The test uses the rated power
-of the generator and the energy in the waste at full processing capacity. At
-the heating value assumed in the Ministry's manual, 12% corresponds to about 12
-kW per t/day and 25% to about 25 kW. It was therefore close to a minimum
-generator size. In FY2024, generators of that size are found at 132 of the 156
-generating facilities started in 2010 or later, 61 of 124 from 2000-2009, 14 of
-99 from 1990-1999, and 2 of 22 from before 1990. From FY2014, the condition
-became a minimum energy recovery rate of 15.5% to 26.5%, which counts heat as
-well as electricity (Arai, 2015). For plans from FY2019 it was raised to 17.0%
-to 28.0% (Ministry of the Environment Japan, 2019a).
+t/day (Ministry of the Environment Japan, 2018). The steps between are 14% up
+to 150 t/day, 15.5% up to 200, 17% up to 300, 18.5% up to 450, 20% up to 600,
+21% up to 800, 22% up to 1,000, 23% up to 1,400, and 24% up to 1,800. The test
+uses the rated power of the generator and the energy in the waste at full
+processing capacity. At the heating value assumed in the Ministry's manual (8.8
+MJ/kg), 12% corresponds to about 12 kW per t/day and 25% to about 25 kW. The
+condition was therefore close to a minimum generator size. In FY2024,
+generators of at least that size are found at 132 of the 156 generating
+facilities started in 2010 or later, 61 of 124 from 2000-2009, 14 of 99 from
+1990-1999, and 2 of 22 from before 1990. From FY2014, the condition became a
+minimum energy recovery rate of 15.5% to 26.5%, which counts heat as well as
+electricity (Arai, 2015). For plans from FY2019 it was raised to 17.0% to 28.0%
+(Ministry of the Environment Japan, 2019a).
 
 **Published efficiencies.** The averages of 10.7% and 14.6% in Section 2.2 are
 only roughly comparable, because the workbooks label the values as nominal from
@@ -1566,7 +1578,7 @@ results.
 | 4.2 | 0.8 points with a second method | Probability method, pairs at 0.90 or more: 0.83 | B.4 |
 | 4.2 | 9.9 points in an extreme case | 138 pairs under the same local authority; neither an estimate nor a strict upper limit | B.4 |
 | 4.2 | Rebuilt, or no reported rebuild | Reported start year at least five years later, or not | B.4 |
-| 4.2 | 56 places, with a generator in 17 and in 56 | Local authorities (municipality codes) with a reported closure and, within a few years, a new facility | B.4 |
+| 4.2 | 76 places: a closed facility had a generator in 23, a new one in 76 | Local authorities (municipality codes) with a reported closure and, within a few years, a new facility of 100 t/day or more | B.4 |
 | 4.3 | ×0.21, ×1.02, ×1.35, and ×0.29 | -1.565, +0.016, +0.299, and -1.250 in logarithms | A.3 |
 | 4.3 | ×0.41, ×1.02, ×1.19, and ×0.50 | -0.883, +0.020, +0.172, and -0.690 | A.3 |
 | 4.3 | ×0.77, ×0.91, ×1.09, and ×0.76 | -0.267, -0.094, +0.089, and -0.272 | A.3 |
@@ -1707,7 +1719,8 @@ a generator, and two more share one, which gives 415 (Ministry of the
 Environment Japan, 2026b, 2026c). The 710 facilities that report some use of
 waste heat also match. The same rule gives the published number of facilities
 in every year from FY2015 to FY2024, once nine empty rows left by changes of
-ownership in FY2015 are removed.
+ownership in FY2015 are removed. The Ministry's FY2024 report lists these
+numbers, from 1,141 to 991 (Ministry of the Environment Japan, 2026b).
 
 This thesis keeps all 1,014 records, because 11 of the 22 still handled waste
 in FY2024. The survey marks no closures before FY2007, so none could be removed
@@ -1808,7 +1821,8 @@ same records and not an independent validation.
 
 **An extreme case.** Both checks mostly miss a site rebuilt under a new start
 year. Of the 182 facilities new to the records with a generator, 98 are under
-the same local authority as one that is gone. As an extreme case, each new
+the same local authority as one that is gone. For the facility that is gone,
+this is the authority in its FY2005 record. As an extreme case, each new
 facility was paired with one gone from the same authority, by the nearest size.
 This gives 138 pairs. If every pair were one rebuilt site, facilities present
 in both years would supply 9.9 of the 19.5 points. A shared code is weak
@@ -1846,40 +1860,48 @@ since 1990 generates.
 **Large facilities that kept running.** Table 4 covers 298 large facilities. Of
 these, 152 were still running in FY2024, 12 of them with a start year at least
 five years later than before. In any single year, a new generator is rare.
-Large facilities at least two years old that ran without one, and were not
-rebuilt, reported one the next year in 19 of 4,512 cases (0.4%).
+Large facilities at least two years old that ran without a generator reported
+one the next year in 19 of 4,512 cases (0.4%). Cases in which the next record
+shows a rebuild or is reported as new are left out.
 
 Over all 20 years and all sizes, 55 of the 1,223 histories that start without a
 generator later report one. Of these, 20 were new facilities recorded before
 their generator was, and 12 were rebuilt. Of the other 23, 16 added a generator
-of 350 kW or less.
+of 350 kW or less. A facility counts as new here if it first reported a
+generator no later than one year after its start year.
 
 **First operating years.** This count is by asset episode, because a rebuilt
-facility can keep its history. It covers 175 episodes of 100 t/day or more with
-a start year of 2005 or later, whose first record with waste falls within one
-year of that start year. A generator is reported in that first record in 171 of
-them.
+facility can keep its history. It covers 175 episodes with a start year of 2005
+or later. In each, the first record with waste and a size of 100 t/day or more
+falls within one year of that start year. A generator is reported in that first
+record in 171 of them.
 
-**The 56 places.** A place is one municipality code, which can also stand for a
+**The 76 places.** A place is one municipality code, which can also stand for a
 joint authority of several municipalities. Two reports must fall together
 there. A facility reported as closed last handled waste between three years
 before and one year after a new facility of 100 t/day or more first did. The
-new one was reported as new and gives a start year of 2006 or later. The
-special wards of Tokyo, which run many facilities under one code, are left out.
+closed one must have stopped before FY2024, because a closure in the last year
+cannot be checked against a later record. The new one was reported as new,
+gives a start year of 2006 or later, and first handled waste within one fiscal
+year of it. The start year is a calendar year, so a facility that opens in
+January to March first appears in the fiscal year before. If the new facility
+was rebuilt within its history, only its records with a start year of 2006 or
+later count. The special wards of Tokyo, which run many facilities under one
+code, are left out.
 
 A closed facility counts as having a generator if it ever reported one, and a
 new one if it reported one in its first two years with waste. A place with
-several facilities counts if any of them had one. In 51 of the 56 places, a
-closed facility was also of 100 t/day or more. In five of the 39 places where
+several facilities counts if any of them had one. In 71 of the 76 places, a
+closed facility was also of 100 t/day or more. In seven of the 53 places where
 no closed facility had a generator, another facility in the municipality
 already generated.
 
-If the size limit is put on the closed facility instead, there are 40 places
-where no closed facility had a generator, and a new one had a generator in 37
-of them. With new facilities of 70 t/day or more there are 68 places. A closed
-one had a generator in 18 of them and a new one in 65. Below 70 t/day there are
-21 places. A closed one had a generator in one of them, and no new facility had
-one. A shared code does not prove that one facility replaced the other.
+If the size limit is put on the closed facility instead, there are 58 places
+where no closed facility had a generator, and a new one had a generator in 55
+of them. With new facilities of 70 t/day or more there are 93 places. A closed
+one had a generator in 25 of them and a new one in 90. Below 70 t/day there are
+26 places. A closed one had a generator in one of them, and a new one in two. A
+shared code does not prove that one facility replaced the other.
 
 ## B.5 Checks on Section 4.4
 
@@ -1948,19 +1970,20 @@ rose by 14%, from 313 to 357 kWh. For all 732, generation rose by 1% on all
 records and by 5% inside the limits.
 
 **Energy in the waste.** The survey gives two heating values, one calculated
-and one measured, without stating the methods. Weighted by waste, the
-calculated value rose by 3% from FY2005 to FY2024 and the measured value by 9%.
-These would account for 4% and 12% of the rise in logarithms. The thesis uses
-the calculated value in Table A.6.
+and one measured, without stating the methods. Weighted by waste, on the
+records of Table 6 with a value between 3 and 25 MJ/kg, the calculated value
+rose by 3% from FY2005 to FY2024 and the measured value by 9%. These would
+account for 4% and 12% of the rise in logarithms. The thesis uses the
+calculated value in Table A.6.
 
 ## B.6 Source files
 
 The code reads the first sheet of each yearly workbook and finds the header row
-by known Japanese column names. The 20 files total 15,158,836 bytes. The audit
-records their names, sizes, sheet names, header rows, and column mappings, and
-a digital fingerprint of each file (SHA-256). The dates of download were not
-recorded, so the fingerprints identify the files used but not the publisher's
-full history of versions.
+by known Japanese column names. The 20 files total 15,158,836 bytes. Separate
+lists record their names, sizes, sheet names, header rows, and column mappings,
+and a digital fingerprint of each file (SHA-256). The dates of download were
+not recorded, so the fingerprints identify the files used but not the
+publisher's full history of versions.
 
 The code looks for 19 standard fields. It finds 17 in the workbooks before
 FY2018 and all 19 from FY2018, when electricity sold and sales revenue first

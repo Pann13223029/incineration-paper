@@ -6,8 +6,8 @@ newest_start_year_records_fy2005_to_fy2014,34,102
 newest_median_capacity_factor_start_year,0.451681,148
 newest_median_capacity_factor_year_after,0.685367,142
 same_start_median_generator_size_change_pct,0,173
-same_start_generator_size_changed_over_5pct,47,173
-same_start_generator_size_up_over_5pct,34,173
+same_start_generator_size_changed_5pct_or_more,47,173
+same_start_generator_size_up_5pct_or_more,34,173
 same_start_median_mwh_per_t_change_pct,17.7987,173
 same_start_median_waste_change_pct,-20.8789,173
 same_start_correlation_mwh_per_t_with_waste,-0.0310402,173

@@ -1747,11 +1747,11 @@ def assignment_thesis_guards(text: str) -> list[tuple[str, bool, str]]:
             f"Use is then {min(use_without):.0f}% to {max(use_without):.0f}% lower at the older facilities",
             f"Among the {start('same_start_median_generator_size_change_pct', 'of')} histories followed from FY2005 to FY2024 with no "
             "reported rebuild, the median change in generator size is zero",
-            f"At {start('same_start_generator_size_changed_over_5pct')} of them it changed by more than 5% (Appendix A.4)",
+            f"At {start('same_start_generator_size_changed_5pct_or_more')} of them it changed by 5% or more (Appendix A.4)",
             f"the median rise is {starts.loc['same_start_median_mwh_per_t_change_pct', 'value']:.0f}%",
             f"(correlation {starts.loc['same_start_correlation_mwh_per_t_with_waste', 'value']:.2f})",
-            f"In {start('same_start_generator_size_changed_over_5pct')} of them it changed by more than 5%, and in "
-            f"{start('same_start_generator_size_up_over_5pct')} of the {start('same_start_generator_size_changed_over_5pct')} it rose",
+            f"In {start('same_start_generator_size_changed_5pct_or_more')} of them it changed by 5% or more, and in "
+            f"{start('same_start_generator_size_up_5pct_or_more')} of the {start('same_start_generator_size_changed_5pct_or_more')} it rose",
             f"with {start('newest_start_year_records_fy2005_to_fy2014', 'of')} records, "
             f"{start('newest_start_year_records_fy2005_to_fy2014')} of them from first years",
         ],
@@ -2151,7 +2151,7 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
     reach = lambda name: f"{100 * reached(name)[0] / reached(name)[1]:.0f}%"  # noqa: E731
     within = json.loads((OUTPUT_DIR / "manifests" / "05_panel_regression.json").read_text(encoding="utf-8"))["metadata"]
     turnover = float(facts.loc["points_from_reported_lineages", "of"])
-    words = {0: "None", 5: "five", 8: "eight", 9: "nine", 10: "ten"}
+    words = {0: "None", 2: "two", 5: "five", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
     word = lambda name: words[int(facts.loc[name, "value"])]  # noqa: E731
     first_places, running = "replacement_100t_generator_before", "large_same_start_generating"
     groups = {
@@ -2214,7 +2214,7 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
             f"{n('replacement_70t_generator_before')} of them and a new one in {n('replacement_70t_generator_after')}",
             f"a new facility had a generator in {n('replacement_70t_generator_after')} of {of('replacement_70t_generator_after')} places",
             f"Below 70 t/day there are {of('replacement_under_70t_generator_after')} places. A closed one had a generator in one of them, and "
-            "no new facility had one",
+            f"a new one in {word('replacement_under_70t_generator_after')}",
             f"although a closed facility was also large in {n('replacement_100t_closed_one_of_100t')} of the {of(first_places)}",
             f"in {n('running_100t_generator_next_year_no_rebuild')} of {of('running_100t_generator_next_year_no_rebuild')} cases "
             f"({pct('running_100t_generator_next_year_no_rebuild')})",
@@ -2243,7 +2243,7 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
             f"{v('waste_at_other_facilities_fy2005_million_t')} to {v('waste_at_other_facilities_fy2024_million_t')} million tonnes",
             f"they handled only {v('waste_at_generating_facilities_change_pct', 0)}% more than in FY2005",
             f"rose only at the {of('changed_episode_generation_ratio')} whose asset episode changed",
-            f"The reported start year of {of('same_episode_generation_change_pct')} of them shifted by less than three years",
+            f"The reported start year of {of('same_episode_generation_change_pct')} of them never shifted by three years or more from one record to the next",
             f"At the other {of('same_episode_generation_change_pct')}, inside the limits, {of('mwh_per_t_same_episode_within_bounds_fy2005')} "
             f"generated in FY2005 and {of('mwh_per_t_same_episode_within_bounds_fy2024')} in FY2024",
             f"Their electricity per tonne therefore rose by {v('mwh_per_t_change_same_episode_within_bounds_pct', 0)}%",
@@ -2300,7 +2300,7 @@ def turnover_report_guards(prose: str, table_row: Any) -> list[tuple[str, bool, 
     conditions = {
         "assignment_replacement_places": facts.loc["replacement_100t_lost_generator", "value"] == 0
         and facts.loc["replacement_under_70t_generator_before", "value"] == 1
-        and facts.loc["replacement_under_70t_generator_after", "value"] == 0,
+        and facts.loc["replacement_under_70t_generator_after", "value"] == 2,
         "assignment_generator_gains": facts.loc["large_no_generation_fy2005_left_ever_reported_generator", "value"] == 0
         and facts.loc["changed_episode_start_year_three_or_four_later", "value"] == 0
         and all(

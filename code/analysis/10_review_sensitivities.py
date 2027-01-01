@@ -356,8 +356,8 @@ def start_year_counts(panel: pd.DataFrame) -> pd.DataFrame:
         ("newest_median_capacity_factor_year_after", float(factor[newest & years_since_start.eq(1)].median()),
          int((newest & years_since_start.eq(1)).sum())),
         ("same_start_median_generator_size_change_pct", 100 * float(change.median()), int(same.sum())),
-        ("same_start_generator_size_changed_over_5pct", int(change.abs().gt(0.05).sum()), int(same.sum())),
-        ("same_start_generator_size_up_over_5pct", int(change.gt(0.05).sum()), int(same.sum())),
+        ("same_start_generator_size_changed_5pct_or_more", int(change.abs().ge(0.05 - 1e-9).sum()), int(same.sum())),
+        ("same_start_generator_size_up_5pct_or_more", int(change.ge(0.05 - 1e-9).sum()), int(same.sum())),
         # Twenty years apart: did kWh per tonne rise more where the waste fell more?
         ("same_start_median_mwh_per_t_change_pct", 100 * np.expm1(float(growth["energy_efficiency_raw_mwh_per_t"].median())), len(growth)),
         ("same_start_median_waste_change_pct", 100 * np.expm1(float(growth["throughput_t_year"].median())), len(growth)),

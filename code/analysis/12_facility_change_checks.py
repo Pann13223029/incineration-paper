@@ -417,15 +417,23 @@ def active_split(frame: pd.DataFrame, ends: Endpoints) -> list[tuple]:
 
 
 # --------------------------------------------- 4. closures and new plants by place
+# Incineration facilities at the end of each fiscal year, as printed in Figure 9 of the
+# Ministry's FY2024 survey report (https://www.env.go.jp/content/000387426.pdf).
+PUBLISHED_FACILITIES = {2015: 1141, 2016: 1120, 2017: 1103, 2018: 1082, 2019: 1070,
+                        2020: 1055, 2021: 1027, 2022: 1016, 2023: 1004, 2024: 991}
+
+
 def replacement_places(frame: pd.DataFrame, low: float, high: float, earliest: int = -3, latest: int = 1) -> pd.DataFrame:
     """Municipality codes where a reported closure and a new facility fall together.
 
     A new facility is a lineage reported as new whose first operating record with
-    a start year of 2006 or later lies within a year of that start year. A closed
-    one is a lineage reported as closed that processed no waste after some year
-    before FY2024. They are paired when the prefecture and municipality code agree
-    and the last operating year of the old facility lies between three years
-    before and one year after the first of the new one. The Tokyo 23-ward union,
+    a start year of 2006 or later lies within a year of that start year. The start
+    year is a calendar year, so a facility opened in January to March first
+    appears one fiscal year earlier. A closed one is a lineage reported as closed
+    that processed no waste after some year before FY2024. They are paired when
+    the prefecture and municipality code agree and the last operating year of the
+    old facility lies between three years before and one year after the first of
+    the new one. The Tokyo 23-ward union,
     which runs many facilities under one code, is left out.
     """
     active = frame[frame["processes_waste"]]
@@ -441,7 +449,7 @@ def replacement_places(frame: pd.DataFrame, low: float, high: float, earliest: i
     new["generator_soon"] = recent.groupby("stable_site_id").head(2).groupby("stable_site_id")["has_generator"].any()
     near_start = (frame["fiscal_year"] - frame["year_started"]).between(-6, 2)
     reported = frame.loc[frame["reported_new"] & near_start, "stable_site_id"].unique()
-    new = new[new.index.isin(reported) & (new["fiscal_year"] - new["year_started"]).between(0, 1)]
+    new = new[new.index.isin(reported) & (new["fiscal_year"] - new["year_started"]).between(-1, 1)]
     new = new[new["capacity_t_day"].ge(low) & new["capacity_t_day"].lt(high)]
     new = new[~new["facility_name"].astype(str).str.contains("二十三区")]
 
@@ -530,6 +538,8 @@ def ministry_reconciliation(frame: pd.DataFrame, ends: Endpoints, by_year: pd.Da
     old_large = without[without["capacity_t_day"].ge(LARGE_T_DAY) & without["year_started"].lt(2000)]
     total = running["waste_t"].sum()
     matched = by_year[by_year["fiscal_year"].ge(2015)].set_index("fiscal_year")["records_by_ministry_rule"]
+    if {int(year): int(count) for year, count in matched.items()} != PUBLISHED_FACILITIES:
+        raise ValueError("The Ministry's rule no longer gives the published yearly counts")
     return [
         ("fy2024_reported_closed", int(closed.sum()), len(records)),
         ("fy2024_reported_closed_with_waste", int((closed & records["processes_waste"]).sum()), int(closed.sum())),

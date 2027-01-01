@@ -296,8 +296,8 @@ shared = shared[(end24.year_started[shared] - start05.year_started[shared]).abs(
 growth = end24.D[shared] / start05.D[shared] - 1
 chk("lineages in the sample in both years with a similar start year", len(shared), 173)
 chk("  median change in generator size", growth.median(), 0, 0.0005)
-chk("  changed by more than 5%", (growth.abs() > 0.05).sum(), 47)
-chk("  of which rose", (growth > 0.05).sum(), 34)
+chk("  changed by 5% or more", (growth.abs() >= 0.05 - 1e-9).sum(), 47)
+chk("  of which rose", (growth >= 0.05 - 1e-9).sum(), 34)
 close(start)
 
 # --------------------------------------------------------------------------
@@ -787,9 +787,9 @@ for lineage, h in order.groupby("stable_site_id"):
         continue
     begin = w.iloc[0]
     told = h[h.new & (h.fiscal_year - h.year_started).between(-6, 2)]
-    if len(told) and 0 <= begin.fiscal_year - begin.year_started <= 1:
+    if len(told) and -1 <= begin.fiscal_year - begin.year_started <= 1:
         new_side.append((lineage, begin.prefecture, begin.muni_code, begin.fiscal_year, w.gen.iloc[:2].any(), begin.C))
-for label, low, high, wanted in (("100 t/day or more", 100, 1e9, (56, 17, 56)), ("70 t/day or more", 70, 1e9, (68, 18, 65)), ("below 70 t/day", 0, 70, (21, 1, 0))):
+for label, low, high, wanted in (("100 t/day or more", 100, 1e9, (76, 23, 76)), ("70 t/day or more", 70, 1e9, (93, 25, 90)), ("below 70 t/day", 0, 70, (26, 1, 2))):
     places: dict[tuple, list] = {}
     for n in new_side:
         for o in old_side:
@@ -797,10 +797,10 @@ for label, low, high, wanted in (("100 t/day or more", 100, 1e9, (56, 17, 56)), 
                 seen = places.setdefault(n[1:3], [False, False])
                 seen[0], seen[1] = seen[0] or bool(o[4]), seen[1] or bool(n[4])
     if low == 100:
-        chk("  places without a generator before", sum(not v[0] for v in places.values()), 39)
-        chk("  of these, with one after", sum(v[1] and not v[0] for v in places.values()), 39)
+        chk("  places without a generator before", sum(not v[0] for v in places.values()), 53)
+        chk("  of these, with one after", sum(v[1] and not v[0] for v in places.values()), 53)
         chk("  places where a closed facility was of 100 t/day or more", len({n[1:3] for n in new_side for o in old_side if n[5] >= 100
-            and n[1:3] == o[1:3] and n[0] != o[0] and -3 <= o[3] - n[3] <= 1 and o[5] >= 100}), 51)
+            and n[1:3] == o[1:3] and n[0] != o[0] and -3 <= o[3] - n[3] <= 1 and o[5] >= 100}), 71)
     for name, got, want in zip(("places", "generator before", "generator after"), (len(places), sum(v[0] for v in places.values()), sum(v[1] for v in places.values())), wanted):
         chk(f"closed and new facility, {label}: {name}", got, want)
 risk = added = 0
